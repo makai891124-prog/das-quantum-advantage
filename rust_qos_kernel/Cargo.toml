@@ -1,0 +1,12 @@
+[package]
+name = "das-qos-kernel"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-Dependency Pure-Rust Universal Quantum-Classical OS Microkernel: 0-Cycle Symplectic Pauli-Frame Hypervisor, Out-of-Order DAG Scheduler, and Sequential-to-Out-of-Order Space-Time Cluster Compiler"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

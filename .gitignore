@@ -1,5 +1,6 @@
 # Rust & Python build artifacts
 rust_qsim/target/
+rust_qos_kernel/target/
 **/__pycache__/
 *.pyc
 results/_rust_tmp.json
