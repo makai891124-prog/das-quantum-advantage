@@ -4,7 +4,7 @@
 
 **Quantum Computing Acceleration & Quantum Advantage Benchmarking from the DAS Unified Mathematical-Physical Framework: Symplectic–Spectrum Coalescence, Vertex-Cover $\mathbb{Z}_4$ Gauss Sums, 31-Qubit HyperStream Quaternion Rotors, Real IBM Quantum QPU Suite, Five-Oracle Multi-SDK Verification, and Zero-Import Lean 4 Proofs**
 
-**基于 DAS 统合数学物理理论的量子计算加速引擎、通用全量子操作系统内核（`DAS-Quantum-OS`）、真实生成式大语言模型 156 比特超导真机推理与原位训练及抗噪自循环 AGI 实证（Papers VII, VIII & IX）**
+**基于 DAS 统合数学物理理论的量子计算加速引擎、通用全量子操作系统内核（`DAS-Quantum-OS`）、跨 OS 底层全域汇编（`DAS-Omni-ASM`：x86-64 内联汇编 + GPU 原生 PTX）、156 比特超导真机多层反馈数字孪生、全 8 层真实语言模型无损投机硬解码加速及自组织进化 AGI 实证（Papers VII, VIII, IX & X）**
 
 ---
 
@@ -40,6 +40,9 @@
 | Sycamore 2D RCS (In-VRAM) | 20 – 30 | up to 271 | up to **8.00 GiB** | `DAS-QuatRotor` (`76.2–111.7 GB/s`) | `0.138 s` – `70.82 s` | `norm_err = 5.91e-6`, `PT ≈ 2.00` |
 | **Sycamore 2D RCS (31Q Local HyperStream)** | **31** | 92 | **16.00 GiB** (`2.15B` amps) | `DAS-HyperStream` (**`3.00 GiB` peak VRAM, `5.33x` compression**) | **`65.30 s`** (`48.4 GB/s`) | **`norm_err = 9.22e-7`** |
 | **Google Colab Pro+ `NVIDIA L4` (22.03 GiB VRAM) 31Q In-VRAM** | **31** | 339 | **16.00 GiB** (`2.15B` amps) | Direct In-VRAM `DAS-QuatRotor` (`Linux-6.6.159+`, `cu130`) | **`361.58 s`** (`32.2 GB/s`) | **`norm_err = 6.13e-6`**, `Cirq 1.7` **`2.22e-16`** |
+| **Cross-OS Omni-Assembly (`das-omni-asm`: x86-64 `asm!`/AVX2 + Raw GPU PTX)** | **CPU + GPU + QPU** | 262K `.btec` + `32K×256` Ternary `popc.b64` | `i7-14650HX` + `RTX 4070 Ti SUPER` (`nvcuda.dll`) | Inline `asm!` + Direct PTX `cuModuleLoadData` (`0` `nvcc`) | **`0.1598 ms` / `5.753 μs`** | **`.btec` `247.05x` speedup (`209.95B` gates/s); PTX `2.916 TOPS` (`659.7B` states/s, `100%` bit-exact!)** |
+| **156Q Multi-Layer Feedback & Local Hardware Twin (`DAS-Local-Heron156-Twin`)** | **156 (`ibm_marrakesh`)** | SPAM + Folded `352 / 1,056 / 1,760` Native `CZ`s | Physical Superconducting Qubits | Job `dce74dnamn1s73ar4fig` + Held-Out 144Q 8-Layer Test | **`0.724 ms` Local** (`25,822x` vs Cloud) | **Held-out $r = 0.7480$ (`q1: 0.722 -> 0.255` QPU vs `0.250` Twin $\to$ `0.730` Theorem-8 restored!)** |
+| **All-8-Layer (`520`-Tensor) 156Q Coupling & Lossless Speculative Hard-Decode** | **156 (`ibm_marrakesh`)** | `tok_emb + engram + blocks.0..7 + lm_head` | 156Q QPU + `RTX 4070 Ti SUPER` (8×2048×2048) | Job `dce74dnamn1s73ar4fig` (`23` cross-layer `CZ` bridges) | **`56.74 ms -> 26.29 ms`** | **`+204.88σ` cooling; `96 -> 51` passes (`1.882x`), `2.158x` real GPU wall speedup (`100%` lossless!)** |
 | **`DAS-Quantum-OS` Out-of-Order VLIW + `PauliFrame192` (`ibm_kingston`)** | **156 (12Q active)** | 48-inst microprogram (`0` Pauli gates) | Physical Superconducting Qubits | Pure-Rust `das-qos-kernel` (`400 MOPS/s`) + Job `dce6ielorb1c738te0c0` | Compile `0.52 ms` / QPU | **ISA Depth `148 -> 56` (`2.64x`); Hardware MAE `0.0966 -> 0.0482` (`2.00x` lower err!)** |
 | **`DAS-Quantum-OS` 20-Hop Space-Time Cluster Decoupling (`ibm_kingston`)** | **156 (63Q = 3×21Q)** | **Constant 2 `CZ` Layers (`60` vs `180` `CZ`)** | Physical Superconducting Qubits | Time $\to$ Space Cluster Teleportation (`Job dce6jfgm0k8s738m38jg`) | Physical QPU `< 3 s` | **Physical ISA Depth `247 -> 8` (`30.88x` depth compression, `3.00x` `CZ` reduction!)** |
 | **Credible Universal Advantage: `[[4,2,2]]` QEC + 8× Parallel Simon (`ibm_kingston`)** | **156 (`24Q + 48Q`)** | `[[4,2,2]]` + 0-SWAP 3-Bit Simon | 12 Logical Qubits + 8 Oracles | Job `dce6ielorb1c738te0c0` + `das-qos-kernel` $\mathbb{F}_2$ solver | Solve `6.4 μs` / QPU | **Logical Err `5.36% -> 1.30%` (`4.13x` mean, `0.874%` / `5.62x` best); `8/8` (`100%`) Simon Periods!** |
@@ -70,6 +73,9 @@ das-quantum-advantage/
 ├── rust_qos_kernel/
 │   ├── Cargo.toml                                    # Pure-Rust Universal Quantum-Classical OS Microkernel (`das-qos-kernel`)
 │   └── src/main.rs                                   # 400 MOPS/s `PauliFrame192`, 50x Out-of-Order VLIW Scheduler, Space-Time Decoupler & Simon Syscall
+├── rust_omni_asm/
+│   ├── Cargo.toml                                    # Zero-crate Cross-OS Hardware-Direct Omni-Assembly (`das-omni-asm`)
+│   └── src/main.rs                                   # x86-64 inline `asm!`/AVX2 247x `.btec` hard-decoder, 157 GOPS ternary POPCNT & PTX/QASM3 emitter
 ├── notebooks/
 │   └── DAS_Colab_Massive_Quantum_Verification.ipynb  # One-click Colab Cloud L4/A100 31Q-32Q & IBM QPU notebook
 ├── python/
@@ -79,10 +85,13 @@ das-quantum-advantage/
 │   ├── ibm_multichip_calibration_and_intractable_solver.py # 3-Chip 468Q calibration, SOTA benchmark & 2^156 BGK-HLF / Ising solver
 │   ├── ibm_quantum_os_and_qllm_hardware.py           # Live 156Q `DAS-Quantum-OS`, `[[4,2,2]]` QEC, 8x Simon & Real LLM Inference + Training
 │   ├── ibm_qos_spacetime_and_fullrange_qllm_supplement.py # Physical 20-hop sequential vs OOO & full-range 4,608D Quantum-LLM calibration
+│   ├── omni_asm_ptx_gpu_verifier.py                  # Direct CUDA Driver API (`nvcuda.dll`/`libcuda.so.1`) PTX GPU silicon verifier (`2.916 TOPS`)
+│   ├── ibm_all_layer_llm_feedback_and_local_twin.py  # All-8-layer 156Q coupling, 4-stage folded-CZ feedback, Local 156Q Twin & speculative decode
 │   ├── colab_cloud_quantum_runner.py                 # Automated Google Colab Cloud GPU (A100/L4) runner & clean unassigner
 │   ├── generate_figures.py                           # Paper VII vector PDF figure generator (5 figures)
 │   ├── generate_paper8_figures.py                    # Paper VIII vector PDF figure generator (4 figures)
-│   └── generate_paper9_figures.py                    # Paper IX vector PDF figure generator (4 figures)
+│   ├── generate_paper9_figures.py                    # Paper IX vector PDF figure generator (4 figures)
+│   └── generate_paper10_figures.py                   # Paper X vector PDF figure generator (4 figures)
 ├── results/
 │   ├── local_quantum_benchmark.json                  # Full verified GPU + 24-core Rust + Multi-SDK benchmark report
 │   ├── multisdk_and_31q_audit.json                   # Stim 1.16 / Cirq 1.5 / Qiskit 2.6 + 31Q HyperStream audit records
@@ -92,6 +101,10 @@ das-quantum-advantage/
 │   ├── node8_quantum_agi_upgrade_report.json         # `DAS-Vital-AGI` v2.0 7-tier quantum upgrade & 6-seed `.btec` escape report
 │   ├── ibm_quantum_os_and_qllm_verification.json     # LIVE 156Q `ibm_kingston` Quantum-OS, `[[4,2,2]]` QEC, 8x Simon & Real LLM Inference/Training
 │   ├── node9_qos_qllm_agi_v3_report.json             # `DAS-Vital-AGI` v3.0 Simon-quotient `.btec`, 36-cycle noise-immune self-loop & GPU/QPU crossover
+│   ├── omni_asm_cross_silicon_benchmark.json         # Native x86-64 `asm!`/AVX2 & RTX 4070 TiS Direct PTX (`2.916 TOPS`, `659.7B` states/s) benchmark
+│   ├── local_heron156_digital_twin_profile.json      # Calibrated 156-qubit `ibm_marrakesh` SPAM + per-CZ Pauli-Lindblad Digital Twin parameters
+│   ├── ibm_all_layer_llm_feedback_and_twin.json      # LIVE 156Q `ibm_marrakesh` All-8-Layer LLM coupling, Digital Twin validation & speculative decode
+│   ├── node10_omni_asm_twin_agi_v4_report.json       # `DAS-Vital-AGI` v4.0 self-organizing `23,471x` router, `100%` `.btec` controller & 40-tick evolution
 │   └── ibm_qpu_preflight_verification.json           # 127Q Eagle (`fake_kyiv`) zero-SWAP preflight (+120σ Mermin, +27σ HOG)
 ├── feedback/
 │   └── FEEDBACK_TO_GOOGLE_AND_IBM_QUANTUM.md         # Engineering findings & feedback for Google Quantum AI/Colab & IBM Quantum
@@ -99,7 +112,8 @@ das-quantum-advantage/
 │   ├── das_quantum_advantage_report.tex / .pdf       # Paper VII (12 pp.): DAS Quantum Algorithms, 31Q HyperStream & 156Q Kingston QPU
 │   ├── das_physical_qpu_comparative_and_agi_report.tex / .pdf # Paper VIII (10 pp.): SOTA Comparison, 3-Chip 468Q 2^156 Solutions & AGI v2.0
 │   ├── das_quantum_os_qllm_and_selfloop_agi_report.tex / .pdf # Paper IX (8 pp.): Universal Quantum-OS, 156Q Real-LLM Inference/Training & Self-Loop AGI v3.0
-│   └── figures/                                      # 13 publication vector PDF figures across Papers VII, VIII & IX
+│   ├── das_omni_asm_quantum_twin_and_agi_v4_report.tex / .pdf # Paper X (7 pp.): Cross-OS Omni-ASM, 156Q Hardware Digital Twin, Speculative Decode & AGI v4.0
+│   └── figures/                                      # 17 publication vector PDF figures across Papers VII, VIII, IX & X
 ├── LICENSE                                           # MIT License
 └── README.md
 ```

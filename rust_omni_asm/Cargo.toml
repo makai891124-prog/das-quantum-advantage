@@ -1,0 +1,14 @@
+[package]
+name = "das-omni-asm"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-OS Hardware-Direct Omni-Assembly (DAS-Omni-ASM) compiler & runtime targeting native x86-64 asm!/AVX2/POPCNT, NVIDIA GPU PTX assembly, and IBM Heron r2 Native-CZ OpenQASM 3.0"
+license = "MIT"
+
+[dependencies]
+# Zero external crate dependencies: pure Rust std + core::arch hardware intrinsics & inline asm!
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

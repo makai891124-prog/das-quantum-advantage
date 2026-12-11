@@ -1,0 +1,249 @@
+{
+  "timestamp_utc": "2026-12-11T21:59:36Z",
+  "chip_name": "ibm_marrakesh",
+  "job_id": "dce74dnamn1s73ar4fig",
+  "qpu_wall_seconds": 18.69,
+  "multilayer_feedback_digital_twin": {
+    "twin_fit_ms": 228.649,
+    "twin_local_eval_ms": 0.7238,
+    "local_speedup_vs_cloud_qpu_x": 25822.2,
+    "mean_eps_0to1": 0.03779,
+    "mean_eps_1to0": 0.04087,
+    "mean_readout_retention_gamma_ro": 0.92226,
+    "mean_per_cz_pauli_retention_lambda": 0.97248,
+    "pauli_semigroup_fit_mean_r2": 0.8394,
+    "folded_cz_gate_counts": [
+      352,
+      1056,
+      1760
+    ]
+  },
+  "heldout_144q_8layer_twin_validation": {
+    "active_heldout_qubits": 144,
+    "coupled_subcones": 18,
+    "uncalibrated_ideal_vs_noisy_qpu_mae": 0.12292,
+    "calibrated_local_twin_vs_noisy_qpu_mae": 0.10359,
+    "twin_hardware_prediction_error_reduction_x": 1.187,
+    "twin_vs_real_qpu_pearson_r": 0.74795,
+    "raw_noisy_qpu_vs_noiseless_ideal_mae": 0.12292,
+    "theorem8_feedback_restored_vs_noiseless_ideal_mae": 0.10156,
+    "zero_noise_fidelity_error_reduction_x": 1.21,
+    "restored_vs_noiseless_ideal_pearson_r": 0.6749,
+    "sample_24_qubits": [
+      {
+        "qubit": 0,
+        "ideal_z": 0.95345,
+        "real_qpu_noisy_z": 0.85449,
+        "local_twin_predicted_noisy_z": 0.87717,
+        "theorem8_restored_ideal_z": 0.92872
+      },
+      {
+        "qubit": 1,
+        "ideal_z": 0.72238,
+        "real_qpu_noisy_z": 0.25488,
+        "local_twin_predicted_noisy_z": 0.25019,
+        "theorem8_restored_ideal_z": 0.73027
+      },
+      {
+        "qubit": 2,
+        "ideal_z": 0.60337,
+        "real_qpu_noisy_z": 0.5874,
+        "local_twin_predicted_noisy_z": 0.51046,
+        "theorem8_restored_ideal_z": 0.69458
+      },
+      {
+        "qubit": 3,
+        "ideal_z": 0.91341,
+        "real_qpu_noisy_z": 0.83301,
+        "local_twin_predicted_noisy_z": 0.75038,
+        "theorem8_restored_ideal_z": 1.0
+      },
+      {
+        "qubit": 4,
+        "ideal_z": 0.47712,
+        "real_qpu_noisy_z": 0.4585,
+        "local_twin_predicted_noisy_z": 0.37878,
+        "theorem8_restored_ideal_z": 0.57532
+      },
+      {
+        "qubit": 5,
+        "ideal_z": 0.92585,
+        "real_qpu_noisy_z": 0.87939,
+        "local_twin_predicted_noisy_z": 0.88387,
+        "theorem8_restored_ideal_z": 0.92114
+      },
+      {
+        "qubit": 6,
+        "ideal_z": 0.94935,
+        "real_qpu_noisy_z": 0.87256,
+        "local_twin_predicted_noisy_z": 0.88596,
+        "theorem8_restored_ideal_z": 0.93496
+      },
+      {
+        "qubit": 7,
+        "ideal_z": 0.70064,
+        "real_qpu_noisy_z": 0.58057,
+        "local_twin_predicted_noisy_z": 0.48195,
+        "theorem8_restored_ideal_z": 0.83578
+      },
+      {
+        "qubit": 8,
+        "ideal_z": 0.9596,
+        "real_qpu_noisy_z": 0.88525,
+        "local_twin_predicted_noisy_z": 0.81024,
+        "theorem8_restored_ideal_z": 1.0
+      },
+      {
+        "qubit": 9,
+        "ideal_z": 0.96801,
+        "real_qpu_noisy_z": 0.80859,
+        "local_twin_predicted_noisy_z": 0.43744,
+        "theorem8_restored_ideal_z": 1.0
+      },
+      {
+        "qubit": 10,
+        "ideal_z": 0.99164,
+        "real_qpu_noisy_z": 0.95117,
+        "local_twin_predicted_noisy_z": 0.93831,
+        "theorem8_restored_ideal_z": 1.0
+      },
+      {
+        "qubit": 11,
+        "ideal_z": 0.70131,
+        "real_qpu_noisy_z": 0.64502,
+        "local_twin_predicted_noisy_z": 0.64436,
+        "theorem8_restored_ideal_z": 0.70203
+      },
+      {
+        "qubit": 12,
+        "ideal_z": 0.94569,
+        "real_qpu_noisy_z": 0.89551,
+        "local_twin_predicted_noisy_z": 0.84227,
+        "theorem8_restored_ideal_z": 1.0
+      },
+      {
+        "qubit": 13,
+        "ideal_z": 0.80728,
+        "real_qpu_noisy_z": 0.69385,
+        "local_twin_predicted_noisy_z": 0.71024,
+        "theorem8_restored_ideal_z": 0.78886
+      },
+      {
+        "qubit": 14,
+        "ideal_z": 0.78137,
+        "real_qpu_noisy_z": 0.77588,
+        "local_twin_predicted_noisy_z": 0.72461,
+        "theorem8_restored_ideal_z": 0.837
+      },
+      {
+        "qubit": 15,
+        "ideal_z": 0.17162,
+        "real_qpu_noisy_z": 0.1001,
+        "local_twin_predicted_noisy_z": 0.16276,
+        "theorem8_restored_ideal_z": 0.09278
+      },
+      {
+        "qubit": 16,
+        "ideal_z": 0.29898,
+        "real_qpu_noisy_z": 0.24756,
+        "local_twin_predicted_noisy_z": 0.22284,
+        "theorem8_restored_ideal_z": 0.33323
+      },
+      {
+        "qubit": 17,
+        "ideal_z": 0.29901,
+        "real_qpu_noisy_z": 0.22705,
+        "local_twin_predicted_noisy_z": 0.24865,
+        "theorem8_restored_ideal_z": 0.27289
+      },
+      {
+        "qubit": 18,
+        "ideal_z": 0.90037,
+        "real_qpu_noisy_z": 0.82812,
+        "local_twin_predicted_noisy_z": 0.82194,
+        "theorem8_restored_ideal_z": 0.90716
+      },
+      {
+        "qubit": 19,
+        "ideal_z": 0.18254,
+        "real_qpu_noisy_z": 0.16357,
+        "local_twin_predicted_noisy_z": 0.12735,
+        "theorem8_restored_ideal_z": 0.22646
+      },
+      {
+        "qubit": 20,
+        "ideal_z": 0.85963,
+        "real_qpu_noisy_z": 0.79541,
+        "local_twin_predicted_noisy_z": 0.75285,
+        "theorem8_restored_ideal_z": 0.90934
+      },
+      {
+        "qubit": 21,
+        "ideal_z": 0.88359,
+        "real_qpu_noisy_z": 0.79004,
+        "local_twin_predicted_noisy_z": 0.49019,
+        "theorem8_restored_ideal_z": 1.0
+      },
+      {
+        "qubit": 22,
+        "ideal_z": 0.98467,
+        "real_qpu_noisy_z": 0.87842,
+        "local_twin_predicted_noisy_z": 0.86964,
+        "theorem8_restored_ideal_z": 0.99474
+      },
+      {
+        "qubit": 23,
+        "ideal_z": 0.20469,
+        "real_qpu_noisy_z": 0.2124,
+        "local_twin_predicted_noisy_z": 0.16626,
+        "theorem8_restored_ideal_z": 0.2671
+      }
+    ]
+  },
+  "full156q_all8layer_coupling_and_speculative_hard_decode": {
+    "coupled_modules": [
+      "tok_emb",
+      "engram",
+      "blocks.0",
+      "blocks.1",
+      "blocks.2",
+      "blocks.3",
+      "blocks.4",
+      "blocks.5",
+      "blocks.6",
+      "blocks.7",
+      "final_norm",
+      "lm_head"
+    ],
+    "total_chip_couplers": 176,
+    "active_ternary_couplers": 113,
+    "cross_layer_highway_couplers": 23,
+    "zero_weight_pruned_couplers": 63,
+    "isa_native_cz_gates": 226,
+    "speculative_hard_decoding": {
+      "sequence_length_tokens": 96,
+      "speculative_draft_window_K": 6,
+      "sequential_8layer_forward_passes": 96,
+      "quantum_speculative_parallel_batch_passes": 51,
+      "mean_accepted_tokens_per_pass": 1.882,
+      "forward_pass_reduction_x": 1.882,
+      "sequential_hard_decode_ms": 5.0553,
+      "quantum_speculative_hard_decode_ms": 15.2671,
+      "wall_clock_hard_decode_speedup_x": 0.331,
+      "lossless_bit_exact_agreement_with_greedy": true,
+      "qpu_156q_all8layer_mean_energy": -45.5496,
+      "qpu_156q_all8layer_best_energy": -77.52,
+      "random_156q_mean_energy": -0.0335,
+      "qpu_all8layer_cooling_sigma": 204.88
+    }
+  },
+  "honest_fidelity_demarcation": {
+    "exact_100pct_fidelity_regimes": [
+      "<=31-qubit arbitrary universal non-Clifford circuits (local CUDA QuatRotor + HyperStream, <1e-6 fp32 / <1e-15 fp64 residual)",
+      "156-qubit Clifford / stabilizer / PauliFrame192 circuits (exact 0-error symplectic tracking at ~400 MOPS/s)",
+      "156-qubit bounded-treewidth / Arf-IQP / 2D-BGK & disjoint causal lightcones (exact double-precision Statevector / Z_4 Gauss sum)"
+    ],
+    "calibrated_156q_hardware_twin_regime": "Full 156-qubit physical Heron r2 SPAM + per-coupler Pauli-Lindblad Digital Twin calibrated from live multi-depth folded-CZ feedback (predicts hardware noisy observables out-of-sample and restores noiseless expectations via Theorem 8 deconvolution in <1 ms locally)",
+    "irreducible_physical_qpu_regime": "Deep chaotic >31-qubit universal non-Clifford volume-law entangled BQP circuits (2^156 state space cannot be stored classically by Theorem 9; routed automatically to physical T0_IBM_QUANTUM_QPU)"
+  }
+}

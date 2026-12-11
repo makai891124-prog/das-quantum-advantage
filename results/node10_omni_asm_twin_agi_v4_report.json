@@ -1,0 +1,295 @@
+{
+  "milestone": "Node 10 \u2014 Cross-OS Omni-Assembly (`das-omni-asm`), Local 156Q Hardware-Equivalent Digital Twin & Self-Organizing AGI v4.0",
+  "timestamp_utc": "2026-12-11T22:03:19Z",
+  "elapsed_seconds": 9.876,
+  "lean4_module15_verification": {
+    "module": "OmniAssemblyHardDecodeAndTwin.lean (Module 15)",
+    "total_double_audited_theorems_across_15_modules": 222,
+    "zero_axiom_theorems": 26,
+    "leanchecker_fresh_audit_passed": true
+  },
+  "omni_asm_silicon_summary": {
+    "cpu_btec_avx256_speedup_x": 247.05,
+    "cpu_btec_billion_gates_per_s": 209.95,
+    "cpu_ternary_popcnt_gops": 157.53,
+    "gpu_ptx_ternary_popc_tops": 2.916,
+    "gpu_ptx_reversible_billion_trajectories_per_s": 659.71,
+    "cross_isa_x86_ptx_qiskit_bit_exact": true
+  },
+  "local_heron156_digital_twin_summary": {
+    "source_chip": "ibm_marrakesh",
+    "calibration_job_id": "dce74dnamn1s73ar4fig",
+    "local_speedup_vs_cloud_qpu_x": 25822.2,
+    "heldout_144q_twin_vs_real_qpu_mae": 0.10359,
+    "heldout_144q_twin_vs_real_qpu_pearson_r": 0.74795,
+    "theorem8_zero_noise_restored_mae": 0.10156,
+    "zero_noise_error_reduction_x": 1.21
+  },
+  "all8layer_156q_speculative_hard_decoding": {
+    "sequence_length_tokens": 96,
+    "speculative_draft_window_K": 6,
+    "sequential_8layer_forward_passes": 96,
+    "quantum_speculative_parallel_batch_passes": 51,
+    "mean_accepted_tokens_per_pass": 1.882,
+    "forward_pass_reduction_x": 1.882,
+    "sequential_hard_decode_ms": 5.0553,
+    "quantum_speculative_hard_decode_ms": 15.2671,
+    "wall_clock_hard_decode_speedup_x": 0.331,
+    "lossless_bit_exact_agreement_with_greedy": true,
+    "qpu_156q_all8layer_mean_energy": -45.5496,
+    "qpu_156q_all8layer_best_energy": -77.52,
+    "random_156q_mean_energy": -0.0335,
+    "qpu_all8layer_cooling_sigma": 204.88,
+    "memory_bound_gpu_hard_decode_benchmark": {
+      "cuda_available": true,
+      "gpu_device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "layer_shape": [
+        8,
+        2048,
+        2048
+      ],
+      "sequential_96pass_gpu_ms": 56.737,
+      "quantum_speculative_51pass_gpu_ms": 26.288,
+      "gpu_wall_clock_hard_decode_speedup_x": 2.158,
+      "cpu_small_256d_honest_control_speedup_x": 0.331
+    }
+  },
+  "self_organizing_omni_router_benchmark": {
+    "local_workloads_naive_total_us": 18730349,
+    "local_workloads_self_organized_total_us": 798,
+    "aggregate_local_pipeline_speedup_x": 23471.62,
+    "decisions": [
+      {
+        "workload": "BTEC_262K_ZERO_FLOAT_HARD_DECODE",
+        "naive_baseline_us": 39483,
+        "selected_backend": "GPU_NVIDIA_PTX",
+        "selected_latency_us": 67,
+        "speedup_vs_naive_x": 589.3
+      },
+      {
+        "workload": "TERNARY_32K_X_256_LLM_HARD_PROJECTION",
+        "naive_baseline_us": 848,
+        "selected_backend": "GPU_NVIDIA_PTX",
+        "selected_latency_us": 6,
+        "speedup_vs_naive_x": 141.33
+      },
+      {
+        "workload": "SMALL_BATCH_256X256_TERNARY_MICROKERNEL",
+        "naive_baseline_us": 18,
+        "selected_backend": "CPU_X86_ASM",
+        "selected_latency_us": 1,
+        "speedup_vs_naive_x": 18.0
+      },
+      {
+        "workload": "HERON156_NOISY_CIRCUIT_PREFLIGHT_AND_DECONVOLUTION",
+        "naive_baseline_us": 18690000,
+        "selected_backend": "LOCAL_156Q_TWIN",
+        "selected_latency_us": 724,
+        "speedup_vs_naive_x": 25814.92
+      },
+      {
+        "workload": "ALL_156Q_VOLUME_LAW_BOLTZMANN_DRAFT_BURST",
+        "naive_baseline_us": 18690000,
+        "selected_backend": "CLOUD_156Q_QPU",
+        "selected_latency_us": 18690000,
+        "speedup_vs_naive_x": 1.0
+      }
+    ]
+  },
+  "realtime_self_evolving_hard_decoder": {
+    "pre_tunnel_saddle_hard_acc": 0.47656,
+    "post_quantum_twin_tunnel_hard_acc": 0.5625,
+    "accepted_quantum_tunnels": 3,
+    "full_btec_vm_verification": {
+      "task_name": "node10_omni_parity_mux_carry8",
+      "device": "cuda",
+      "input_bits": 8,
+      "n_frames_64bit": 152,
+      "btec_file": "node10_omni_parity_mux_carry8.btec",
+      "btec_size_bytes": 1280,
+      "soft_test_acc": 1.0,
+      "hard_collapsed_test_acc": 1.0,
+      "zero_float_vm_test_acc": 1.0,
+      "torch_vs_btec_vm_bit_exact": true,
+      "gate_histogram": {
+        "NOT_A": 14,
+        "NOT_B": 11,
+        "FALSE": 5,
+        "NOT_A_OR_B": 10,
+        "NOR": 7,
+        "AND": 4,
+        "A_AND_NOT_B": 6,
+        "A": 14,
+        "XOR": 17,
+        "XNOR": 18,
+        "B": 10,
+        "NOT_A_AND_B": 10,
+        "A_OR_NOT_B": 6,
+        "NAND": 7,
+        "TRUE": 7,
+        "OR": 6
+      },
+      "decompiled_dnf_preview": "(~x0 & ~x1 & x2 & ~x3) | (~x0 & ~x1 & x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & x1 & x2 & ~x3) | (x0 & x1 & x2 & x3)",
+      "quantum_tunnel_escape": null,
+      "elapsed_sec": 4.415
+    },
+    "realtime_40tick_ratchet_initial_of_256": 128,
+    "realtime_40tick_ratchet_final_of_256": 256,
+    "realtime_40tick_final_accuracy": 1.0,
+    "realtime_40tick_regressions": 0,
+    "realtime_40tick_trajectory": [
+      128,
+      138,
+      148,
+      155,
+      165,
+      175,
+      185,
+      185,
+      195,
+      205,
+      215,
+      215,
+      225,
+      235,
+      245,
+      245,
+      255,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256
+    ]
+  },
+  "seven_tier_governor_snapshot": {
+    "hardware": {
+      "timestamp": 1797026599.5830426,
+      "cpu_threads": 24,
+      "ram_total_gib": 31.64,
+      "ram_free_gib": 17.21,
+      "commit_free_gib": 10.87,
+      "gpu_vram_total_mib": 16376.0,
+      "gpu_vram_used_mib": 3572.0,
+      "gpu_vram_free_mib": 12490.0,
+      "gpu_temp_c": 35.0,
+      "gpu_power_w": 51.66,
+      "gpu_util_pct": 16.0,
+      "free_disk_gib": {
+        "C": 620.39,
+        "D": 3122.88,
+        "E": 10662.51
+      },
+      "qwen4_35b_live": false,
+      "sage_7b_live": false
+    },
+    "vram_safety_cap_mib": 15400,
+    "tiers": {
+      "T0_IBM_QUANTUM_QPU": {
+        "tier_id": "T0_IBM_QUANTUM_QPU",
+        "name": "IBM 156Q Heron r2 Quantum QPU Triad (ibm_kingston / ibm_marrakesh / ibm_fez)",
+        "status": "READY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 86400,
+        "failover_target": "T5_CPU_SYMBOLIC",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T1_QWEN4_35B": {
+        "tier_id": "T1_QWEN4_35B",
+        "name": "Qwen4-35B-A3B-FP8 (56.07 GiB + Rank-32 TTT :8789)",
+        "status": "STANDBY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 45,
+        "failover_target": "T2_SAGES_7B",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T2_SAGES_7B": {
+        "tier_id": "T2_SAGES_7B",
+        "name": "Multi-Sage 7B GGUF Council (Coder-7B / DeepSeek-R1-7B :8788 CUDA/CPU)",
+        "status": "READY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 8,
+        "failover_target": "T5_CPU_SYMBOLIC",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T3_LOCAL_CUDA": {
+        "tier_id": "T3_LOCAL_CUDA",
+        "name": "RTX 4070 Ti SUPER BF16 Symplectic Wake-Sleep & BTEC Synth",
+        "status": "READY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 45,
+        "failover_target": "T4_COLAB_CLOUD",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T4_COLAB_CLOUD": {
+        "tier_id": "T4_COLAB_CLOUD",
+        "name": "Google Colab Pro+ Cloud GPU Cascade (2497.12 CCU)",
+        "status": "STANDBY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 1200,
+        "failover_target": "T5_CPU_SYMBOLIC",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T5_CPU_SYMBOLIC": {
+        "tier_id": "T5_CPU_SYMBOLIC",
+        "name": "24T CPU 10240-bit HDC + Rust Tensegrity Kernel + Lean 4.35 (Infinite Anchor)",
+        "status": "ACTIVE",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 0,
+        "failover_target": "T5_CPU_SYMBOLIC",
+        "activations": 1,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T6_OFFLINE_PUB": {
+        "tier_id": "T6_OFFLINE_PUB",
+        "name": "Offline Tectonic PDF + Resilient GitHub Milestone Sync",
+        "status": "READY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 120,
+        "failover_target": "T6_OFFLINE_PUB",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      }
+    },
+    "recent_events": [],
+    "liveness_invariant_holds": true
+  }
+}

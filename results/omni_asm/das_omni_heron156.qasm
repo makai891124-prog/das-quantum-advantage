@@ -1,0 +1,14 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+// Auto-Emitted by `das-omni-asm` for 156Q IBM Heron r2 Native-CZ ISA
+qubit[4] q;
+bit[4] c;
+x q[0];
+rz(pi/2) q[1]; sx q[1]; rz(pi/2) q[1]; cz q[0], q[1]; rz(pi/2) q[1]; sx q[1]; rz(pi/2) q[1];
+ccx q[0], q[1], q[2];
+rz(pi/2) q[3]; sx q[3]; rz(pi/2) q[3]; cz q[2], q[3]; rz(pi/2) q[3]; sx q[3]; rz(pi/2) q[3];
+ccx q[1], q[3], q[0];
+c[0] = measure q[0];
+c[1] = measure q[1];
+c[2] = measure q[2];
+c[3] = measure q[3];

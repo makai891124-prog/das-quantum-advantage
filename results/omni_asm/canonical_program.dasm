@@ -1,0 +1,6 @@
+; Canonical DAS-Omni-ASM Cross-Silicon Reversible & Quantum Program
+OMNI.X q0
+OMNI.CNOT q0, q1
+OMNI.CCX q0, q1, q2
+OMNI.CNOT q2, q3
+OMNI.CCX q1, q3, q0

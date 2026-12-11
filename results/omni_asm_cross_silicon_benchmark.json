@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-12-11T21:53:42Z",
+  "cpu_x86_64_asm_and_avx2": {
+    "engine": "das-omni-asm",
+    "os": "windows",
+    "arch": "x86_64",
+    "btec_trajectories": 262144,
+    "btec_gates": 128,
+    "btec_scalar_est_ms": 39.483,
+    "btec_asm64_ms": 0.594,
+    "btec_avx256_ms": 0.1598,
+    "btec_avx256_speedup_vs_scalar_x": 247.05,
+    "btec_billion_gate_evals_per_s": 209.95,
+    "btec_rdtsc_cycles": 386657,
+    "btec_256lane_exact_matches": 256,
+    "scalar_sample_ones": 13893,
+    "ternary_256x256_single_gemv_us": 0.832,
+    "ternary_popcnt_throughput_gops": 157.53,
+    "ternary_theorem2_exact_256rows": true,
+    "gemv_checksum": -1160000,
+    "dasm_cpu_out_hex": [
+      "4dd44dd44dd44dd4",
+      "9999999999999999",
+      "e1e1e1e1e1e1e1e1",
+      "1ee11ee11ee11ee1"
+    ],
+    "ptx_assembly_bytes": 5558,
+    "openqasm3_bytes": 452
+  },
+  "gpu_nvidia_ptx_direct_driver": {
+    "gpu_device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "driver_api_os": "nt",
+    "ptx_ternary_matrix_shape": [
+      32768,
+      256
+    ],
+    "ptx_ternary_exact_row_matches": "32768/32768",
+    "ptx_ternary_32k_x_256_latency_us": 5.753,
+    "ptx_ternary_popc_throughput_tops": 2.916,
+    "ptx_vs_x86_asm_vs_qiskit_reversible_exact": true,
+    "ptx_dasm_out_hex": [
+      "4dd44dd44dd44dd4",
+      "9999999999999999",
+      "e1e1e1e1e1e1e1e1",
+      "1ee11ee11ee11ee1"
+    ],
+    "qiskit_16basis_exact_matches": "16/16",
+    "ptx_reversible_billion_trajectories_per_s": 659.71
+  },
+  "emitted_artifacts": {
+    "ptx_file": "results/omni_asm/das_omni_kernels.ptx",
+    "openqasm3_file": "results/omni_asm/das_omni_heron156.qasm",
+    "dasm_source": "results/omni_asm/canonical_program.dasm"
+  }
+}
