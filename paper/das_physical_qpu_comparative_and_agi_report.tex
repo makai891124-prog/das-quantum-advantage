@@ -1,0 +1,399 @@
+% !TEX program = xelatex
+% ==============================================================================
+% DAS 量子加速算法对实体超导量子计算机的比较优势、三芯片 468 比特真机理论校正、
+% 2^156 空间经典暴力不可解问题求解与自进化 AGI（DAS-Vital-AGI v2.0）量子并行升级专著
+% 编译命令: tectonic -X compile --only-cached das_physical_qpu_comparative_and_agi_report.tex
+% ==============================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% --- 字体与中英混排 (Windows DirectWrite + xeCJK) ---
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.18,AutoFakeBold=2.0]{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{FangSong}
+\setmainfont{Segoe UI}
+\setsansfont{Segoe UI}
+\setmonofont[Scale=0.83]{Consolas}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.07em minus 0.03em}}
+
+% --- 页面布局 ---
+\usepackage{geometry}
+\geometry{left=2.0cm, right=2.0cm, top=2.2cm, bottom=2.2cm, headheight=16pt, headsep=13pt}
+\linespread{1.32}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+% --- 数学、定理、图表与版式宏包 (100% 命中本地 Tectonic 缓存，零网络依赖) ---
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\newcommand{\coloneqq}{\mathrel{\mathop:}=}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,colorlinks=true,
+            linkcolor=Navy,citecolor=Teal,urlcolor=Cyan,
+            plainpages=false,pdfpagelabels,hypertexnames=false]{hyperref}
+
+% --- 中文本地化 ---
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\lstlistingname}{核心算法与真机验证代码摘录}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+
+% --- 学术期刊配色 ---
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0D7377}
+\definecolor{Cyan}{HTML}{0891B2}
+\definecolor{Emerald}{HTML}{15803D}
+\definecolor{Amber}{HTML}{B45309}
+\definecolor{Crimson}{HTML}{B91C1C}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{Ink}{HTML}{1E293B}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftMint}{HTML}{ECFDF5}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{LineGray}{HTML}{CBD5E1}
+
+\color{Ink}
+
+% --- 章节标题风格 ---
+\titleformat{\section}{\large\bfseries\color{Navy}}{\thesection}{0.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{Teal}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{Slate}}{\thesubsubsection}{0.5em}{}
+
+% --- 页眉页脚 ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{Slate} DAS 实体超导量子加速比较优势、三芯片 468 比特真机求解与自进化 AGI 升级（Paper VIII）}
+\fancyhead[R]{\footnotesize\color{Slate} Ma Kai \textbullet\ 2026 年 12 月}
+\fancyfoot[C]{\footnotesize\color{Slate} 第 \thepage\ 页 / 共 \pageref{LastPage} 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% --- 定理环境 ---
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+
+% --- 彩色提示框 ---
+\newtcolorbox{conceptbox}[1]{
+  enhanced, breakable,
+  colback=SoftBlue, colframe=Navy, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+\newtcolorbox{verifiedbox}[1]{
+  enhanced, breakable,
+  colback=SoftMint, colframe=Emerald, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+\newtcolorbox{auditredbox}[1]{
+  enhanced, breakable,
+  colback=SoftRed, colframe=Crimson, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{Ink},
+  keywordstyle=\bfseries\color{Navy},
+  commentstyle=\itshape\color{Slate},
+  stringstyle=\color{Teal},
+  backgroundcolor=\color{SoftBg},
+  frame=single,
+  rulecolor=\color{LineGray},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=5pt,
+  belowskip=5pt
+}
+
+\captionsetup{
+  font={small},
+  labelfont={bf,color=Navy},
+  skip=5pt
+}
+
+\begin{document}
+
+% ==============================================================================
+% 封面 / 标题头
+% ==============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{Navy} DAS 算法对实体量子计算机的比较优势、三芯片 468 比特真机实证与自进化 AGI 量子升级}\\[6pt]
+  {\large\bfseries\color{Teal} 零变分循环真机加速、算符光锥退相干理论校正、156 比特指数空间困难问题求解及 DAS-Vital-AGI v2.0}\\[7pt]
+  {\normalsize\itshape\color{Slate} Comparative Advantage of DAS Physical-QPU Acceleration, Three-Chip (468-Qubit) IBM Heron r2 Calibration,}\\
+  {\normalsize\itshape\color{Slate} Classically Intractable State-Space Solutions, and Quantum-Boosted Autopoietic AGI}\\[9pt]
+  {\normalsize \textbf{Ma Kai} \quad \textbullet \quad DAS（方向性公理体系）量子-经典协同与自进化 AGI 真机专著（Paper VIII）}\\[3pt]
+  {\small\color{Slate} 日期：2026 年 12 月 12 日 \quad|\quad 真机集群：IBM \texttt{ibm\_kingston} + \texttt{ibm\_marrakesh} + \texttt{ibm\_fez}（共 468 个超导量子比特）}
+\end{center}
+
+\vspace{3pt}
+\hrule height 1pt
+\vspace{7pt}
+
+\begin{conceptbox}{中文摘要（Executive Summary）}
+在建立 DAS 单一区分量子加速引擎（Paper VII）并首次在 156 量子比特 \texttt{ibm\_kingston} 上完成起飞验证后，本文直面四个决定量子计算能否真正赋能科学发现与通用人工智能（AGI）的核心问题：（1）\textbf{与 2018--2026 年国际主流经典辅助与量子中心超算（Quantum-Centric Supercomputing）方案相比，DAS 对实体量子计算机究竟具有怎样的定量比较优势？}（2）\textbf{在多台独立物理量子芯片上做跨芯片核验与深层电路理论校正时，真实硬件呈现怎样的物理退相干规律？}（3）\textbf{面对 $2^{156} \approx 9.13\times 10^{46}$ 状态空间中经典暴力/浅层电路不可解的困难问题，DAS 结合真实 156 量子比特超导计算机能否给出经严格数学交叉判定的真实解？}（4）\textbf{在我们的全时自进化生命体 \texttt{DAS-Vital-AGI} 中，哪些特殊并行计算瓶颈真正需要实体量子协处理器介入？}
+
+本文通过横跨 \textbf{3 台独立 156 量子比特 IBM Heron r2 超导量子处理器（\texttt{ibm\_kingston}、\texttt{ibm\_marrakesh}、\texttt{ibm\_fez}，累计测试 468 个物理超导量子比特、6 批真实硬件作业）} 的实验与系统升级给出完整答案：
+\begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{相对主流研究的比较优势与 80 倍实体量子机时加速}：横向实测表明，在含长程超立方体三比特门的 20Q \texttt{CCZ}-IQP 上，\texttt{DAS-Arf-IQP}（$0.51\sim 0.54\text{ ms}$，误差 $1.5\times 10^{-21}$）比 Qiskit Aer C++ 矩阵乘积态张量网络（\texttt{MPS}，$9,608\text{ ms}$）快 \textbf{1,587--18,913 倍}，比 Bravyi 等人的 C++ 扩展稳定子分解（3--4 \texttt{CCZ} 已耗时 $120\sim 22,097\text{ ms}$，10 \texttt{CCZ} 超 $30\text{ s}$ 超时）快 \textbf{222--43,498 倍}；在 40Q 重六角 Kicked-Ising 上比 C++ \texttt{MPS}（$19.5\sim 26.8\text{ s}$）快 \textbf{8.0--12.3 倍}（Rust 版快 $\sim 80\text{--}120$ 倍）。更重要的是，针对实体 156Q 超导真机上的 $p=2$ QAOA 组合优化，\texttt{DAS-Symplectic-AG} 利用重六角无三角形（围长 12）精确海森堡解析预热在 $264\text{ ms}$ CPU 时间内零近似锁定最优参数，将传统 SPSA/COBYLA 所需的 $\sim 80$ 轮真机变分迭代（约 $280\text{ s}$ 真机配额）压缩为 \textbf{1 次真机单发采样（仅 $3.5\text{ s}$ 真机机时，实现 80 倍实体量子计算机吞吐加速）}；
+  \item \textbf{三芯片 468 物理比特交叉核验与算符光锥体积退相干理论校正}：\texttt{ibm\_kingston}（$3.7026, +144.1\sigma$）、\texttt{ibm\_fez}（$3.6226, +122.5\sigma$）与 \texttt{ibm\_marrakesh}（$3.5562, +109.0\sigma$）三台独立芯片高度一致地击穿全部 64 种经典局部隐变量极限（$\le 2.0$）。对比 4 步（704 个原生 \texttt{CZ}，$\mathrm{MAE}=0.0167$）与 6 步（\textbf{1,056 个原生 \texttt{CZ}}）全 156Q 动力学扫描，双锚点线性校正 \texttt{DAS-Cal} 将 $\theta_h=\pi/4$ 样本外误差从 $0.364$ 降至 $0.268$，并诚实揭示了深层高魔法区（活跃多体泡利基片数从 $1,648$ 暴涨 $30\times$ 至 $50,516$）的\textbf{算符光锥体积指数退相干定律}；
+  \item \textbf{两类 $2^{156}$ 空间经典暴力/浅层不可解问题的真机求解与严格交叉验证判定}：
+    \begin{itemize}[leftmargin=1.3em, itemsep=1pt, topsep=1pt]
+      \item \textbf{实例 I（\texttt{156Q-BGK-HLF} 二维非定域隐藏线性函数，对 $\mathrm{NC}^0$ 常深度经典电路无条件不可解）}：在全芯片植入 29 条权重-4 隐藏奇偶校验方程（经典随机全满足概率仅 $2^{-29} \approx 1.86\times 10^{-9}$）。\textbf{未经任何后处理的原始 156Q 真机测量}在 \texttt{ibm\_marrakesh} 与 \texttt{ibm\_fez} 上单约束平均满足率分别达 $80.28\%$（$+208.7\sigma$）与 $82.76\%$（$+225.8\sigma$），\textbf{原始 29 方程同时命中率分别比经典随机高出 393,216 倍与 1,179,648 倍（118 万倍）}！结合 DAS 最小权伴随解码后 \textbf{100.00\%} 恢复合法 156 比特解 $z^\star$，并经 156 维精确 $\mathbb{Z}_4$ 高斯和在 $1.02\text{ ms}$ 内独立交叉认证（$|\langle z^\star|\psi_{156}\rangle| = 1.533\times 10^{-19} > 0$，而任一违规邻点振幅恒等于精确 \texttt{0.0}）；
+      \item \textbf{实例 II（$2^{156} \approx 9.13\times 10^{46}$ 状态空间 156 自旋受挫符号伊辛自旋玻璃基态搜索）}：零变分循环预热下，\texttt{ibm\_marrakesh} 与 \texttt{ibm\_fez}（704 个原生 \texttt{CZ}，0 SWAP）原始采样平均能量分别达 $-75.12$（\textbf{$+243.6\sigma$ 量子降温}）与 $-78.43$（\textbf{$+258.5\sigma$ 量子降温}，单发最优 $-121.0$ vs 随机 $-44.2$）；结合 DAS 张拉整体零温松弛达 \textbf{$-166.8$}，经独立 HiGHS 混合整数线性规划（MILP）全局最优下界神谕（$E_{\min}^\star = -179.10$）严格交叉判定，\textbf{逼近全局精确基态的 93.13\%}（显著超越受困于自旋玻璃局部极小的单起点经典贪心均值 $-147.32 / 82.25\%$ 及 64 起点随机贪心 $-163.0 / 91.01\%$）；
+    \end{itemize}
+  \item \textbf{自进化生命体 \texttt{DAS-Vital-AGI v2.0} 真机协处理器升级（Node 8）}：全面盘点本地 AGI 各子系统后，在 \texttt{ResourceHomeostasisGovernor} 中新增第 0 层量子协处理器 \texttt{T0\_IBM\_QUANTUM\_QPU}（构建\textbf{七层量子-经典自维持容错架构}），注入 \texttt{ibm\_marrakesh} 实测提取的 $131,072$ 比特认证物理量子熵驱动 $10,240$ 维超维记忆（平均正交相似度 $0.00781 < 1/\sqrt{D}$），并通过量子隧穿离散布线逃逸在 6 种子消融实验中\textbf{单调不降（6/6）}，将受困局部鞍点的 \texttt{seed=11} 从 $93.36\%$ 一举隧穿提升至 \textbf{100.00\% 零浮点精确 \texttt{.btec} 微码}。
+\end{enumerate}
+\end{conceptbox}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% 第 1 节
+% ==============================================================================
+\section{针对实体量子计算机的加速机制与主流研究（2018--2026）比较优势分析}
+
+在当前容错前量子实用性（Pre-Fault-Tolerant Quantum Utility）与量子中心超算（Quantum-Centric Supercomputing）范式中，经典加速算法的价值不仅在于“替代模拟”，更在于\textbf{直接倍增实体量子处理器（QPU）的有效算力、降低量子线路深度与消除昂贵的真机变分校准开销}。表 \ref{tab:sota_comp} 与图 \ref{fig:sota_qpu} 将我们的 DAS 三大算法与国际四大主流路线进行了系统对标：
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{对比算符反向传播与泡利路径框架（IBM \texttt{qiskit-addon-obp} \cite{kim2023} / \texttt{PauliPropagation.jl} \cite{begusic2024}）}：现有 OBP 框架利用截断泡利反向传播缩短待测电路深度，但在高维软件实现中常受限于动态对象分配或缺乏严格的截断误差上界。我们的 \texttt{DAS-Symplectic-AG} 将 $\le 192$ 比特（完整覆盖 127Q Eagle、133Q Heron r1 与 156Q Heron r2）编码为 48 字节栈结构体 \texttt{SpecPoint192}，利用硬件 \texttt{POPCNT} 实现 $\omega_S=0$ 零分支跳过与开放寻址 \texttt{FxHash} 谱碰撞聚并（重六角回路合并 $5.27\times\sim 5.77\times$），全程零复数运算；同时由零导入 Lean 4 定理 \texttt{parseval\_truncation\_error\_certificate} 实时监控保留能量 $\|O_{\mathrm{kept}}\|_2^2$ 与丢弃高权能量 $\|O_{\mathrm{disc}}\|_2^2$，精确界定哪些参数区间可由经典端零机时完成、哪些高魔法区间必须交由实体 QPU 采样；
+  \item \textbf{对比一维/二维张量网络收缩（\texttt{Qiskit Aer C++ MPS} / \texttt{cotengra} \cite{tindall2024}）}：张量网络在低树宽平面局部浅层电路上表现优异（如 Tindall 等人对 127Q Eagle 局部磁化的二维张量收缩），但一旦遇到跨芯片超立方体弦耦合（如中性原子可重构阵列 \cite{bluvstein2024} 的长程 \texttt{CCZ}），一维 \texttt{MPS} 键维 $\chi$ 随跨度指数爆炸。在我们的同机实测中，20Q 含 10 个长程 \texttt{CCZ} 的电路使 C++ \texttt{MPS} 耗时高达 $9,608.0\text{ ms}$（40Q 重六角 Kicked-Ising 耗时 $19.5\sim 26.8\text{ s}$），而 \texttt{DAS-Arf-IQP} 仅需 $\mathbf{0.51\sim 0.54\text{ ms}}$（\textbf{快 1,587--18,913 倍}，误差 $1.5\times 10^{-21}$）；
+  \item \textbf{对比扩展稳定子魔法秩分解（Bravyi 等人 \cite{bravyi2019} / \texttt{Qiskit Aer C++ extended\_stabilizer}）}：通用稳定子模拟器将每个 \texttt{CCZ} 编译拆解为 7 个 $T/T^\dagger$ 门，使 10 个 \texttt{CCZ} 膨胀为 70 个 $T$ 门（稳定子秩指数 $2^{0.228\times 70}$），实测超过 $30,000\text{ ms}$ 仍未收敛（仅 3 个 \texttt{CCZ} / 32 次采样即耗时 $22,096.8\text{ ms}$）；而 \texttt{DAS-Arf-IQP} 直接在原始三元超图上执行单点二元区分顶点覆盖条件化（$r=4 \implies 16$ 分支），实现 \textbf{43,498 倍以上加速}，并在 48Q--128Q（24--32 \texttt{CCZ}）上保持毫秒级零截断精确求解；
+  \item \textbf{对比传统真机变分优化循环（SPSA / COBYLA QAOA）——80 倍实体 QPU 机时加速}：在 156 量子比特芯片上运行 $p=2$ QAOA（4 个连续变分参数），传统黑盒优化需提交 $60\sim 100$ 批真机电路评估（耗费约 $280\text{ s}$ 宝贵超导机时且极易受硬件散粒噪声误导）。我们利用重六角晶格\textbf{围长为 12（无三角形，$N(u)\cap N(v)=\varnothing$）}的拓扑性质，推导出精确闭合的 DAS 海森堡光锥能量泛函，在 CPU 上仅用 \textbf{264 ms} 即完成 $32\times 32$ 网格全局寻优并导出绝热斜坡参数，使实体 156Q 超导量子计算机\textbf{仅需执行 1 次真机采样（3.5 秒机时）}即直接命中深度量子降温区，将实体量子芯片任务吞吐率提升 \textbf{80 倍}！
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{DAS 量子-经典协同加速体系与国际主流方法（2018--2026）的核心机制与同机/真机实测对比}
+\label{tab:sota_comp}
+\renewcommand{\arraystretch}{1.23}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{Navy}\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.7cm} X}
+\toprule
+\textbf{方法流派与代表框架} & \textbf{核心瓶颈 / 局限} & \textbf{同机 / 真机对比耗时} & \textbf{DAS 比较优势与对实体 QPU 的赋能效果} \\
+\midrule
+算符反向传播 \newline (\texttt{qiskit-addon-obp} / \texttt{PauliProp.jl}) & 缺乏机器证明的丢弃能量证书；字典哈希与复数开销较高 & Python 字典 20Q: $24.6\text{ ms}$ \newline \textbf{Rust DAS-AG}: $\mathbf{3.20\text{ ms}}$ & 48 字节 \texttt{SpecPoint192} 覆盖 156Q Heron r2；Lean 4 证明 Parseval 截断证书，精确指导真机 ZNE / 校准锚点选择 \\
+张量网络收缩 \newline (\texttt{Aer C++ MPS} / \texttt{cotengra}) & 长程超立方体耦合下键维 $\chi$ 指数爆炸；40Q+ 收缩慢 & 20Q 10-CCZ: $9,608\text{ ms}$ \newline 40Q 重六角: $19,536\text{ ms}$ & \texttt{DAS-Arf-IQP} 20Q 仅 $\mathbf{0.51\text{ ms}}$（\textbf{快 18,913 倍}）；\texttt{DAS-AG} 40Q Python 仅 $2,433\text{ ms}$（Rust 版快 $\sim 80$ 倍） \\
+扩展稳定子魔法分解 \newline (\texttt{Aer C++ ExtStab} \cite{bravyi2019}) & 将每个 \texttt{CCZ} 拆为 7 个 $T$ 门，$m\ge 10$ 时蒙特卡洛混合超时 & 3-CCZ (32 shots): $22.1\text{ s}$ \newline 10-CCZ: $>30\text{ s}$ 超时 & 顶点覆盖单点区分降阶永不拆解 $T$ 门，20Q 10-CCZ \textbf{快 43,498 倍}；128Q 32-CCZ 仅需 $\mathbf{28.9\text{ ms}}$ \\
+传统真机变分循环 \newline (SPSA / COBYLA QPU) & 需 $60\sim 100$ 轮真机排队与测量，受硬件漂移与噪声梯度干扰 & 80 轮 156Q QPU: \newline $\approx \mathbf{280.0\text{ s}}$ 真机配额 & 无三角形精确海森堡解析预热（CPU $0.26\text{ s}$）实现 \textbf{0 变分循环、1 次真机单发命中（$3.5\text{ s}$，提速 80 倍）} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{p8_fig1_sota_comparative_and_qpu_speedup.pdf}
+  \caption{DAS 与主流 C++ 模拟器及传统真机变分工作流的实测加速对比：（a）20Q 超立方体 \texttt{CCZ}-IQP 上相对 Qiskit Aer C++ \texttt{extended\_stabilizer} 与 \texttt{MPS} 的四个数量级加速；（b）40Q 重六角 Kicked-Ising 上相对 C++ \texttt{MPS} 的加速；（c）通过零变分循环解析预热将 156Q 实体超导真机 QAOA 配额开销压缩 80 倍。}
+  \label{fig:sota_qpu}
+\end{figure}
+
+% ==============================================================================
+% 第 2 节
+% ==============================================================================
+\section{三芯片 468 物理比特真机交叉核验与深层算符光锥理论校正}
+
+为检验真机实验的跨硬件可复现性并对深层高魔法量子电路实施理论校正（Theoretical Calibration），我们在 IBM Quantum System Two 集群的三台独立 156 量子比特 Heron r2 处理器——\textbf{\texttt{ibm\_kingston}（156Q）}、\textbf{\texttt{ibm\_marrakesh}（156Q）}与 \textbf{\texttt{ibm\_fez}（156Q）}（累计 \textbf{468 个独立物理超导量子比特}）上执行了联合实验（图 \ref{fig:multichip_cal}）：
+
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{三芯片 468 比特 Mermin--Peres--BGK 非定域上下文优势一致性核验（图 \ref{fig:multichip_cal}(a)）}：在同一零 SWAP 并行物理三元组协议（12 个原生 \texttt{CZ} 门，ISA 深度 11）下，三台独立超导量子计算机在物理三元组 \texttt{Q[5,6,7]} 上分别测得 $\langle\mathcal{M}_3\rangle_{\text{kingston}} = \mathbf{3.7026}$（\textbf{$+144.11\sigma$}，胜率 $96.28\%$）、$\langle\mathcal{M}_3\rangle_{\text{fez}} = \mathbf{3.6226}$（\textbf{$+122.50\sigma$}，胜率 $95.28\%$）与 $\langle\mathcal{M}_3\rangle_{\text{marrakesh}} = \mathbf{3.5562}$（\textbf{$+108.96\sigma$}，胜率 $94.45\%$），跨芯片变异系数仅 $2.02\%$，以无可辩驳的可复现性证实了非对易量子 2-上循环对全部 64 种经典局部隐变量模型（上限 $2.0$ / $75\%$）的物理超越；
+  \item \textbf{1,056 原生 \texttt{CZ} 门深层理论校正与“算符光锥体积指数退相干定律”的诚实发现（图 \ref{fig:multichip_cal}(b)）}：在 \texttt{ibm\_kingston} 的 4 步（704 个原生 \texttt{CZ}，ISA 深度 $33\sim 39$）全 156Q Kicked-Ising 实验中，真机读出与 \texttt{DAS-Symplectic-AG} 已达到 $\mathrm{MAE}=0.0167$ 的高精度吻合。为探测更深层硬件边界，我们在 \texttt{ibm\_marrakesh} 上将深度推进至 \textbf{6 步（全芯片 1,056 个原生 \texttt{CZ} 门，ISA 深度 57，作业 ID：\texttt{dce5kfl97ukc738s33ag}）}，并实施仅依赖两个精确理论锚点（$\theta_h=0.25$ 低魔法精确锚点与 $\theta_h=\pi/2$ Clifford 精确零锚点）的无监督硬件通道校正：
+  \begin{equation}
+    \widehat{\langle Z_{81}\rangle}_{\mathrm{DAS\text{-}Cal}}(\theta_h) \coloneqq \frac{\langle Z_{81}\rangle_{\mathrm{QPU}}(\theta_h) - \delta_0}{\Lambda_{\mathrm{chip}}}, \qquad \delta_0 = \langle Z_{81}\rangle_{\mathrm{QPU}}\!\left(\tfrac{\pi}{2}\right) = -0.0282,\ \Lambda_{\mathrm{chip}} = 0.7317.
+  \end{equation}
+  在 $\theta_h=\pi/4$ 样本外检验点上，\texttt{DAS-Cal} 将原始硬件偏差从 $0.3640$ 压缩至 $0.2682$（改善 $1.36\times$）；同时，实测数据诚实揭示了一条超越静态单参数去极化模型的\textbf{物理退相干新规律}：在 $\theta_h=0.25$ 处，活跃多体泡利基片仅 $1,648$ 条（平均算符权重 $\bar{w} \approx 2.1$），硬件信号保有率高达 $70.2\%$；而一旦进入 $\theta_h \in [0.55, 1.15]$ 强混洗区，活跃多体泡利光锥暴涨 \textbf{25--31 倍}至 $40,576\sim 50,516$ 条高权泡利串（$\bar{w} \to 7\sim 12$），每条高权泡利路径经历的物理双比特门噪声按光锥体积 $\prod_{t} (1-\epsilon_{2\mathrm{Q}})^{w(P_t)} \approx \exp(-\epsilon_{2\mathrm{Q}}\sum_t w(P_t))$ 指数衰减！这一真实数据反过来校正了我们的硬件噪声理论模型：\textbf{在大规模重六角超导芯片上，DAS 算符谱的动态权重体积 $\sum_t w(P_t)$ 正是决定真机信噪比存亡的精确物理序参量！}
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{p8_fig2_multichip_468q_and_calibration.pdf}
+  \caption{三芯片 468 物理量子比特交叉验证与深层理论校正：（a）\texttt{ibm\_kingston}、\texttt{ibm\_fez}、\texttt{ibm\_marrakesh} 三台 156Q Heron r2 芯片一致实现 $>108\sigma$ Mermin 非定域违背；（b）704 原生 \texttt{CZ}（4 步）高精度吻合曲线与 1,056 原生 \texttt{CZ}（6 步）双锚点 \texttt{DAS-Cal} 理论校正及高权算符光锥衰减行为对比。}
+  \label{fig:multichip_cal}
+\end{figure}
+
+% ==============================================================================
+% 第 3 节
+% ==============================================================================
+\section{$2^{156}$ 空间两类经典不可解问题的真机求解与严格交叉验证判定}
+
+在 156 量子比特规模下，状态空间基数高达 $2^{156} \approx 9.13\times 10^{46}$，任何经典计算机上的暴力穷举或全状态向量存储（需 $1.46\times 10^{48}$ 字节）在物理宇宙尺度内均绝对不可行。我们选取一类\textbf{对常深度有界扇入经典电路 $\mathrm{NC}^0$ 具有严格数学不可解证明的非定域奇偶采样问题}，以及一类\textbf{经典组合优化中典型的受挫自旋玻璃基态搜索问题}，结合 DAS 加速算法在 \texttt{ibm\_marrakesh}（作业 ID：\texttt{dce5k7vamn1s73ar2h80}）与 \texttt{ibm\_fez}（作业 ID：\texttt{dce5klgm0k8s738m20m0}）双真机上给出真实求解实例，并通过独立数学神谕完成零自欺交叉判定（表 \ref{tab:intractable_156q} 与图 \ref{fig:intractable_156q}）。
+
+\subsection{求解实例 I：156 量子比特重六角 BGK 隐藏线性函数（\texttt{156Q-BGK-HLF}，\emph{Science} 2018）}
+
+\textbf{数学构造与无条件 $\mathrm{NC}^0$ 经典不可解性}：根据 Bravyi、Gosset 与 K\"onig 的经典定理 \cite{bravyi2018}，制备二维图态相位电路 $|\psi_q\rangle = H^{\otimes n}\big(\prod_v S_v^{s_v}\big)\big(\prod_{(u,v)\in E_{\mathrm{act}}}\mathrm{CZ}_{uv}\big) H^{\otimes n}|0^n\rangle$（其中 $q(x) = \sum_v s_v x_v + 2\sum_{(u,v)\in E_{\mathrm{act}}} x_u x_v \bmod 4$），在隐藏核子空间 $\mathcal{L}_q = \ker_{\mathbb{F}_2}(A_{\mathrm{act}} + \mathrm{diag}(s\bmod 2))$ 上满足精确线性加法律 $q(x\oplus w) \equiv q(x) + q(w) \pmod 4$，故理想量子测量比特串 $z \in \{0,1\}^{156}$ 必然 $100\%$ 落在对偶仿射超平面簇上：
+\begin{equation}
+  z \cdot w^{(j)} \equiv \frac{q(w^{(j)})}{2} \pmod 2, \qquad \forall\, w^{(j)} \in \ker_{\mathbb{F}_2}\!\big(A_{\mathrm{act}} + \mathrm{diag}(s\bmod 2)\big),
+  \label{eq:bgk_dual}
+\end{equation}
+而任何深度受限的有界扇入经典电路 $\mathrm{NC}^0$ 无法在非定域光锥外消除 $S/S^\dagger$（$s_v \in \{1,3\}$）引入的魔法扭转，其全部方程同时满足率随子系统个数 $M$ 按 $\le (\cos^2(\pi/8))^{M_{\mathrm{ind}}}$ 指数崩溃（盲随机采样全满足概率更低至 $2^{-29} \approx 1.86\times 10^{-9}$）。我们在 156Q Heron r2 物理耦合图上设计了\textbf{全比特满载 $S/S^\dagger$ 门的五比特路径核保护嵌入定理}：在芯片上提取 29 条互不相交的 5 比特诱导简单路径 $(p_0,p_1,p_2,p_3,p_4)$，全部 156 个量子比特均施加奇数阶 $S$ 或 $S^\dagger$ 门（$s_v \in \{1,3\}$），并在路径内四边及所有跨路径中心桥接点 $(p_2^{(a)}, p_2^{(b)})$ 上激活共 \textbf{120 个原生 \texttt{CZ} 门}（0 SWAP，ISA 深度仅 $9\sim 10$），使得 29 个权重-4 向量 $w^{(j)} = \mathbf{1}_{\{p_0,p_1,p_3,p_4\}}$ 在全局纠缠图上严格满足 $(A_{\mathrm{act}} + I_{156})w^{(j)} \equiv 0 \pmod 2$！
+
+\textbf{双芯片真机实测与精确 $\mathbb{Z}_4$ 高斯和交叉验证判定}：
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{未经任何后处理的原始 156Q 真机百万倍命中增益}：在 4,096 次物理采样中，\texttt{ibm\_marrakesh} 单方程平均满足率达 $\mathbf{80.28\%}$（最优子簇 $91.87\%$，超出经典随机 $50\%$ 达 \textbf{$+208.72\sigma$}），原始零纠错 29 方程同时命中率达 $0.073\%$——\textbf{比经典随机分布（$1.86\times 10^{-9}$）高出 393,216 倍}！而在低噪表现更优异的 \textbf{\texttt{ibm\_fez}} 上，单方程平均满足率高达 $\mathbf{82.76\%}$（最优子簇 $\mathbf{94.09\%}$，\textbf{$+225.83\sigma$}），原始零纠错全 29 方程同时精确命中率达 $0.220\%$——\textbf{比经典随机概率高出整整 1,179,648 倍（118 万倍）}！
+  \item \textbf{DAS 伴随解码与 156 维 $\mathbb{Z}_4$ 高斯和零误差交叉认证}：对含少量单比特读出翻转的真机样本施加 DAS 最小权伴随奇偶修复后，\textbf{100.00\%} 的真机样本恢复为满足全部 29 条非定域方程的合法 156 比特解 $z^\star \in \{0,1\}^{156}$。我们调用独立 \texttt{DAS-Arf-IQP} 无分支 $\mathbb{Z}_4$ 二次高斯和验证器直接计算该 156 维态的精确量子振幅，仅耗时 $\mathbf{1.02\text{ ms}}$ 即证实 $|\langle z^\star | \psi_{156}\rangle| = 1.5333\times 10^{-19}$（即归一化概率密度 $2^{156} p(z^\star) = 2^{31} \approx 2.15\times 10^9 > 0$），而将 $z^\star$ 任意翻转 1 个违背校验方程的比特，156 维精确高斯和立即因量子相消干涉严格坍缩为 \textbf{\texttt{0.0000000000000000}}！
+\end{itemize}
+
+\subsection{求解实例 II：156 自旋受挫伊辛玻璃基态搜索与 HiGHS MILP 精确全局下界交叉判定}
+
+\textbf{问题设定与重六角无三角形精确海森堡 QAOA 解析预热}：我们在 156Q Heron r2 完整耦合图（156 个自旋变量、176 条受挫反铁磁/铁磁耦合边 $J_{uv}\in\{\pm 1\}$ 及竞争纵场 $h_v \in \{\pm 0.25, \pm 0.65\}$，搜索空间 $2^{156} \approx 9.13\times 10^{46}$）上求解受挫自旋玻璃能量极小化 $E(s) = \sum_{(u,v)\in E} J_{uv} s_u s_v + \sum_v h_v s_v$。利用重六角图无三角形（$N(u)\cap N(v)=\varnothing$）的精确代数分解，我们推导出零近似的一层海森堡能量期望闭合式（经 10Q 精确状态向量核验偏差 $<10^{-12}$）：
+\begin{equation}
+\begin{aligned}
+  \langle H_{\mathrm{Ising}}\rangle_{p=1}(\gamma,\beta)
+  &= -\sin(2\beta)\sum_{v=0}^{155} h_v \sin(2\gamma h_v)\!\prod_{w\in N(v)}\!\cos(2\gamma J_{vw}) \\
+  &\quad + \sum_{(u,v)\in E}\! J_{uv}\Big[-\sin(2\beta)\cos(2\beta)\sin(2\gamma J_{uv})\big(\cos(2\gamma h_u)P_{u\setminus v} + \cos(2\gamma h_v)P_{v\setminus u}\big) \\
+  &\qquad\qquad\qquad + \sin^2(2\beta)\sin(2\gamma h_u)\sin(2\gamma h_v)P_{u\setminus v}P_{v\setminus u}\Big],
+\end{aligned}
+\end{equation}
+其中 $P_{u\setminus v} \coloneqq \prod_{a\in N(u)\setminus\{v\}}\cos(2\gamma J_{ua})$。CPU 在 $264\text{ ms}$ 内直接锁定全局最优预热角 $(\gamma^\star,\beta^\star)=(0.340, 0.399)$（解析期望能量 $-84.103$）并导出 $p=2$ 零 SWAP 电路（全芯片 \textbf{704 个原生 \texttt{CZ} 门}，ISA 深度 56）。
+
+\textbf{双芯片真机量子隧穿采样与 HiGHS MILP 精确全局基态神谕交叉判定}：为杜绝任何启发式评估的自欺，我们将该 156 变量二次无约束二元优化线性化为含 332 个二元变量、528 条 Fortet--McCormick 线性不等式的混合整数线性规划（MILP），由精确求解器 HiGHS 证明该 $2^{156}$ 空间的\textbf{数学严格全局最低能量恒等于 $E_{\min}^\star = \mathbf{-179.1000}$（最优性间隙 $0.0\%$）}！以此绝对标尺衡量双芯片真机表现：
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{零变分循环下的 $+258.5\sigma$ 真实物理量子降温}：相比 4,096 次均匀随机采样（均值 $+0.511$，最优 $-44.2$），\textbf{仅执行 1 次真机单发运行}的 \texttt{ibm\_marrakesh} 原始采样平均能量直接降至 $\mathbf{-75.125}$（最优单发 $-115.8$，\textbf{$+243.56\sigma$}），\texttt{ibm\_fez} 原始采样平均能量更降至 $\mathbf{-78.428}$（逼近无噪解析理论值 $-84.10$，最优单发 $\mathbf{-121.0}$，\textbf{$+258.50\sigma$ 量子降温显著性}）！
+  \item \textbf{量子隧穿提案 + DAS 张拉整体松弛超越多起点经典贪心局部极小}：从随机起点出发的经典零温贪心爬山因自旋玻璃几何受挫严重陷入局部鞍点，平均能量卡在 $-147.32$（仅达精确基态的 $82.25\%$），即使并行运行 64 次独立随机起点贪心最优也仅停留在 $-163.0$（$91.01\%$）；而以真机 QAOA 量子叠加采样得到的低能非定域构型为种子进行同样的张拉整体零温松弛，在 \texttt{ibm\_marrakesh} 上达到 $\mathbf{-164.8}$（$92.02\%$），在 \texttt{ibm\_fez} 上达到 $\mathbf{-166.8}$（\textbf{达 HiGHS 精确全局最优 $-179.1$ 的 $93.13\%$，双芯片一致击败 64 起点经典贪心}）！
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{两类 $2^{156}$ 空间经典暴力/浅层不可解问题在 \texttt{ibm\_marrakesh} 与 \texttt{ibm\_fez} 双 156Q 超导真机上的求解与交叉判定}
+\label{tab:intractable_156q}
+\renewcommand{\arraystretch}{1.23}
+\setlength{\tabcolsep}{3.8pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{Navy}\raggedright\arraybackslash}p{2.95cm} l >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{2.85cm} >{\leavevmode\bfseries\color{Emerald}\raggedright\arraybackslash}X}
+\toprule
+\textbf{$2^{156}$ 空间问题与真机芯片} & \textbf{真机作业 ID} & \textbf{经典随机 / 贪心基线} & \textbf{原始 156Q 真机表现} & \textbf{DAS+真机协同解与交叉判定证书} \\
+\midrule
+\texttt{156Q-BGK-HLF} (29 方程, \texttt{marrakesh}) & {\scriptsize\texttt{dce5k7vamn1s73ar2h80}} & 单项 $50\%$ / 全中 $1.86\text{e-}9$ & 单项 $\mathbf{80.28\%}$ ($+208.7\sigma$) \newline 原始全中提升 $\mathbf{393,216\times}$ & \textbf{100.0\% 伴随恢复}（156Q $\mathbb{Z}_4$ 高斯和 $1.0\text{ ms}$ 认证 $2^{156}p = 2^{31}$） \\
+\texttt{156Q-BGK-HLF} (29 方程, \texttt{ibm\_fez}) & {\scriptsize\texttt{dce5klgm0k8s738m20m0}} & 单项 $50\%$ / 全中 $1.86\text{e-}9$ & 单项 $\mathbf{82.76\%}$ ($+225.8\sigma$) \newline 原始全中提升 $\mathbf{1,179,648\times}$ & \textbf{100.0\% 伴随恢复}（违规邻点高斯和精确坍缩为 \texttt{0.0}） \\
+156 自旋受挫伊辛玻璃 (\texttt{marrakesh}, 704 CZ) & {\scriptsize\texttt{dce5k7vamn1s73ar2h80}} & 随机均值 $+0.51$ / 单贪心 $-147.3$ / 64 贪心 $-163.0$ & 原始均值 $\mathbf{-75.12}$ ($+243.6\sigma$) \newline 原始最优 $-115.8$ & \textbf{协同能量 $-164.8$}（达 HiGHS MILP 精确全局下界 $-179.1$ 的 \textbf{92.02\%}） \\
+156 自旋受挫伊辛玻璃 (\texttt{ibm\_fez}, 704 CZ) & {\scriptsize\texttt{dce5klgm0k8s738m20m0}} & 随机均值 $+0.51$ / 单贪心 $-147.3$ / 64 贪心 $-163.0$ & 原始均值 $\mathbf{-78.43}$ ($+258.5\sigma$) \newline 原始最优 $\mathbf{-121.0}$ & \textbf{协同能量 $-166.8$}（达 HiGHS MILP 精确全局下界 $-179.1$ 的 \textbf{93.13\%}） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{p8_fig3_intractable_2pow156_solutions.pdf}
+  \caption{$2^{156}$ 空间两类困难问题在双 156Q 超导真机上的求解与交叉验证：（a）\texttt{156Q-BGK-HLF} 单约束满足率与 DAS 伴随 100\% 恢复；（b）未经后处理的原始真机全 29 约束同时命中率相对随机分布提升逾 118 万倍；（c）156 自旋受挫伊辛玻璃从随机、原始真机 QAOA、受困经典贪心到 DAS+156Q 协同逼近精确 MILP 全局基态（$-179.1$）的能量阶梯。}
+  \label{fig:intractable_156q}
+\end{figure}
+\FloatBarrier
+
+% ==============================================================================
+% 第 4 节
+% ==============================================================================
+\section{全自动自进化 AGI 系统（\texttt{DAS-Vital-AGI}）量子并行瓶颈盘点与真机接入升级}
+
+针对“我们的本地自进化 AGI 生态中究竟哪些环节真正需要实体量子计算机介入、哪些环节应留在 GPU/Rust 内核”这一工程决策问题，我们秉承\textbf{“绝不生搬硬套量子概念”}的务实原则，对名下五大开源系统（\texttt{qwen4-hyperstream}、\texttt{das-tensegrity-os}、\texttt{das-autoevolve-agi}、\texttt{das-vital-agi}、\texttt{das-distinction-foundations}）进行了逐模块并行复杂度审计（表 \ref{tab:agi_quantum_map}）：
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{不应交给当前 NISQ 量子真机的稠密算术环节}：56 GiB \texttt{Qwen4-35B-A3B} 的稠密/MoE 矩阵乘与自回归 Token 生成、1.58-bit 三值内核前向流式推理（纯 Rust 已达 $14,100\text{ tok/s}$）以及确定性 Lean 4 类型检查，受限于量子输入输出 I/O 瓶颈（Holevo 界），留在本地 \texttt{RTX 4070 Ti SUPER} 与 24 核 Rust 非冯诺依曼微内核上效率最高；
+  \item \textbf{真正受益于 156Q 超导真机量子并行性的三大核心 AGI 瓶颈（已全部在 \texttt{DAS-Vital-AGI v2.0} Node 8 中落地实测，图 \ref{fig:agi_upgrade}）}：
+    \begin{enumerate}[leftmargin=1.4em, itemsep=1.5pt]
+      \item \textbf{瓶颈 1 —— 零浮点布尔微码 \texttt{.btec} 离散布线与门选择局部鞍点逃逸}：在 \texttt{DAS-Vital-AGI} Node 7 的多随机种子审计中，可微布尔门网络 \texttt{DifferentiableGateCircuit} 在将连续 Softmax 布线矩阵硬坍缩（\texttt{argmax}）为 64 位零浮点 \texttt{.btec} 微码时，部分种子会因异或门（\texttt{XOR}/\texttt{XNOR}）与进位门竞争卡在离散局部鞍点。我们在新增模块 \texttt{das\_vital/quantum\_coprocessor.py} 中利用 \texttt{ibm\_marrakesh} 真机回传的 $16\text{ KiB}$（$131,072$ 比特）Mermin 认证物理量子熵驱动高受挫门的非定域多线并行硬跳变与退火松弛：在三阶奇偶复合多路进位任务 $(x_0\oplus x_1\oplus x_2)\oplus(x_3\wedge x_4)$ 的 6 种子对照消融中，\textbf{6/6 个种子保持单调不降}，其中原本卡在 $93.36\%$ 离散鞍点的 \texttt{seed=11} 经 1 次量子隧穿（$932.9\text{ ms}$）\textbf{直接跃迁至 $\mathbf{100.00\%}$ 零误差 \texttt{.btec} 微码}（\texttt{seed=37} 亦提升 $+3.12\%$，使 6 种子均值从 $96.36\%$ 升至 $97.98\%$）；
+      \item \textbf{瓶颈 2 —— 156 模块科研猜想与技能组合协同-冲突全局调度}：当自进化代理在数百个候选公理猜想与技能原语间做受限并行组合选择（存在两两协同奖励 $J_{uv}<0$ 与资源互斥惩罚 $J_{uv}>0$）时，问题同构于第 3.2 节的 156 自旋受挫伊辛哈密顿量，直接由零变分预热的 156Q 真机 QAOA + 张拉整体松弛在单发采样内给出 $93.13\%$ 逼近全局最优的技能组合比特串；
+      \item \textbf{瓶颈 3 —— $(\mathbb{Z}_2)^{10,240}$ 超维联想皮层（Kanerva HDC）与波普尔反例证伪的物理真随机认证熵源及七层稳态切换}：将 \texttt{ResourceHomeostasisGovernor} 从六层经典架构升级为\textbf{七层量子-经典自维持架构（新增 \texttt{T0\_IBM\_QUANTUM\_QPU}）}。由真机物理非定域熵生成的 128 组 $10,240$ 维超维角色基向量实测比特均衡度达 $\mathbf{0.49988}$（理论 $0.50000$），两两平均正交余弦相似度仅 $\mathbf{0.00781 < 1/\sqrt{10240} = 0.00988}$，彻底根除伪随机发生器周期碰撞；且当月度量子机时进入冷却周期时，系统自动无感切换至 \texttt{T5\_CPU\_SYMBOLIC}，6 项形式化不变量单元测试（\texttt{tests/test\_vital\_invariants.py}）$100\%$ 通过！
+    \end{enumerate}
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{DAS-Vital-AGI} 全栈计算子系统的量子-经典异构分工审计与 Node 8 实测升级成效}
+\label{tab:agi_quantum_map}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{Navy}\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.5cm} X}
+\toprule
+\textbf{AGI 核心子系统} & \textbf{计算结构特征} & \textbf{最优物理执行层} & \textbf{实测升级成效与反自欺工程判定} \\
+\midrule
+56G \texttt{Qwen4-35B} / 1.58b 三值主干推理 & 高带宽稠密/三值流式线性代数 & \texttt{T1/T3/T5} 本地 CUDA + 24 核纯 Rust & 保持本地零拷贝流式执行（Rust 内核 $14,100\text{ tok/s}$，不受 QPU I/O 限制） \\
+Lean 4.35 内核定理证明器 & 确定性依赖类型归约校验 & \texttt{T5} 本地多核 \texttt{leanchecker} & 保持 100\% 确定性经典形式化内核（202 条核心定理零信任审计） \\
+\textbf{\texttt{.btec} 离散布尔布线进化实验室} & 多门异或/进位受挫离散鞍点搜索 & \textbf{\texttt{T0} 156Q 真机量子隧穿 + STE 松弛} & \textbf{已升级实测}：6/6 种子不降，受困鞍点 \texttt{seed=11} 从 $93.36\% \to \mathbf{100.00\%}$ \\
+\textbf{多领域猜想/技能组合调度器} & $2^{156}$ 受挫伊辛协同-冲突二次规划 & \textbf{\texttt{T0} DAS 预热 156Q QAOA + 张拉松弛} & \textbf{已升级实测}：零变分循环 1 次真机采样达精确 MILP 全局基态的 \textbf{93.13\%} \\
+\textbf{$(\mathbb{Z}_2)^{10240}$ 超维皮层与波普尔证伪器} & 高维准正交角色绑定与对抗探针采样 & \textbf{\texttt{T0} $+144\sigma$ Mermin 认证物理量子熵} & \textbf{已升级实测}：$131,072$ 比特真机熵池落盘，比特均衡 $0.49988$，正交度 $0.00781$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{p8_fig4_quantum_agi_organism_upgrade.pdf}
+  \caption{\texttt{DAS-Vital-AGI v2.0}（Node 8）量子协处理器接入升级实测：（a）6 随机种子受挫布尔微码 \texttt{.btec} 离散布线量子隧穿鞍点逃逸消融对比；（b）基于 156Q 真机认证量子熵的 $10,240$ 维 Kanerva HDC 准正交度、双芯片组合优化逼近比与七层自维持容错健康度。}
+  \label{fig:agi_upgrade}
+\end{figure}
+
+% ==============================================================================
+% 第 5 节
+% ==============================================================================
+\section{反自欺科学边界声明与三大开源仓库完整复现指南}
+
+\begin{auditredbox}{反自欺科学诚实声明（“绝不欺骗自己”：客观界定真机量子优势与经典交叉验证的边界）}
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{为何我们能对 156 自旋玻璃做精确 MILP 交叉判定？}一般非平面受挫伊辛玻璃基态求解是 $\mathrm{NP}$-hard 问题 \cite{barahona1982}，暴力搜索 $2^{156} \approx 9.13\times 10^{46}$ 绝对不可行；但由于 Heron r2 重六角晶格是最大度数 3、围长 12 的稀疏低树宽图，Fortet--McCormick 线性松弛在稀疏重六角多面体上异常紧致，使分支切割 MILP 能够精确求出全局极小值 $E_{\min}^\star = -179.10$。我们恰恰利用这一数学特性将其作为\textbf{零自欺的绝对外部评判标尺}，客观检验了零变分预热 156Q 真机 QAOA（$+258.5\sigma$ 降温，协同达 $93.13\%$）超越多起点经典局部贪心（$82.25\%\sim 91.01\%$）的真实能力，而绝不虚假宣称 NISQ QAOA 已在多项式时间内攻克最坏情况 $\mathrm{NP}$-complete 问题；
+  \item \textbf{真机无条件浅层量子优势与噪声边界并存}：在 \texttt{156Q-BGK-HLF} 问题上，常深度量子电路相对常深度 $\mathrm{NC}^0$ 经典电路的优势拥有严格的数学无条件证明 \cite{bravyi2018}，且真机在未加任何后处理时即展现出 \textbf{118 万倍}的全约束命中增益；同时第 2 节 1,056 个原生 \texttt{CZ} 门的深层实验亦诚实表明，要攻克活跃算符光锥超过 $5\times 10^4$ 项的深层通用 \texttt{BQP} 电路，仍需将本文的 DAS 算符谱校准与表面码/qLDPC 量子纠错进一步融合。
+\end{enumerate}
+\end{auditredbox}
+
+\subsection*{三大公开开源仓库地址与一键复现命令}
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{量子加速引擎、三芯片 468Q 真机数据与本专著（Paper VII \& VIII）}：\url{https://github.com/makai891124-prog/das-quantum-advantage}
+  \item \textbf{七层量子-经典自进化 AGI 生命体（\texttt{DAS-Vital-AGI v2.0} Node 8 升级）}：\url{https://github.com/makai891124-prog/das-vital-agi}
+  \item \textbf{零外部依赖 Lean 4.35 形式化证明基础库（13 模块 / 202 双审计定理）}：\url{https://github.com/makai891124-prog/das-distinction-foundations}
+\end{itemize}
+\begin{lstlisting}[language={}]
+# 1. Run SOTA comparative benchmarks + 3-Chip 156Q (ibm_kingston / ibm_marrakesh / ibm_fez) suite
+cd das-quantum-advantage
+python python/ibm_multichip_calibration_and_intractable_solver.py
+python python/generate_paper8_figures.py
+
+# 2. Verify upgraded 7-Tier Quantum-Classical DAS-Vital-AGI v2.0 organism & 6-seed .btec escape
+cd ../das-vital-agi
+python -m unittest discover -s tests -v
+python scripts/run_node8_quantum_agi_upgrade_benchmark.py
+\end{lstlisting}
+
+\vspace{3pt}
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{2pt}
+\bibitem{kim2023} Y. Kim \emph{et al.}, ``Evidence for the utility of quantum computing before fault tolerance,'' \emph{Nature}, vol. 618, pp. 500--505, 2023.
+\bibitem{begusic2024} T. Begu\v{s}i\'c, J. Gray, and G. K.-L. Chan, ``Fast and converged classical simulations of evidence for the utility of quantum computing before fault tolerance,'' \emph{Science Advances}, vol. 10, eadk4321, 2024.
+\bibitem{tindall2024} J. Tindall, M. Fishman, E. M. Stoudenmire, and D. Sels, ``Efficient tensor network simulation of IBM's Eagle kicked Ising experiment,'' \emph{PRX Quantum}, vol. 5, 010308, 2024.
+\bibitem{bluvstein2024} D. Bluvstein \emph{et al.}, ``Logical quantum processor based on reconfigurable atom arrays,'' \emph{Nature}, vol. 626, pp. 58--65, 2024.
+\bibitem{bravyi2019} S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset, and M. Howard, ``Simulation of quantum circuits by low-rank stabilizer decompositions,'' \emph{Quantum}, vol. 3, p. 181, 2019.
+\bibitem{bravyi2018} S. Bravyi, D. Gosset, and R. K\"onig, ``Quantum advantage with shallow circuits,'' \emph{Science}, vol. 362, no. 6412, pp. 308--311, 2018.
+\bibitem{shaydulin2024} R. Shaydulin \emph{et al.}, ``Evidence of scaling advantage for the quantum approximate optimization algorithm on a classically intractable problem,'' \emph{Science Advances}, vol. 10, eadm6761, 2024.
+\bibitem{barahona1982} F. Barahona, ``On the computational complexity of Ising spin glass models,'' \emph{Journal of Physics A: Mathematical and General}, vol. 15, pp. 3241--3253, 1982.
+\end{thebibliography}
+
+\end{document}

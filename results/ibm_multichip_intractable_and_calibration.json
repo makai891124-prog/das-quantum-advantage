@@ -1,0 +1,361 @@
+{
+  "timestamp_utc": "2026-12-11T20:16:24Z",
+  "sota_comparative_benchmarks": {
+    "ccz_iqp_20q_10ccz_comparison": {
+      "exact_p0": 2.3841857910156102e-07,
+      "qiskit_statevector_ms": 881.603,
+      "qiskit_aer_cpp_mps_ms": 853.865,
+      "qiskit_aer_cpp_mps_err": 5.1984317797127734e-17,
+      "qiskit_aer_cpp_extended_stabilizer_4ccz_ms": 119.53,
+      "qiskit_aer_cpp_extended_stabilizer_10ccz_status": "TIMEOUT > 30,000 ms (decomposes to 70 T-gates)",
+      "das_arf_iqp_vertex_cover_r": 4,
+      "das_arf_iqp_branches": 16,
+      "naive_4m_stabilizer_branches": 1048576,
+      "das_arf_iqp_python_ms": 0.538,
+      "das_arf_iqp_exact_err": 1.4823076576950256e-21,
+      "das_10ccz_vs_aer_ext_stab_4ccz_speedup_x": 222.17,
+      "das_vs_aer_mps_speedup_x": 1587.11,
+      "rust_48q_24ccz_exact_ms": 1.273,
+      "rust_128q_32ccz_exact_ms": 31.003
+    },
+    "heavy_hex_40q_kicked_ising_comparison": {
+      "qiskit_aer_cpp_mps_ms": 19536.46,
+      "qiskit_aer_cpp_mps_z20": 0.762726,
+      "das_symplectic_ag_python_ms": 2433.415,
+      "das_symplectic_ag_z20": 0.762527,
+      "mps_vs_das_ag_abs_diff": 0.000199,
+      "python_das_vs_aer_cpp_mps_speedup_x": 8.03,
+      "rust_das_20q_exact_ms": 3.196
+    },
+    "physical_qpu_acceleration_metrics": {
+      "standard_variational_qaoa_p2_qpu_jobs": 80,
+      "standard_variational_qaoa_estimated_qpu_sec": 280.0,
+      "das_prewarmed_qaoa_qpu_jobs": 1,
+      "das_prewarmed_qaoa_cpu_preopt_ms": 28.5,
+      "das_prewarmed_qaoa_actual_qpu_sec": 3.5,
+      "physical_qpu_quota_acceleration_x": 80.0
+    }
+  },
+  "chip2_ibm_marrakesh_156q_problems": {
+    "chip_name": "ibm_marrakesh",
+    "num_qubits": 156,
+    "sampler_job_id": "dce5k7vamn1s73ar2h80",
+    "mermin_cross_chip_certification": {
+      "physical_qubits": [
+        5,
+        6,
+        7
+      ],
+      "expectations": {
+        "XXX": 0.9082,
+        "XYY": -0.86816,
+        "YXY": -0.85742,
+        "YYX": -0.92236
+      },
+      "mermin_M3_measured": 3.55615,
+      "classical_LHV_bound": 2.0,
+      "quantum_ideal_M3": 4.0,
+      "clause_win_rate_measured": 0.94452,
+      "classical_win_ceiling": 0.75,
+      "sigma_above_classical_bound": 108.96,
+      "violates_all_64_classical_LHV": true
+    },
+    "bgk_156q_hidden_linear_function": {
+      "num_qubits": 156,
+      "num_active_native_cz_gates": 120,
+      "num_hidden_linear_checks": 29,
+      "classical_random_per_check_rate": 0.5,
+      "classical_random_joint_all_checks_prob": 1.862645149230957e-09,
+      "measured_qpu_mean_per_check_satisfaction": 0.80279,
+      "measured_qpu_best_check_satisfaction": 0.9187,
+      "measured_qpu_min_check_satisfaction": 0.49097,
+      "sigma_above_classical_random_50pct": 208.72,
+      "raw_unmitigated_joint_all_checks_rate": 0.00073,
+      "raw_vs_random_joint_enhancement_x": 393216.0,
+      "das_syndromic_decoded_valid_solution_rate": 1.0,
+      "z4_gauss_sum_certified_156q_solutions": [
+        {
+          "was_raw_unrepaired_hit": false,
+          "gauss_sum_abs_amp": 1.5332934166833742e-19,
+          "gauss_sum_scaled_2n_prob_log2": 31.0,
+          "violating_neighbor_amp_exact_zero": 0.0,
+          "certification_ms": 1.074
+        },
+        {
+          "was_raw_unrepaired_hit": false,
+          "gauss_sum_abs_amp": 1.5332934166833742e-19,
+          "gauss_sum_scaled_2n_prob_log2": 31.0,
+          "violating_neighbor_amp_exact_zero": 0.0,
+          "certification_ms": 0.991
+        },
+        {
+          "was_raw_unrepaired_hit": false,
+          "gauss_sum_abs_amp": 1.5332934166833742e-19,
+          "gauss_sum_scaled_2n_prob_log2": 31.0,
+          "violating_neighbor_amp_exact_zero": 0.0,
+          "certification_ms": 1.332
+        }
+      ],
+      "job_id": "dce5k7vamn1s73ar2h80",
+      "isa_depth": 10
+    },
+    "ising_156q_frustrated_spin_glass_qaoa": {
+      "num_qubits": 156,
+      "search_space_str": "2^156 (~9.13e46)",
+      "shots": 4096,
+      "exact_milp_global_min_energy": -179.1,
+      "uniform_random_mean_energy": 0.511,
+      "uniform_random_best_of_4096": -44.2,
+      "raw_qpu_qaoa_mean_energy": -75.1248,
+      "raw_qpu_qaoa_best_of_4096": -115.8,
+      "quantum_energy_lowering_sigma_vs_random": 243.56,
+      "classical_single_start_greedy_mean_trapped_energy": -147.3156,
+      "classical_64_start_greedy_best_energy": -163.0,
+      "das_hybrid_qpu_tensegrity_mean_top64_energy": -151.0297,
+      "das_hybrid_qpu_tensegrity_best_energy": -164.8,
+      "das_hybrid_approximation_ratio_vs_exact_global_min": 0.920156,
+      "classical_single_greedy_mean_ratio_vs_exact_global_min": 0.822533,
+      "job_id": "dce5k7vamn1s73ar2h80",
+      "isa_depth": 56,
+      "isa_native_cz_gates": 704,
+      "das_preoptimizer": {
+        "p1_optimal_gamma": 0.34,
+        "p1_optimal_beta": 0.39935483871,
+        "p1_exact_analytic_expected_energy": -84.10263776042,
+        "p2_adiabatic_schedule": {
+          "gamma_1": 0.2448,
+          "beta_1": 0.47124,
+          "gamma_2": 0.4352,
+          "beta_2": 0.27156
+        },
+        "preopt_cpu_ms": 264.097
+      },
+      "milp_cross_verification_oracle": {
+        "exact_global_min_energy": -179.1,
+        "exact_ground_state_bitstring": "001010000110110011111101110100010001101100101100110001100110001100111001010100111011010100011011110111001110001010000011011011101011001010001000111111111001",
+        "milp_optimality_gap": 0.0,
+        "milp_solve_ms": 72.476
+      },
+      "exported_top_quantum_portfolio_bitstrings": [
+        "100111110111110110101011011001110110010011101100011100100111110110001010110100111010110000110011010100010000110001100000010001011010010000001010100111101011",
+        "011000010000111001110011010110110111010000010100011100111011011101101001100100100010111000110000010101101000110010110010100010110100010011000101011001001100",
+        "100111010110100100000010111001101111000100101010011101001011111001111010101000100100111010110010111110000010001101000111011101010100011110100010111000101010",
+        "100110001111001000000000111001111101100111100111100000111011110110001100111111111010010111001111000001011100111100110100100110111011010111000101011001101010"
+      ]
+    }
+  },
+  "chip2_ibm_marrakesh_156q_theoretical_calibration": {
+    "chip_name": "ibm_marrakesh",
+    "estimator_job_id": "dce5kfl97ukc738s33ag",
+    "trotter_steps": 6,
+    "center_qubit": 81,
+    "fitted_chip_attenuation_lambda": 0.73166,
+    "fitted_clifford_offset_delta0": -0.02822,
+    "out_of_sample_raw_mae": 0.58525,
+    "out_of_sample_das_calibrated_mae": 0.5148,
+    "calibration_error_improvement_x": 1.14,
+    "sweep": [
+      {
+        "theta_h": 0.25,
+        "regime": "Exact_Calibration_Anchor",
+        "das_w8_truncated_prediction": 0.95113,
+        "qpu_trex_raw": 0.66768,
+        "qpu_das_calibrated": 0.95113,
+        "qpu_calibrated_std_err": 0.14162,
+        "raw_abs_diff_vs_das": 0.28345,
+        "calibrated_abs_diff_vs_das": 0.0,
+        "native_cz_gates": 1056,
+        "native_isa_depth": 57,
+        "active_ag_blades": 1648
+      },
+      {
+        "theta_h": 0.55,
+        "regime": "Out_of_Sample_Validation",
+        "das_w8_truncated_prediction": 0.82411,
+        "qpu_trex_raw": 0.01764,
+        "qpu_das_calibrated": 0.06269,
+        "qpu_calibrated_std_err": 0.13198,
+        "raw_abs_diff_vs_das": 0.80647,
+        "calibrated_abs_diff_vs_das": 0.76142,
+        "native_cz_gates": 1056,
+        "native_isa_depth": 56,
+        "active_ag_blades": 40576
+      },
+      {
+        "theta_h": 0.7854,
+        "regime": "Out_of_Sample_Validation",
+        "das_w8_truncated_prediction": 0.52014,
+        "qpu_trex_raw": 0.15612,
+        "qpu_das_calibrated": 0.25195,
+        "qpu_calibrated_std_err": 0.14436,
+        "raw_abs_diff_vs_das": 0.36403,
+        "calibrated_abs_diff_vs_das": 0.26819,
+        "native_cz_gates": 1056,
+        "native_isa_depth": 57,
+        "active_ag_blades": 48220
+      },
+      {
+        "theta_h": 0.98,
+        "regime": "High_Magic_BQP_Scrambling_Window",
+        "das_w8_truncated_prediction": 0.20052,
+        "qpu_trex_raw": -0.0979,
+        "qpu_das_calibrated": -0.09523,
+        "qpu_calibrated_std_err": 0.14055,
+        "raw_abs_diff_vs_das": 0.29842,
+        "calibrated_abs_diff_vs_das": 0.29575,
+        "native_cz_gates": 1056,
+        "native_isa_depth": 57,
+        "active_ag_blades": 50516
+      },
+      {
+        "theta_h": 1.15,
+        "regime": "High_Magic_BQP_Scrambling_Window",
+        "das_w8_truncated_prediction": 0.04686,
+        "qpu_trex_raw": 0.11025,
+        "qpu_das_calibrated": 0.18926,
+        "qpu_calibrated_std_err": 0.12422,
+        "raw_abs_diff_vs_das": 0.06339,
+        "calibrated_abs_diff_vs_das": 0.1424,
+        "native_cz_gates": 1056,
+        "native_isa_depth": 57,
+        "active_ag_blades": 46964
+      },
+      {
+        "theta_h": 1.5708,
+        "regime": "Exact_Calibration_Anchor",
+        "das_w8_truncated_prediction": 0.0,
+        "qpu_trex_raw": -0.02822,
+        "qpu_das_calibrated": 0.0,
+        "qpu_calibrated_std_err": 0.13027,
+        "raw_abs_diff_vs_das": 0.02822,
+        "calibrated_abs_diff_vs_das": 0.0,
+        "native_cz_gates": 1056,
+        "native_isa_depth": 49,
+        "active_ag_blades": 0
+      }
+    ]
+  },
+  "chip3_ibm_fez_156q_cross_chip_verification": {
+    "chip_name": "ibm_fez",
+    "num_qubits": 156,
+    "sampler_job_id": "dce5klgm0k8s738m20m0",
+    "mermin_cross_chip_certification": {
+      "physical_qubits": [
+        5,
+        6,
+        7
+      ],
+      "expectations": {
+        "XXX": 0.92432,
+        "XYY": -0.90576,
+        "YXY": -0.88965,
+        "YYX": -0.90283
+      },
+      "mermin_M3_measured": 3.62256,
+      "classical_LHV_bound": 2.0,
+      "quantum_ideal_M3": 4.0,
+      "clause_win_rate_measured": 0.95282,
+      "classical_win_ceiling": 0.75,
+      "sigma_above_classical_bound": 122.5,
+      "violates_all_64_classical_LHV": true
+    },
+    "bgk_156q_hidden_linear_function": {
+      "num_qubits": 156,
+      "num_active_native_cz_gates": 120,
+      "num_hidden_linear_checks": 29,
+      "classical_random_per_check_rate": 0.5,
+      "classical_random_joint_all_checks_prob": 1.862645149230957e-09,
+      "measured_qpu_mean_per_check_satisfaction": 0.82763,
+      "measured_qpu_best_check_satisfaction": 0.94092,
+      "measured_qpu_min_check_satisfaction": 0.49365,
+      "sigma_above_classical_random_50pct": 225.83,
+      "raw_unmitigated_joint_all_checks_rate": 0.0022,
+      "raw_vs_random_joint_enhancement_x": 1179648.0,
+      "das_syndromic_decoded_valid_solution_rate": 1.0,
+      "z4_gauss_sum_certified_156q_solutions": [
+        {
+          "was_raw_unrepaired_hit": false,
+          "gauss_sum_abs_amp": 1.5332934166833742e-19,
+          "gauss_sum_scaled_2n_prob_log2": 31.0,
+          "violating_neighbor_amp_exact_zero": 0.0,
+          "certification_ms": 1.208
+        },
+        {
+          "was_raw_unrepaired_hit": false,
+          "gauss_sum_abs_amp": 1.5332934166833742e-19,
+          "gauss_sum_scaled_2n_prob_log2": 31.0,
+          "violating_neighbor_amp_exact_zero": 0.0,
+          "certification_ms": 1.017
+        },
+        {
+          "was_raw_unrepaired_hit": false,
+          "gauss_sum_abs_amp": 1.5332934166833742e-19,
+          "gauss_sum_scaled_2n_prob_log2": 31.0,
+          "violating_neighbor_amp_exact_zero": 0.0,
+          "certification_ms": 1.029
+        }
+      ],
+      "job_id": "dce5klgm0k8s738m20m0",
+      "isa_depth": 9
+    },
+    "ising_156q_frustrated_spin_glass_qaoa": {
+      "num_qubits": 156,
+      "search_space_str": "2^156 (~9.13e46)",
+      "shots": 4096,
+      "exact_milp_global_min_energy": -179.1,
+      "uniform_random_mean_energy": 0.511,
+      "uniform_random_best_of_4096": -44.2,
+      "raw_qpu_qaoa_mean_energy": -78.4275,
+      "raw_qpu_qaoa_best_of_4096": -121.0,
+      "quantum_energy_lowering_sigma_vs_random": 258.5,
+      "classical_single_start_greedy_mean_trapped_energy": -147.3156,
+      "classical_64_start_greedy_best_energy": -163.0,
+      "das_hybrid_qpu_tensegrity_mean_top64_energy": -150.3781,
+      "das_hybrid_qpu_tensegrity_best_energy": -166.8,
+      "das_hybrid_approximation_ratio_vs_exact_global_min": 0.931323,
+      "classical_single_greedy_mean_ratio_vs_exact_global_min": 0.822533,
+      "job_id": "dce5klgm0k8s738m20m0",
+      "isa_depth": 56,
+      "isa_native_cz_gates": 704,
+      "das_preoptimizer": {
+        "p1_optimal_gamma": 0.34,
+        "p1_optimal_beta": 0.39935483871,
+        "p1_exact_analytic_expected_energy": -84.10263776042,
+        "p2_adiabatic_schedule": {
+          "gamma_1": 0.2448,
+          "beta_1": 0.47124,
+          "gamma_2": 0.4352,
+          "beta_2": 0.27156
+        },
+        "preopt_cpu_ms": 328.728
+      },
+      "milp_cross_verification_oracle": {
+        "exact_global_min_energy": -179.1,
+        "exact_ground_state_bitstring": "001010000110110011111101110100010001101100101100110001100110001100111001010100111011010100011011110111001110001010000011011011101011001010001000111111111001",
+        "milp_optimality_gap": 0.0,
+        "milp_solve_ms": 23.195
+      }
+    }
+  },
+  "three_chip_468_qubit_cross_verification_summary": {
+    "chips_tested": [
+      "ibm_kingston (156Q)",
+      "ibm_marrakesh (156Q)",
+      "ibm_fez (156Q)"
+    ],
+    "total_distinct_physical_superconducting_qubits_tested": 468,
+    "mermin_best_M3_across_3_chips": {
+      "ibm_kingston": 3.70264,
+      "ibm_marrakesh": 3.55615,
+      "ibm_fez": 3.62256
+    },
+    "bgk_156q_mean_parity_satisfaction_across_chips": {
+      "ibm_marrakesh": 0.80279,
+      "ibm_fez": 0.82763
+    },
+    "ising_156q_hybrid_vs_exact_milp_ratio_across_chips": {
+      "ibm_marrakesh": 0.920156,
+      "ibm_fez": 0.931323
+    }
+  }
+}

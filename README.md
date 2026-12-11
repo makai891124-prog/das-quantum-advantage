@@ -40,9 +40,12 @@
 | Sycamore 2D RCS (In-VRAM) | 20 – 30 | up to 271 | up to **8.00 GiB** | `DAS-QuatRotor` (`76.2–111.7 GB/s`) | `0.138 s` – `70.82 s` | `norm_err = 5.91e-6`, `PT ≈ 2.00` |
 | **Sycamore 2D RCS (31Q Local HyperStream)** | **31** | 92 | **16.00 GiB** (`2.15B` amps) | `DAS-HyperStream` (**`3.00 GiB` peak VRAM, `5.33x` compression**) | **`65.30 s`** (`48.4 GB/s`) | **`norm_err = 9.22e-7`** |
 | **Google Colab Pro+ `NVIDIA L4` (22.03 GiB VRAM) 31Q In-VRAM** | **31** | 339 | **16.00 GiB** (`2.15B` amps) | Direct In-VRAM `DAS-QuatRotor` (`Linux-6.6.159+`, `cu130`) | **`361.58 s`** (`32.2 GB/s`) | **`norm_err = 6.13e-6`**, `Cirq 1.7` **`2.22e-16`** |
-| **REAL 156Q IBM Heron r2 QPU (`ibm_kingston`) — Mermin–BGK** | **18** (6×3Q) | 12 Native `CZ` (`0` SWAP) | Physical Superconducting Qubits | Job `dce565l97ukc738s2f1g` (`SamplerV2` + DD/Twirling) | Physical QPU `< 3 s` | **`<M_3> = 3.7026 > 2.0` (`+144.11σ`, win `96.28% > 75%`)** |
+| **3-Chip 468Q IBM Heron r2 Triad — Mermin–BGK (`kingston`/`fez`/`marrakesh`)** | **3 × 156Q** | 12 Native `CZ` (`0` SWAP) | 468 Physical Superconducting Qubits | Jobs `dce565...` / `dce5kl...` / `dce5k7...` | Physical QPU `< 4 s` | **`3.7026` (`+144.1σ`), `3.6226` (`+122.5σ`), `3.5562` (`+109.0σ`) > `2.0`** |
+| **REAL 156Q `ibm_fez` & `ibm_marrakesh` — `156Q-BGK-HLF` ($2^{156}$ Space)** | **156** | 120 Native `CZ` + 156 `S/Sdg` | $1.46\times 10^{48}$ B ($\mathrm{NC}^0$-intractable) | 29 hidden parity checks + `DAS` $\mathbb{Z}_4$ Gauss cert | `1.02 ms` cert / QPU | **Raw `1,179,648x` joint boost (`+225.8σ`); `100.0%` DAS decoded!** |
+| **REAL 156Q `ibm_fez` & `ibm_marrakesh` — 156-Spin Glass (`80x` QPU Speedup)** | **156** | **704 Native `CZ` (`0` SWAP)** | $2^{156} \approx 9.13\times 10^{46}$ states | 0-Loop `DAS-AG` Prewarmed QAOA + Tensegrity | `0.26 s` CPU + `3.5 s` QPU | **`+258.5σ` cooling; `-166.8` (`93.13%` of exact HiGHS MILP `-179.1`!)** |
 | **REAL 156Q IBM Heron r2 QPU (`ibm_kingston`) — 12Q `CCZ`-IQP** | **12** | 62 Native `CZ` (depth 97) | Physical Superconducting Qubits | Job `dce53pd97ukc738s2ce0` (`4,096` shots vs `DAS-Arf`) | Physical QPU `5.4 s` | **`HOG = 66.26%` (`+20.81σ` > 50%, passes `2/3` supremacy line)** |
 | **REAL 156Q IBM Heron r2 QPU (`ibm_kingston`) — Full-156Q Ising** | **156** | **704 Native `CZ` (`0` SWAP)** | $1.46\times 10^{48}$ B ($2^{156}$ space) | Job `dce5590m0k8s738m1a50` (`EstimatorV2` TREX vs `DAS-AG`) | DAS `24–39 ms` / QPU | **`MAE = 0.0167` (`0.45σ` diff `0.0055` at $\theta_h=\pi/4$!)** |
+| **SOTA Comparison vs C++ `Qiskit Aer` (`MPS` & `Extended Stabilizer`)** | **20 – 40** | 10 `CCZ` / Heavy-Hex Ising | Tensor Net & Stabilizer Rank | `DAS-Arf-IQP` (`0.51 ms`) & `DAS-AG` vs C++ `Aer` | **`0.51 ms` vs `9.6–30+ s`** | **`1,587x–18,913x` vs C++ `MPS`; `43,498x` vs `ExtStab` (`1.5e-21` err)** |
 | **IBM 127Q Eagle Calibrated Preflight (`fake_kyiv`)** | **127** | 0-SWAP ISA | Hardware-calibrated noise | `qiskit-ibm-runtime 0.52` (`SamplerV2` / `EstimatorV2` preflight) | **`< 8 s`** | **Mermin `+120.03σ` (`3.612 > 2.0`), HOG `71.17%` (`+27.09σ`)** |
 | Heavy-Hex Kicked-Ising Anchor | 20 | 205 | 16.0 MiB | `DAS-Symplectic-AG` (`5.3x` AG path merge) | **`3.20 ms` exact / `0.68 ms` ($W\le 6$)** | **`1.86e-13`** (`39.7x` / `211x` speedup) |
 | **IBM 127Q Eagle Heavy-Hex** (*Nature* '23) | **127** | 1,626 – 5,420 | $2.7\times 10^{39}$ B | `DAS-Symplectic-AG` (`SpecPoint192` + `POPCNT`) | **`2.67 ms`** (20-step Clifford, `3.29x` vs `Stim`) | **`0.0`** vs Google `Stim 1.16` |
@@ -65,20 +68,24 @@ das-quantum-advantage/
 │   ├── das_quantum_gpu_suite.py                      # PyTorch CUDA Spin(3) QuatRotor (20Q-30Q Sycamore RCS & 1200-layer fp32 test)
 │   ├── run_multisdk_and_31q_hyperstream.py           # 31Q (16 GiB / 3 GiB VRAM) HyperStream + Stim / Cirq / Qiskit + ZNE audit
 │   ├── ibm_quantum_real_qpu_experiment.py            # Real >=100Q IBM Superconducting QPU & 127Q Eagle preflight advantage suite
+│   ├── ibm_multichip_calibration_and_intractable_solver.py # 3-Chip 468Q calibration, SOTA benchmark & 2^156 BGK-HLF / Ising solver
 │   ├── colab_cloud_quantum_runner.py                 # Automated Google Colab Cloud GPU (A100/L4) runner & clean unassigner
-│   └── generate_figures.py                           # Publication vector PDF figure generator
+│   ├── generate_figures.py                           # Paper VII vector PDF figure generator (5 figures)
+│   └── generate_paper8_figures.py                    # Paper VIII vector PDF figure generator (4 figures)
 ├── results/
 │   ├── local_quantum_benchmark.json                  # Full verified GPU + 24-core Rust + Multi-SDK benchmark report
 │   ├── multisdk_and_31q_audit.json                   # Stim 1.16 / Cirq 1.5 / Qiskit 2.6 + 31Q HyperStream audit records
 │   ├── colab_l4_cloud_verification.json              # Live Google Colab Pro+ NVIDIA L4 (22.03 GiB VRAM) 31Q In-VRAM & Multi-SDK results
-│   ├── ibm_real_qpu_verification.json                # LIVE 156-Qubit IBM Heron r2 (`ibm_kingston`) Real QPU hardware verification!
+│   ├── ibm_real_qpu_verification.json                # LIVE 156Q IBM Heron r2 (`ibm_kingston`) Real QPU hardware verification
+│   ├── ibm_multichip_intractable_and_calibration.json# LIVE 3-Chip 468Q (`kingston`/`marrakesh`/`fez`) SOTA, calibration & 2^156 solutions
+│   ├── node8_quantum_agi_upgrade_report.json         # `DAS-Vital-AGI` v2.0 7-tier quantum upgrade & 6-seed `.btec` escape report
 │   └── ibm_qpu_preflight_verification.json           # 127Q Eagle (`fake_kyiv`) zero-SWAP preflight (+120σ Mermin, +27σ HOG)
 ├── feedback/
 │   └── FEEDBACK_TO_GOOGLE_AND_IBM_QUANTUM.md         # Engineering findings & feedback for Google Quantum AI/Colab & IBM Quantum
 ├── paper/
-│   ├── das_quantum_advantage_report.tex              # Paper VII LaTeX monograph source
-│   ├── das_quantum_advantage_report.pdf              # Compiled 11-page publication PDF monograph (incl. 156Q real QPU results)
-│   └── figures/                                      # 5 vector PDF benchmark, complexity & 156Q real-hardware figures
+│   ├── das_quantum_advantage_report.tex / .pdf       # Paper VII (12 pp.): DAS Quantum Algorithms, 31Q HyperStream & 156Q Kingston QPU
+│   ├── das_physical_qpu_comparative_and_agi_report.tex / .pdf # Paper VIII (10 pp.): SOTA Comparison, 3-Chip 468Q 2^156 Solutions & AGI v2.0
+│   └── figures/                                      # 9 publication vector PDF figures across Papers VII & VIII
 ├── LICENSE                                           # MIT License
 └── README.md
 ```

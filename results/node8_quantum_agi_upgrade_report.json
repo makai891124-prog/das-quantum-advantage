@@ -1,0 +1,104 @@
+{
+  "timestamp_utc": "2026-12-11T20:21:39Z",
+  "milestone": "Node 8 \u2014 Quantum-Boosted Autopoietic AGI v2.0 (7-Tier + 156Q Heron r2 Triad)",
+  "tier0_failover_verification": {
+    "active_route_before_exhaustion": "T0_IBM_QUANTUM_QPU",
+    "active_mode_before_exhaustion": "IBM_HERON_R2_156Q_NATIVE_CZ_AND_CERTIFIED_ENTROPY",
+    "failover_target_on_quota_cooldown": "T5_CPU_SYMBOLIC",
+    "route_after_exhaustion": "T5_CPU_SYMBOLIC",
+    "mode_after_exhaustion": "DAS_SYMPLECTIC_AG_AND_TENSEGRITY_FALLBACK",
+    "failover_switch_latency_ms": 3044.5699,
+    "liveness_invariant_holds": true
+  },
+  "quantum_certified_hdc_10240_audit": {
+    "n_vectors": 128,
+    "dimension_bits": 10240,
+    "physical_qpu_entropy_backed": true,
+    "mean_bit_balance": 0.49988,
+    "mean_abs_pairwise_similarity": 0.00781,
+    "theoretical_1_over_sqrt_D": 0.00988,
+    "max_abs_pairwise_similarity": 0.03379
+  },
+  "btec_wire_routing_saddle_escape_6seed_ablation": {
+    "task": "(x0 ^ x1 ^ x2) ^ (x3 & x4) over 8-bit stream -> zero-float 64-bit .btec microcode",
+    "baseline_mean_acc": 0.9636,
+    "quantum_tunneled_mean_acc": 0.9798,
+    "mean_accuracy_gain": 0.0163,
+    "seeds_improved_or_tied": 6,
+    "per_seed": [
+      {
+        "seed": 11,
+        "baseline_ste_btec_acc": 0.9336,
+        "quantum_tunneled_btec_acc": 1.0,
+        "improvement": 0.0664,
+        "tunnel_info": {
+          "start_hard_acc": 0.91406,
+          "final_hard_acc": 1.0,
+          "accepted_quantum_tunnels": 1,
+          "elapsed_ms": 932.91
+        }
+      },
+      {
+        "seed": 23,
+        "baseline_ste_btec_acc": 1.0,
+        "quantum_tunneled_btec_acc": 1.0,
+        "improvement": 0.0,
+        "tunnel_info": null
+      },
+      {
+        "seed": 37,
+        "baseline_ste_btec_acc": 0.8477,
+        "quantum_tunneled_btec_acc": 0.8789,
+        "improvement": 0.0312,
+        "tunnel_info": {
+          "start_hard_acc": 0.90365,
+          "final_hard_acc": 0.92188,
+          "accepted_quantum_tunnels": 1,
+          "elapsed_ms": 4874.45
+        }
+      },
+      {
+        "seed": 53,
+        "baseline_ste_btec_acc": 1.0,
+        "quantum_tunneled_btec_acc": 1.0,
+        "improvement": 0.0,
+        "tunnel_info": null
+      },
+      {
+        "seed": 71,
+        "baseline_ste_btec_acc": 1.0,
+        "quantum_tunneled_btec_acc": 1.0,
+        "improvement": 0.0,
+        "tunnel_info": null
+      },
+      {
+        "seed": 97,
+        "baseline_ste_btec_acc": 1.0,
+        "quantum_tunneled_btec_acc": 1.0,
+        "improvement": 0.0,
+        "tunnel_info": null
+      }
+    ]
+  },
+  "three_chip_468_qubit_hardware_link": {
+    "chips_tested": [
+      "ibm_kingston (156Q)",
+      "ibm_marrakesh (156Q)",
+      "ibm_fez (156Q)"
+    ],
+    "total_distinct_physical_superconducting_qubits_tested": 468,
+    "mermin_best_M3_across_3_chips": {
+      "ibm_kingston": 3.70264,
+      "ibm_marrakesh": 3.55615,
+      "ibm_fez": 3.62256
+    },
+    "bgk_156q_mean_parity_satisfaction_across_chips": {
+      "ibm_marrakesh": 0.80279,
+      "ibm_fez": 0.82763
+    },
+    "ising_156q_hybrid_vs_exact_milp_ratio_across_chips": {
+      "ibm_marrakesh": 0.920156,
+      "ibm_fez": 0.931323
+    }
+  }
+}
