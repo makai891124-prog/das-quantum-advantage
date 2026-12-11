@@ -1,0 +1,11 @@
+[package]
+name = "das-qsim-rs"
+version = "0.1.0"
+edition = "2021"
+description = "DAS-Unified Zero-Dependency Pure-Rust Quantum Acceleration Engine (GA-AG Symplectic Coalescence + Vertex-Cover Z4 Gauss-Sum IQP + 1024-Qubit BGK Shallow Quantum Advantage)"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

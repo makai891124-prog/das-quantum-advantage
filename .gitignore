@@ -1,0 +1,9 @@
+# Rust & Python build artifacts
+rust_qsim/target/
+**/__pycache__/
+*.pyc
+results/_rust_tmp.json
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc

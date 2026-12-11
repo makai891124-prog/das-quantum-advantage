@@ -1,0 +1,79 @@
+{
+  "stim": {
+    "stim_version": "1.16.0",
+    "eagle127_d20_z62": 0,
+    "eagle127_d20_das_z62": 0.0,
+    "stim_vs_das_z62_err": 0.0,
+    "pushed_stabilizer_62_weight": 93,
+    "pushed_stabilizer_62_expectation": 1,
+    "stim_ms": 8.794
+  },
+  "cirq": {
+    "cirq_version": "1.5.0",
+    "cirq_12q_z5": 0.8194092477008862,
+    "das_12q_z5": 0.8194092477008896,
+    "cirq_vs_das_abs_err": 3.4416913763379853e-15,
+    "max_full_distribution_prob_err": 2.55351295663786e-15
+  },
+  "qiskit": {
+    "qiskit_version": "2.6.3",
+    "qiskit_12q_ccz_iqp_p0": 0.0015869140624999944,
+    "das_12q_ccz_iqp_p0": 0.0015869140624999998,
+    "qiskit_vs_das_ccz_iqp_abs_err": 5.421010862427522e-18,
+    "eagle_cell_zne_mitigation": [
+      {
+        "theta_h": 0.0,
+        "ideal_exact": 1.0,
+        "raw_nisq_noisy_1x": 0.797156,
+        "richardson_zne_mitigated": 0.992961,
+        "raw_err": 0.202844,
+        "zne_err": 0.007039
+      },
+      {
+        "theta_h": 0.35,
+        "ideal_exact": 0.948028,
+        "raw_nisq_noisy_1x": 0.755784,
+        "richardson_zne_mitigated": 0.94136,
+        "raw_err": 0.192244,
+        "zne_err": 0.006667
+      },
+      {
+        "theta_h": 0.785398,
+        "ideal_exact": 0.68501,
+        "raw_nisq_noisy_1x": 0.547129,
+        "richardson_zne_mitigated": 0.680305,
+        "raw_err": 0.137881,
+        "zne_err": 0.004705
+      },
+      {
+        "theta_h": 1.15,
+        "ideal_exact": 0.016377,
+        "raw_nisq_noisy_1x": 0.013374,
+        "richardson_zne_mitigated": 0.016297,
+        "raw_err": 0.003004,
+        "zne_err": 8.1e-05
+      },
+      {
+        "theta_h": 1.570796,
+        "ideal_exact": 0.0,
+        "raw_nisq_noisy_1x": 0.0,
+        "richardson_zne_mitigated": 0.0,
+        "raw_err": 0.0,
+        "zne_err": 0.0
+      }
+    ],
+    "zne_error_reduction_factor_x": 28.98
+  },
+  "hyperstream_31q": {
+    "n_qubits": 31,
+    "amplitudes_complex": 2147483648,
+    "statevector_gib": 16.0,
+    "peak_gpu_vram_gib": 3.0,
+    "vram_compression_ratio_x": 5.33,
+    "gate_count": 92,
+    "elapsed_s": 65.301,
+    "effective_fused_bw_gbs": 48.41,
+    "unitary_norm_err": 9.215469336520954e-07,
+    "alloc_plus_compute_s": 70.683
+  }
+}
