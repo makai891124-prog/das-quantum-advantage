@@ -2,6 +2,7 @@
 rust_qsim/target/
 rust_qos_kernel/target/
 rust_omni_asm/target/
+rust_baremetal_jit/target/
 **/__pycache__/
 *.pyc
 results/_rust_tmp.json

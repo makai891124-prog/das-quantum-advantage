@@ -1,0 +1,14 @@
+[package]
+name = "das-baremetal-jit"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency Equivalence-Preserving Algebraic Circuit Pruner & Bare-Metal Raw x86-64 VEX/AVX2 Machine-Code Hyper-Parallel JIT Engine (Windows VirtualAlloc & Linux mmap PROT_EXEC)"
+license = "MIT"
+
+[dependencies]
+# Zero external crate dependencies: raw OS syscalls (VirtualAlloc / mmap) + raw VEX x86-64 machine opcodes!
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

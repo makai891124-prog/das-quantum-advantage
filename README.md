@@ -4,7 +4,7 @@
 
 **Quantum Computing Acceleration & Quantum Advantage Benchmarking from the DAS Unified Mathematical-Physical Framework: Symplectic–Spectrum Coalescence, Vertex-Cover $\mathbb{Z}_4$ Gauss Sums, 31-Qubit HyperStream Quaternion Rotors, Real IBM Quantum QPU Suite, Five-Oracle Multi-SDK Verification, and Zero-Import Lean 4 Proofs**
 
-**基于 DAS 统合数学物理理论的量子计算加速引擎、通用全量子操作系统内核（`DAS-Quantum-OS`）、跨 OS 底层全域汇编（`DAS-Omni-ASM`：x86-64 内联汇编 + GPU 原生 PTX）、156 比特超导真机多层反馈数字孪生、全 8 层真实语言模型无损投机硬解码加速及自组织进化 AGI 实证（Papers VII, VIII, IX & X）**
+**基于 DAS 统合数学物理理论的量子计算加速引擎、通用全量子操作系统内核（`DAS-Quantum-OS`）、跨 OS 底层全域汇编（`DAS-Omni-ASM`）、裸机原生 VEX/AVX2 机器码 6,144 路超并行引擎（`das-baremetal-jit`：峰值 `37.39 TGEPS`、`.btec` 98.56% 代数剪枝）、156 比特超导真机量子协同权重剪枝（`.dasp` `9.53x–28.49x` 与 `.dastwin` `5.17x` 压缩）及 16 计算单元（16-CU）自组织 AGI 实证（Papers VII, VIII, IX, X & XI）**
 
 ---
 
@@ -27,7 +27,7 @@
 
 4. **Five-Oracle Multi-SDK Audit & Zero-Import Lean 4 Formal Proofs / 五重独立神谕交叉验证与零依赖 Lean 4 证明**:
    - Cross-verified against **Google `Stim 1.16.0`** (`0.0` discrepancy on 127Q Eagle), **Google `Cirq 1.5.0`** (`3.44e-15` discrepancy), and **IBM `Qiskit 2.6.3`** (`5.42e-18` discrepancy).
-   - Backed by companion Zero-Import Lean 4.35 **Module 13 (`QuantumAccelerationFoundations.lean`)** in [`das-distinction-foundations`](https://github.com/makai891124-prog/das-distinction-foundations) (`202` double-audited theorems across 13 modules, including zero-axiom proofs of `CCZ` single-distinction degree reduction and the Mermin–BGK $100\%$ vs $\le 75\%$ shallow quantum advantage separation).
+   - Backed by companion Zero-Import Lean 4.35 **Modules 13–16** in [`das-distinction-foundations`](https://github.com/makai891124-prog/das-distinction-foundations) (`232` double-audited theorems across 16 modules, `30` zero-axiom theorems, including `QuantumAccelerationFoundations.lean`, `QuantumOSAndOutOfOrderKernel.lean`, `OmniAssemblyHardDecodeAndTwin.lean`, and `QuantumPruningAndBareMetalJIT.lean`).
    - **Zero Self-Deception Scientific Demarcation**: Explicitly charts the genuine `BQP` chaotic high-magic truncation cliff ($\|O_{\mathrm{disc}}\|_2^2 \in [0.65, 0.88]$ at $W_{\max}=9$ on 127Q Eagle) without making any false `BQP = BPP` claim.
 
 ---
@@ -36,6 +36,9 @@
 
 | Benchmark / Circuit Family | Qubits $n$ | Gates | Dense Statevector RAM | DAS Engine & Mechanism | Wall-Clock Runtime | Ground-Truth Residual |
 |---|---:|---|---:|---|---:|---:|
+| **16-CU Bare-Metal VEX/AVX2 Machine-Code JIT & `.btec` Pruning (`das-baremetal-jit`)** | **24T × 256-Lane (`6,144`-Way)** | `208 -> 3` (`-98.56%`), `336 -> 42` (`-87.5%`) | `W^X` `VirtualAlloc` / Linux `mmap` (`209–413 B` VEX) | Algebraic DAG Pruner + Direct Hex VEX JIT (`c4 41 05 76 ff...`, `0` branches) | **`0.0329–0.0513 ms`** (`4.19M` traj) | **`65,536/65,536` (`100%`) bit-exact; `55,332.5x` speedup (`949x` vs AVX2 loop), `27.47–37.39 TGEPS`!** |
+| **16-CU 156Q `ibm_marrakesh` Quantum Weight Co-Pruning & `.dasp`/`.dastwin` Compression** | **156 (`ibm_marrakesh`)** | 3-Budget 352 Native `CZ` (`0` SWAP, depth 30–31) | `51.93 -> 5.45 MiB` (`.dasp`) & `29.3 -> 5.67 KiB` (`.dastwin`) | Job `dce7st8m0k8s738m4r60` + Symplectic Recovery + Scale-Compensated 2-Bit Ternary | **`1.4 s` QPU / `362.9 ms` Cold Boot** | **`+193.68σ` cooling; 50% Zero-Shot PPL `467.81` < L1 `478.15` < Rand `507.06`; `9.53x–28.49x` disk compression, `15,407 tok/s`!** |
+| **16-CU Colab `NVIDIA L4` (`Linux 6.6 x86_64`) Cross-OS Bare-Metal & Raw PTX Parity** | **Cloud L4 (`22.03 GiB`)** | Linux `mmap` VEX + `libcuda.so.1` Raw PTX | Cross-OS `sysv64` ABI & PTX 7.5 (`0` `nvcc`) | `64 B` Linux `mmap PROT_EXEC` + Direct `cuLaunchKernel` (`32,768×256`) | **`0.0843 ms` (1-core) / `124.5 s` total** | **Linux JIT `65,536/65,536` (`10.35 TGEPS`); Cloud L4 PTX `3.267 TOPS` (`32,768/32,768` & `.dasm` hex `100%` match)!** |
 | 1,200-Layer Deep `fp32` Unitary Test | 12 | 19,800 | 32 KiB | `DAS-QuatRotor` $\mathrm{Spin}(3)$ projection | GPU vectorized | **`2.20x` lower norm drift / `2.51x` lower $L_2$ err** |
 | Sycamore 2D RCS (In-VRAM) | 20 – 30 | up to 271 | up to **8.00 GiB** | `DAS-QuatRotor` (`76.2–111.7 GB/s`) | `0.138 s` – `70.82 s` | `norm_err = 5.91e-6`, `PT ≈ 2.00` |
 | **Sycamore 2D RCS (31Q Local HyperStream)** | **31** | 92 | **16.00 GiB** (`2.15B` amps) | `DAS-HyperStream` (**`3.00 GiB` peak VRAM, `5.33x` compression**) | **`65.30 s`** (`48.4 GB/s`) | **`norm_err = 9.22e-7`** |
@@ -76,6 +79,9 @@ das-quantum-advantage/
 ├── rust_omni_asm/
 │   ├── Cargo.toml                                    # Zero-crate Cross-OS Hardware-Direct Omni-Assembly (`das-omni-asm`)
 │   └── src/main.rs                                   # x86-64 inline `asm!`/AVX2 247x `.btec` hard-decoder, 157 GOPS ternary POPCNT & PTX/QASM3 emitter
+├── rust_baremetal_jit/
+│   ├── Cargo.toml                                    # Zero-crate Algebraic Circuit Pruner & Bare-Metal VEX/AVX2 Machine-Code JIT (`das-baremetal-jit`)
+│   └── src/main.rs                                   # `-98.56%` `.btec` DAG pruner (`65,536/65,536` exact) + 24T×256-lane `W^X` raw VEX machine code (`37.39 TGEPS`)
 ├── notebooks/
 │   └── DAS_Colab_Massive_Quantum_Verification.ipynb  # One-click Colab Cloud L4/A100 31Q-32Q & IBM QPU notebook
 ├── python/
@@ -91,7 +97,11 @@ das-quantum-advantage/
 │   ├── generate_figures.py                           # Paper VII vector PDF figure generator (5 figures)
 │   ├── generate_paper8_figures.py                    # Paper VIII vector PDF figure generator (4 figures)
 │   ├── generate_paper9_figures.py                    # Paper IX vector PDF figure generator (4 figures)
-│   └── generate_paper10_figures.py                   # Paper X vector PDF figure generator (4 figures)
+│   ├── generate_paper10_figures.py                   # Paper X vector PDF figure generator (4 figures)
+│   ├── quantum_weight_pruning_16cu_pipeline.py       # 16-CU (`CU-02..CU-13`) 156Q `ibm_marrakesh` weight co-pruning, `.dasp` & `.dastwin` pipeline
+│   ├── colab_cloud_16cu_baremetal_and_pruning.py     # `CU-14` Google Colab Cloud GPU cross-OS Linux `mmap` JIT & `libcuda.so.1` PTX verifier
+│   ├── run_local_qpruned_baremetal_instance.py       # `CU-15/16` Standalone local `.dasp` + `.dastwin` + 6,144-lane VEX JIT runtime & 16-CU ledger builder
+│   └── generate_paper11_figures.py                   # Paper XI vector PDF figure generator (4 figures)
 ├── results/
 │   ├── local_quantum_benchmark.json                  # Full verified GPU + 24-core Rust + Multi-SDK benchmark report
 │   ├── multisdk_and_31q_audit.json                   # Stim 1.16 / Cirq 1.5 / Qiskit 2.6 + 31Q HyperStream audit records
@@ -105,6 +115,10 @@ das-quantum-advantage/
 │   ├── local_heron156_digital_twin_profile.json      # Calibrated 156-qubit `ibm_marrakesh` SPAM + per-CZ Pauli-Lindblad Digital Twin parameters
 │   ├── ibm_all_layer_llm_feedback_and_twin.json      # LIVE 156Q `ibm_marrakesh` All-8-Layer LLM coupling, Digital Twin validation & speculative decode
 │   ├── node10_omni_asm_twin_agi_v4_report.json       # `DAS-Vital-AGI` v4.0 self-organizing `23,471x` router, `100%` `.btec` controller & 40-tick evolution
+│   ├── pruned_weights/                               # Exported `.dasp` (`5.45 MiB` `wt103`, `5.07 MiB` `vital`, `0.185 MiB` `fast_lora`) & `.dastwin` (`5.67 KiB`)
+│   ├── local_and_ibm_16cu_pruning_results.json       # Full `CU-02..CU-13` 156Q `ibm_marrakesh` (`dce7st8m0k8s738m4r60`), `.btec` pruning & VEX JIT metrics
+│   ├── colab_cloud_16cu_pruning_and_jit_verification.json # `CU-14` Google Colab Pro+ `NVIDIA L4` Linux `mmap` VEX JIT & `libcuda.so.1` PTX (`3.267 TOPS`) results
+│   ├── sixteen_compute_units_execution_ledger.json   # Master `16 / 16` (`CU-01..CU-16`) verified execution ledger & `CU-15` live local runtime benchmark
 │   └── ibm_qpu_preflight_verification.json           # 127Q Eagle (`fake_kyiv`) zero-SWAP preflight (+120σ Mermin, +27σ HOG)
 ├── feedback/
 │   └── FEEDBACK_TO_GOOGLE_AND_IBM_QUANTUM.md         # Engineering findings & feedback for Google Quantum AI/Colab & IBM Quantum
@@ -113,7 +127,8 @@ das-quantum-advantage/
 │   ├── das_physical_qpu_comparative_and_agi_report.tex / .pdf # Paper VIII (10 pp.): SOTA Comparison, 3-Chip 468Q 2^156 Solutions & AGI v2.0
 │   ├── das_quantum_os_qllm_and_selfloop_agi_report.tex / .pdf # Paper IX (8 pp.): Universal Quantum-OS, 156Q Real-LLM Inference/Training & Self-Loop AGI v3.0
 │   ├── das_omni_asm_quantum_twin_and_agi_v4_report.tex / .pdf # Paper X (7 pp.): Cross-OS Omni-ASM, 156Q Hardware Digital Twin, Speculative Decode & AGI v4.0
-│   └── figures/                                      # 17 publication vector PDF figures across Papers VII, VIII, IX & X
+│   ├── das_quantum_pruning_baremetal_machinecode_16cu_report.tex / .pdf # Paper XI (8 pp.): 16-CU 156Q Quantum Co-Pruning, `.dasp`/`.dastwin`, `-98.56%` `.btec` Pruning & Bare-Metal VEX JIT
+│   └── figures/                                      # 21 publication vector PDF figures across Papers VII, VIII, IX, X & XI
 ├── LICENSE                                           # MIT License
 └── README.md
 ```
@@ -164,7 +179,7 @@ tectonic -X compile das_quantum_advantage_report.tex
 
 ## Companion Repositories / 伴随开源体系
 
-- **[`das-distinction-foundations`](https://github.com/makai891124-prog/das-distinction-foundations)**: Zero-Import Lean 4.35 formal proof suite (Modules 1–13, `202` double-audited core theorems, `21` zero-axiom theorems, including `QuantumAccelerationFoundations.lean`).
+- **[`das-distinction-foundations`](https://github.com/makai891124-prog/das-distinction-foundations)**: Zero-Import Lean 4.35 formal proof suite (Modules 1–16, `232` double-audited core theorems, `30` zero-axiom theorems, including `QuantumPruningAndBareMetalJIT.lean`).
 - **[`qwen4-hyperstream`](https://github.com/makai891124-prog/qwen4-hyperstream)**: Pure-Rust 3-tier NVMe/RAM/CUDA HyperStream loader & Rank-32 In-Place TTT engine.
 - **[`quat-qft-sim`](https://github.com/makai891124-prog/quat-qft-sim)** & **[`quat-qec-sim`](https://github.com/makai891124-prog/quat-qec-sim)**: 4D $\mathrm{SU}(2)$ Lattice Gauge Theory & Quaternion Stabilizer QEC engines.
 - **[`das-tensegrity-os`](https://github.com/makai891124-prog/das-tensegrity-os)**, **[`das-autoevolve-agi`](https://github.com/makai891124-prog/das-autoevolve-agi)** & **[`das-vital-agi`](https://github.com/makai891124-prog/das-vital-agi)**: Non-Von-Neumann OS microkernel & autopoietic self-evolving AGI research systems.

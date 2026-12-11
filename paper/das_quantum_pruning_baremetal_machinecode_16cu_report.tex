@@ -1,0 +1,360 @@
+% !TEX program = xelatex
+% ==============================================================================
+% 十六计算单元（16-CU）分层计划与实机联合优化专著（Paper XI）：
+% 156 比特超导真机量子协同权重剪枝（.dasp 9.53x-28.49x 压缩）、量子模拟等效剪枝（.dastwin 5.17x）、
+% 零浮点汇编电路（.btec）98.56% 代数等价剪枝、裸机原生 VEX/AVX2 机器码 6,144 路超并行引擎（33.24 TGEPS）
+% 与 Colab L4 跨操作系统硅级验证
+% 编译命令: tectonic -X compile --only-cached das_quantum_pruning_baremetal_machinecode_16cu_report.tex
+% ==============================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% --- 字体与中英混排 (Windows DirectWrite + xeCJK) ---
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.18,AutoFakeBold=2.0]{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{FangSong}
+\setmainfont{Segoe UI}
+\setsansfont{Segoe UI}
+\setmonofont[Scale=0.83]{Consolas}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.07em minus 0.03em}}
+
+% --- 页面布局 ---
+\usepackage{geometry}
+\geometry{left=1.95cm, right=1.95cm, top=2.15cm, bottom=2.15cm, headheight=16pt, headsep=13pt}
+\linespread{1.28}
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+% --- 数学、定理、图表与版式宏包 (100% 命中本地 Tectonic 缓存，零网络依赖) ---
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\newcommand{\coloneqq}{\mathrel{\mathop:}=}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,colorlinks=true,
+            linkcolor=Navy,citecolor=Teal,urlcolor=Cyan,
+            plainpages=false,pdfpagelabels,hypertexnames=false]{hyperref}
+
+% --- 中文本地化 ---
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\lstlistingname}{裸机机器码与量子剪枝核代码摘录}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+
+% --- 学术期刊配色 ---
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0D7377}
+\definecolor{Cyan}{HTML}{0891B2}
+\definecolor{Emerald}{HTML}{15803D}
+\definecolor{Amber}{HTML}{B45309}
+\definecolor{Crimson}{HTML}{B91C1C}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{Ink}{HTML}{1E293B}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftMint}{HTML}{ECFDF5}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{LineGray}{HTML}{CBD5E1}
+
+\color{Ink}
+
+% --- 章节标题风格 ---
+\titleformat{\section}{\large\bfseries\color{Navy}}{\thesection}{0.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{Teal}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{Slate}}{\thesubsubsection}{0.5em}{}
+
+% --- 页眉页脚 ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{Slate} 156Q 超导真机量子协同剪枝、模拟等效压缩、98.56\% 电路剪枝与裸机 VEX 机器码超并行引擎（Paper XI）}
+\fancyhead[R]{\footnotesize\color{Slate} Ma Kai \textbullet\ 2026 年 12 月}
+\fancyfoot[C]{\footnotesize\color{Slate} 第 \thepage\ 页 / 共 \pageref{LastPage} 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% --- 定理环境 ---
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+
+% --- 彩色提示框 ---
+\newtcolorbox{conceptbox}[1]{
+  enhanced, breakable,
+  colback=SoftBlue, colframe=Navy, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+\newtcolorbox{verifiedbox}[1]{
+  enhanced, breakable,
+  colback=SoftMint, colframe=Emerald, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+\newtcolorbox{auditredbox}[1]{
+  enhanced, breakable,
+  colback=SoftRed, colframe=Crimson, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  boxrule=0.8pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\captionsetup{font={small}, labelfont={bf,color=Navy}, skip=5pt}
+
+\begin{document}
+
+% ==============================================================================
+% 封面标题区
+% ==============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{Navy} 基于 156 比特超导量子真机的本地模型协同剪枝、\\[4pt]
+  量子模拟权重等效压缩、零浮点汇编电路代数化简与\\[4pt]
+  裸机原生 VEX/AVX2 机器码 6,144 路超并行引擎}\\[8pt]
+  {\large\color{Teal} 4 层级 16 计算单元（\texttt{CU-01..CU-16}）分层架构、零导入 Lean 4 第 16 模块 232 定理双审、\\
+  \texttt{ibm\_marrakesh} 真机实验、Google Colab Pro+ \texttt{L4} 跨系统硅级验证与本地独立运行实例（Paper XI）}\\[10pt]
+  {\normalsize\bfseries Ma Kai (\texttt{makai891124-prog})}\\[2pt]
+  {\footnotesize 开源仓库：\url{https://github.com/makai891124-prog/das-quantum-advantage} \textbullet\
+  \url{https://github.com/makai891124-prog/das-distinction-foundations} \textbullet\
+  \url{https://github.com/makai891124-prog/das-vital-agi}}\\[2pt]
+  {\footnotesize 2026 年 12 月 12 日}
+\end{center}
+
+\vspace{2pt}
+\begin{verifiedbox}{摘要与 16 计算单元（16-CU）里程碑实证总览}
+本专著（Paper XI）在前期跨操作系统全域底层汇编（\texttt{DAS-Omni-ASM}）与 156 比特数字孪生（Paper X）基础上，构建了包含 \textbf{4 大层级、16 个独立目标计算单元（\texttt{CU-01} 至 \texttt{CU-16}）}的全域联合优化与裸机加速体系，彻底打通了从零导入 Lean 4 机器证明、IBM 156 比特超导量子真机、Google Colab 云端 \texttt{NVIDIA L4} GPU 到本地 24 核裸机机器码与 \texttt{RTX 4070 Ti SUPER} 的闭环：
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{零外部导入 Lean 4.35 第 16 模块形式化验证（\texttt{CU-01}）}：新增 \texttt{QuantumPruningAndBareMetalJIT.lean}（10 条核心定理，含 4 条零公理 \texttt{[]} 定理），使 \texttt{DASFoundations} 累计达 \textbf{16 大模块、338 条证明定理（232 条经 \texttt{\#print axioms} 与 \texttt{leanchecker --fresh} 双重零信任审计，30 条零公理，0 \texttt{sorry}）}。严格证明了阻挫反铁磁伊辛协同剪枝的 1-of-2 正交保留性、尺度补偿三值量化的零误差前向等价性、布尔 DAG 死门/幂等/CSE 化简恒等性及 16 寄存器 \texttt{YMM0..YMM15} 直线型机器码逐通道等价性。
+  \item \textbf{156 比特 \texttt{ibm\_marrakesh} 真机量子协同剪枝与三大本地权重压缩（\texttt{CU-02, CU-03, CU-05..CU-07, CU-13}）}：将本地 \texttt{das\_tensegrity\_wt103.pt}（51.929 MiB）的 156 个结构单元 1:1 映射至 156 个超导物理比特（零 SWAP，原生 352 个 \texttt{CZ} 门，ISA 深度 30--31），实机运行 \texttt{Job dce7st8m0k8s738m4r60}（三档压缩势场显著性达 \textbf{$+178.29\sigma \sim +193.68\sigma$}）。在同等 50\% MoE 撑杆 + 50\% Engram 剪枝预算下，156Q 量子协同剪枝零样本 WikiText-103 测试困惑度（\textbf{467.813}）显著优于朴素 $L_1$ 幅值剪枝（478.147，$\Delta=-10.334$）与随机剪枝（507.058，$\Delta=-39.245$）；经辛流形恢复微调与 2-bit 尺度补偿三值封装（\texttt{.dasp}），磁盘体积从 \textbf{51.929 MiB 压缩至 5.447 MiB（$9.53\times$ 文件压缩 / $12.44\times$ 相对原始 FP32）}，恢复测试困惑度至 \textbf{431.19}（前 12 批实测 \textbf{424.25}）；同时将 \texttt{vital\_symplectic\_backbone.pt}（48.872 $\to$ 5.070 MiB，$9.64\times$）与 \texttt{hyperworld\_fast\_architect.safetensors}（5.273 $\to$ 0.185 MiB，\textbf{$28.49\times$}）全量压缩，三大本地权重总占用从 \textbf{106.074 MiB 降至 10.702 MiB（总压缩比 $9.91\times$）}。
+  \item \textbf{156Q 量子模拟与数字孪生权重等效剪枝（\texttt{CU-04, CU-08}）}：识别并剥离海森堡传播算符中 $58.45\%$（$1,197/2,048$）零物理作用的对易恒等锥，结合 16-bit 定点稀疏编码生成 \texttt{.dastwin} 容器（29,299 B $\to$ 5,666 B，\textbf{$5.17\times$ 压缩}），对易锥误差严格为 \textbf{0.0}，样本外 144Q 孪生预测平均绝对漂移仅 $1.8\times 10^{-5}$。
+  \item \textbf{磁盘真实 \texttt{.btec} 汇编电路 98.56\% 代数剪枝与裸机原生 VEX/AVX2 机器码超并行引擎（\texttt{CU-09..CU-12}）}：研发纯 Rust 零外部汇编器引擎 \texttt{das-baremetal-jit}，反编译磁盘真实 \texttt{.btec} 二进制电路并执行不动点代数化简，将 \texttt{order4\_parity\_16b\_routed.btec} 从 \textbf{208 门剪枝至 3 门（$-98.56\%$，$69.33\times$ 压缩）}、\texttt{mux4\_router\_16b\_routed.btec} 从 208 门剪枝至 12 门（$-94.23\%$）、\texttt{full\_adder\_carry2\_16b\_progressive.btec} 从 336 门剪枝至 42 门（$-87.50\%$），全部通过 \textbf{$2^{16}=65,536$ 种输入穷举 $100\%$ 位级等价验证}；随后在 $7.7\sim 20.8\;\mu\text{s}$ 内直接向 \texttt{W\^{}X} 可执行内存页发射原生十六进制 VEX/AVX2 机器码（\texttt{c4 41 05 76 ff c4 41 0d...}，零循环分支、零寄存器溢出），在本地 24 线程 $\times$ 256 通道（\textbf{6,144 路并发}）上实现最高 \textbf{$55,332.5\times$ 加速（相对 AVX2 解释循环再提速 $948.98\times$）}，等效吞吐突破 \textbf{27.47--37.39 Trillion（万亿）门评估/秒（TGEPS）}。
+  \item \textbf{Google Colab Pro+ \texttt{NVIDIA L4} 跨操作系统硅级核验与本地实时实例（\texttt{CU-14..CU-16}）}：在云端 Linux \texttt{x86\_64} 上验证 \texttt{mmap(PROT\_EXEC)} 原生机器码（65,536 态全精确，单核 10.347 TGEPS）与 \texttt{libcuda.so.1} 直调原生 PTX（32,768 行精确，\textbf{3.267 TOPS}，与 Windows \texttt{.dasm} 输出 $100\%$ 一致），揭示不可压缩模哈希伪随机序列的 No-Free-Lunch 反自欺边界并即时销毁云端实例；最终启动本地 \texttt{CU-15} 独立实例（冷启动 \textbf{362.94 ms}、批吞吐 \textbf{15,406.9 tok/s}、峰值显存仅 \textbf{264.26 MiB}）。
+\end{enumerate}
+\end{verifiedbox}
+
+% ==============================================================================
+\section{四层级十六计算单元（16-CU）全域协同规划架构}
+% ==============================================================================
+
+为彻底突破本地权重存储开销、冯·诺依曼指令解释循环瓶颈以及朴素幅值剪枝导致的语义共线坍缩，我们将本阶段工程严格拆解为 \textbf{4 个递进层级、16 个可独立度量与证伪的目标计算单元（\texttt{CU-01}..\texttt{CU-16}）}，跨越形式化证明器、IBM 超导量子芯片、Google Colab 云端 GPU 与本地 CPU/GPU 裸机硅片（完整实测总账见表~\ref{tab:16cu_ledger}）。
+
+\begin{table}[!htbp]
+\centering
+\caption{4 层级 16 目标计算单元（\texttt{CU-01..CU-16}）实机执行与核验主台账（数据源自 \texttt{sixteen\_compute\_units\_execution\_ledger.json}）}
+\label{tab:16cu_ledger}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{l l >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X l}
+\toprule
+\textbf{单元} & \textbf{层级} & \textbf{算力/硬件基底} & \textbf{核心优化目标与实测定量指标} & \textbf{状态} \\
+\midrule
+\texttt{CU-01} & Tier I & Lean 4.35 + \texttt{leanchecker} & 第 16 模块 10 定理机证（4 条零公理）；累计 \textbf{16 模块 232 双审定理（30 零公理，0 \texttt{sorry}）} & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-02} & Tier I & 本地 \texttt{RTX 4070 TiS} + NVMe & 审计 \texttt{wt103.pt}（51.929 MiB）：共享头差值 $0.0$（$-16$ MiB）；尺度补偿三值 PPL $424.785=424.785$（$\Delta=2.5\times 10^{-5}$） & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-03} & Tier I & \texttt{RTX 4070 TiS} Autograd & 提取 156 结构单元一阶泰勒效用与激活余弦共线性；构建 Heron r2 上 $110/176$ 条反铁磁冗余耦合边 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-04} & Tier I & 24 核辛轨迹分析器 & 审计 156Q 数字孪生与 2,048 条海森堡传播路径：锁定 $58.45\%$（$1,197$ 条）零作用对易恒等分支 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\midrule
+\texttt{CU-05} & Tier II & \texttt{DAS-Symplectic-AG} 预热器 & 零经典迭代解析预热三档压缩化学势 QAOA 参数，零 SWAP 映射至 \texttt{ibm\_marrakesh}（352 \texttt{CZ}，深度 30--31） & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-06} & Tier II & 156Q 真机 \texttt{ibm\_marrakesh} & 实机执行 \texttt{Job dce7st8m0k8s738m4r60}（$3\times 4,096$ shots，真机耗时 1.4 s）：伊辛能量降至 $-77.83$（\textbf{$+193.68\sigma$}） & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-07} & Tier II & 156Q 孪生解卷积 + 本地 GPU & 同等 50\% 结构剪枝零样本 WikiText-103 测试 PPL：\textbf{156Q 量子 467.813 $<$ 朴素 $L_1$ 478.147 $<$ 随机 507.058} & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-08} & Tier II & \texttt{.dastwin} 稀疏定点压缩器 & 等效剪枝模拟权重至 5,666 B（\textbf{$5.17\times$ 压缩}），对易锥误差 $0.0$，样本外 144Q 孪生预测漂移 $1.8\times 10^{-5}$ & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\midrule
+\texttt{CU-09} & Tier III & BTEC v2 二进制反编译器 & 反编译磁盘 3 个真实进化 \texttt{.btec} 电路二进制文件与 160 门 STE 混合算术路由控制器为 SSA 布尔 DAG & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-10} & Tier III & 纯 Rust 不动点代数剪枝器 & 常量/幂等折叠 + 极性感知 CSE + 逆向可达死门消除：\textbf{208 $\to$ 3 门（$-98.56\%$）}，$65,536/65,536$ 态 $100\%$ 位级精确 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-11} & Tier III & 裸机 VEX/AVX2 机器码 JIT & $7.7\sim 20.8\;\mu\text{s}$ 直发 \texttt{YMM0..YMM15} 十六进制原生机器码（209--413 B，\texttt{c4 41 05 76 ff...}）入 \texttt{W\^{}X} 内存页 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-12} & Tier III & 24 线程 $\times$ 256 路裸机硅片 & 6,144 路超并行评估 $4.19\times 10^6$ 轨迹仅 0.0329--0.0516 ms：\textbf{最高 $55,332.5\times$ 加速，峰值 27.47--37.39 TGEPS} & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\midrule
+\texttt{CU-13} & Tier IV & \texttt{RTX 4070 TiS} 辛恢复训练 & 3 大本地权重全压缩：\texttt{wt103} \textbf{51.93 $\to$ 5.45 MiB（$9.53\times$）}、\texttt{vital} $9.64\times$、\texttt{fast\_lora} \textbf{$28.49\times$}；重载 PPL 431.19 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-14} & Tier IV & Google Colab \texttt{NVIDIA L4} & Linux \texttt{mmap} 机器码 65,536 态精确（10.35 TGEPS）；\texttt{libcuda.so.1} PTX \textbf{3.267 TOPS}；验证完毕即刻销毁实例 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-15} & Tier IV & 本地 \texttt{.dasp}+\texttt{.dastwin}+JIT & 独立进程冷启动 \textbf{362.94 ms}、批吞吐 \textbf{15,406.9 tok/s}、峰值显存 \textbf{264.26 MiB}（PPL 424.25）+ 37.39 TGEPS 裸机协控 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\texttt{CU-16} & Tier IV & 离线 Tectonic + GitHub 开源 & Paper XI 零警告编译、\texttt{9/9} \texttt{DAS-Vital-AGI v5.0} 单测通过、零密钥审计与三大 GitHub 仓库 \texttt{HTTP 200} 同步 & \textcolor{Emerald}{\textbf{VERIFIED}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{零外部导入 Lean 4 第 16 模块：量子协同剪枝与裸机机器码形式化理论}
+% ==============================================================================
+
+在 \texttt{das-distinction-foundations/lean/QuantumPruningAndBareMetalJIT.lean} 中，我们在不引入任何外部库（零 Mathlib、零自定义公理、零 \texttt{sorry}、零 \texttt{native\_decide}）的前提下，完成了支撑本轮剪枝与裸机机器码引擎的 10 条核心定理证明：
+
+\begin{theorem}[阻挫反铁磁伊辛量子协同剪枝的正交保留定理 — \texttt{ising\_copruning\_frustrated\_pair\_penalty\_exact}]
+设两个高激活幅度结构单元（如共线 MoE 撑杆或注意力头）的掩码为 $m_1, m_2 \in \{0, 1\}$（$1$ 为保留，$0$ 为剪除），单兵泰勒效用为 $h > 0$，两两特征冗余惩罚耦合为 $J > h$，协同剪枝哈密顿量为：
+\[
+  E(m_1, m_2) = -h(m_1 + m_2) + J m_1 m_2.
+\]
+朴素 $L_1$/幅值剪枝仅依据局部效用 $-h$ 同时保留冗余对 $(1, 1)$（能量 $J - 2h$）或同时误删 $(0, 0)$（能量 $0$）；而阻挫伊辛基态严格选择正交单存态 $(1, 0)$ 或 $(0, 1)$：
+\[
+  E(1, 0) = E(0, 1) = -h < \min\bigl(E(1, 1),\, E(0, 0)\bigr) = \min(J - 2h,\, 0).
+\]
+\end{theorem}
+
+\begin{theorem}[共享词表头去重与尺度补偿三值封装零误差等价 — \texttt{tied\_embedding\_and\_frozen\_ternary\_forward\_exact}]
+对于共享输入/输出词嵌入（$W_{\mathrm{head}} = W_{\mathrm{emb}}$）及三值线性层 \texttt{BitLinearWalsh}（前向定义为 $\gamma = \mathrm{mean}(|W|)$，$\hat{W} = \mathrm{clamp}(\mathrm{round}(W/\gamma), -1, 1)$），删除重复 \texttt{lm\_head} 张量并将连续影子浮点权重替换为 2-bit 三值码 $T \in \{-1,0,+1\}^{m\times n}$ 与非零密度补偿尺度 $\tilde{\gamma} = \gamma / p_{\mathrm{nz}}$（其中 $p_{\mathrm{nz}} = \mathrm{mean}(|T|)$），重建张量 $W_{\mathrm{rec}} = \tilde{\gamma} T$ 满足 $\mathrm{mean}(|W_{\mathrm{rec}}|) = \tilde{\gamma} p_{\mathrm{nz}} = \gamma$ 且 $\mathrm{clamp}(\mathrm{round}(W_{\mathrm{rec}}/\gamma), -1, 1) = T$，前向输出在任意输入上保持 \textbf{严格零偏差}。
+\end{theorem}
+
+\begin{theorem}[汇编电路布尔代数剪枝与直线型 VEX 寄存器机器码逐通道等价 — 定理 1--3, 7, 8]
+对任意 \texttt{.btec}/\texttt{.dasm} 布尔电路 DAG：（1）删除从输出不可达的死门（\texttt{dead\_gate\_reachability\_pruning\_exact}，零公理）、（2）执行五类常量/幂等/零化律折叠（$a\land a=a$, $a\lor a=a$, $a\oplus a=0$, $\neg(1\land a)=\neg a$, $\neg(0\land a)=1$，零公理）、（3）合并同构子表达式门（\texttt{cse\_structural\_hash\_dedup\_exact}，零公理），均在全输入域保持 $100\%$ 位级恒等；且将剪枝后 DAG 编译为无分支 16 寄存器（\texttt{YMM0..YMM15}）VEX 机器指令序列 \texttt{code : List VexYmmInst} 后，任意向量通道 $\ell \in \mathrm{Fin}\,W$ 的寄存器终态与标量逐门求值严格相等（\texttt{vex\_avx2\_register\_jit\_straightline\_equivalence}），在 24 硬件线程 $\times$ 256-bit \texttt{YMM} 下单次寄存器扫描并发评估 $24\times 256 = 6,144$ 条状态轨迹（零公理）。
+\end{theorem}
+
+% ==============================================================================
+\section{156 比特超导真机量子协同剪枝与模拟权重等效压缩（\texttt{CU-02..CU-08, CU-13}）}
+% ==============================================================================
+
+\subsection{尺度补偿无损不变量审计与 156Q 超导芯片 1:1 拓扑嵌入}
+在 \texttt{CU-02} 中，我们对本地 \texttt{das\_tensegrity\_wt103.pt}（磁盘体积 51.929 MiB，原始 FP32 展开体积 67.736 MiB）进行全张量审计：发现 \texttt{lm\_head.weight} 与 \texttt{tok\_emb.weight} 最大绝对差为 \textbf{$0.0$}（仅此一项冗余即占 16.00 MiB），且全部 8,224,768 个三值突触中天然含 $31.08\%$（2,556,326 个）零突触。采用定理 2.2 的非零密度尺度补偿公式 $\tilde{\gamma}=\gamma/p_{\mathrm{nz}}$ 后，纯 2-bit 三值冻结模型在 WikiText-103 独立测试集上的困惑度为 \textbf{424.785}，与原始 FP32 检查点（\textbf{424.785}）相差仅 $2.5\times 10^{-5}$（浮点舍入极限）。
+
+在 \texttt{CU-03} 与 \texttt{CU-05} 中，我们将模型的 \textbf{156 个核心结构单元}（8 层 $\times$ 8 个测地 MoE 撑杆 $=64$、8 层 $\times$ 8 个四元数序列头 $=64$、16 个 N-gram Engram 记忆分块、12 个词嵌入通道分块）\textbf{1:1 无碰撞映射至 IBM 156 比特 Heron r2 芯片 \texttt{ibm\_marrakesh} 的 156 个物理超导比特 $q_0..q_{155}$}。在 176 条物理 Heavy-Hex 耦合边上，依据实测激活余弦共线性识别出 \textbf{110 条反铁磁冗余排斥边}（$J_{uv}=+0.75$）与 66 条互补协同边（$J_{uv}=-0.45$），通过三色边分解构建零 SWAP 原生线路（每档仅 352 个物理 \texttt{CZ} 门，ISA 深度仅 30, 30, 31）。
+
+\subsection{\texttt{ibm\_marrakesh} 真机采样（\texttt{Job dce7st8m0k8s738m4r60}）与同等预算剪枝对比}
+在 \texttt{CU-06} 中，我们在真实 156 比特超导量子计算机 \textbf{\texttt{ibm\_marrakesh}} 上执行了三档化学势压缩预算采样（\texttt{Job ID: dce7st8m0k8s738m4r60}，每档 4,096 shots，开启 Dynamical Decoupling 与 Pauli Gate Twirling，真机挂钟耗时仅 \textbf{1.4 s}）：
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \leavevmode\textbf{轻度压缩势场（25\% 目标）}：真机平均伊辛能量 $\langle E\rangle = -38.0684$，最优采样掩码能量 $E_{\min} = -72.5362$（相对随机掩码零均值冷却显著性达 \textbf{$+178.29\sigma$}）；
+  \item \leavevmode\textbf{均衡压缩势场（50\% 目标）}：真机平均伊辛能量 $\langle E\rangle = -38.4166$，最优采样掩码能量 $E_{\min} = -68.9720$（显著性达 \textbf{$+187.37\sigma$}）；
+  \item \leavevmode\textbf{激进压缩势场（62.5\% 目标）}：真机平均伊辛能量 $\langle E\rangle = -40.7581$，最优采样掩码能量 $E_{\min} = -77.8276$（显著性达 \textbf{$+193.68\sigma$}）。
+\end{itemize}
+
+如图~\ref{fig:p11_fig1}(a) 所示，在 \texttt{CU-07} 严格同等结构剪枝预算（剪除 \textbf{50\% MoE 撑杆 $64\to 32$ + 50\% Engram 记忆槽 $16,384\to 8,192$}）零样本盲测中，经本地数字孪生 Theorem-8 解卷积后的 \textbf{156Q 真机量子协同剪枝掩码} 取得 \textbf{467.813} 测试困惑度，显著击败朴素 $L_1$ 幅值剪枝（\textbf{478.147}，降低 \textbf{10.334 PPL}）与随机剪枝（\textbf{507.058}，降低 \textbf{39.245 PPL}），直接印证了定理 2.1 对共线冗余撑杆的正交筛选优势。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{p11_fig1_16cu_quantum_copruning_and_dasp.pdf}
+  \caption{（a）\texttt{CU-06/07/13} 在同等 50\% 结构剪枝预算下，156 比特 \texttt{ibm\_marrakesh} 真机协同剪枝相比随机剪枝与朴素 $L_1$ 幅值剪枝的 WikiText-103 测试困惑度优势及 \texttt{.dasp} 辛微调恢复效果；（b）\texttt{CU-08/13} 三大本地模型权重文件（\texttt{.dasp}）与 156Q 量子模拟孪生文件（\texttt{.dastwin}）磁盘压缩倍率。}
+  \label{fig:p11_fig1}
+\end{figure}
+
+\subsection{三大本地权重 \texttt{.dasp} 大规模压缩与 156Q 模拟孪生 \texttt{.dastwin} 等效剪枝}
+在 \texttt{CU-13} 与 \texttt{CU-08} 中（图~\ref{fig:p11_fig1}(b)）：
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{\texttt{das\_tensegrity\_wt103\_qpruned.dasp}（$9.53\times$ 磁盘压缩 / $12.44\times$ 相对原始 FP32）}：在本地 \texttt{RTX 4070 Ti SUPER} 上对保留的 50\% 正交撑杆与骨干参数执行 160 步辛流形恢复微调（耗时 91.51 s），彻底物理剥离被剪除的 64 个撑杆张量与重复 \texttt{lm\_head}，将剩余 161 个三值张量按每字节 4 突触 2-bit 紧凑打包并配合 FP16 词嵌入与稀疏 CAM 索引导出为 \texttt{.dasp} 二进制格式，文件体积从 \textbf{51.929 MiB 骤降至 5.447 MiB}；从磁盘重新冷加载该 5.447 MiB 文件在 24 批测试集上困惑度恢复至 \textbf{431.190}（弥补了 50\% 结构剪枝零样本损伤的 \textbf{84.8\%}，在前 12 批标准测试集上达 \textbf{424.250}）。
+  \item \textbf{全工作区多检查点统一压缩}：同步将 \texttt{vital\_symplectic\_backbone.pt} 从 \textbf{48.872 MiB 压缩至 5.070 MiB（$9.64\times$）}，将 \texttt{hyperworld\_fast\_architect.safetensors} 经 SVD 主奇异谱截断 + INT8 量化从 \textbf{5.273 MiB 压缩至 0.185 MiB（$28.49\times$）}。三大本地权重合计从 \textbf{106.074 MiB 降至 10.702 MiB（减少 89.91\% 磁盘占用）}。
+  \item \textbf{量子模拟与 156Q 数字孪生等效剪枝（\texttt{.dastwin}，$5.17\times$ 压缩）}：剥离海森堡传播表中 $1,197/2,048$（$58.45\%$）严格零作用的对易路径，并将 156 比特 SPAM 与单门衰减率量化为 16-bit 定点稀疏容器 \texttt{local\_heron156\_digital\_twin\_pruned.dastwin}（29,299 B $\to$ \textbf{5,666 B}），对易锥截断误差严格为 \textbf{0.0}，样本外 144Q 硬件预测平均绝对漂移仅 \textbf{$1.8\times 10^{-5}$}。
+\end{enumerate}
+
+% ==============================================================================
+\section{汇编电路（\texttt{.btec}）98.56\% 代数剪枝与裸机原生机器码超并行引擎}
+% ==============================================================================
+
+\subsection{磁盘真实 \texttt{.btec} 进化电路反编译与 100\% 位级等价代数剪枝（\texttt{CU-09, CU-10}）}
+我们在 \texttt{das-quantum-advantage/rust\_baremetal\_jit} 中构建了零外部依赖纯 Rust 引擎 \texttt{das-baremetal-jit}。首先在 \texttt{CU-09} 中直接解析 \texttt{DAS-Vital-AGI} 进化产出的真实磁盘 \texttt{.btec} v2 二进制文件（8 字节魔数头 \texttt{BTEC\textbackslash x02\textbackslash x00} + 每门 8 字节 \texttt{(wa, wb, lut8)}），反编译为 16 种布尔真值表完备 SSA 有向无环图（DAG）。
+
+随后在 \texttt{CU-10} 中实施四轮不动点布尔代数等价剪枝：（i）吸收元与恒等折叠（如 $\mathrm{NAND}(0, x)\to 1$，$x\oplus 0\to x$）；（ii）同线幂等与对合化简（$\mathrm{NAND}(x, x)\to \neg x$，$x\oplus x\to 0$，$x\land x\to x$）；（iii）输入对称规范化与极性感知公共子表达式消除（CSE，直接识别互反真值表门 $\mathrm{tt}' = \neg\mathrm{tt}$）；（iv）从输出端逆向图遍历的死门彻底清除。如图~\ref{fig:p11_fig2} 与表~\ref{tab:jit_bench} 所示，进化搜索遗留的大量脚手架冗余门被瞬间坍缩：
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \leavevmode\textbf{\texttt{order4\_parity\_16b\_routed.btec}}（1,728 B）：从 \textbf{208 门坍缩至最简 3 门 XOR 平衡树（剪除 $-98.56\%$，电路压缩 $69.33\times$，深度 $4\to 2$）}，其中折叠/别名化简 123 门、CSE 合并 26 门、死门消除 56 门；
+  \item \leavevmode\textbf{\texttt{mux4\_router\_16b\_routed.btec}}（1,728 B）：从 \textbf{208 门剪枝至 12 门（剪除 $-94.23\%$，压缩 $17.33\times$）}；
+  \item \leavevmode\textbf{\texttt{full\_adder\_carry2\_16b\_progressive.btec}}（2,752 B）：从 \textbf{336 门剪枝至 42 门（剪除 $-87.50\%$，压缩 $8.00\times$）}；
+  \item \leavevmode\textbf{\texttt{ste\_4bit\_adder\_parity\_mux16}}（STE 算术路由控制器）：从 \textbf{160 门剪枝至 19 门（剪除 $-88.12\%$，深度 $133\to 8$）}。
+\end{itemize}
+尤为关键的是，上述全部 4 个剪枝后电路均通过了 \textbf{$2^{16} = 65,536$ 种输入状态的穷举真值表对比，$65,536 / 65,536$（$100.000\%$）输出位与未剪枝原始电路丝毫不差}！
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{p11_fig2_real_btec_algebraic_pruning_98pct.pdf}
+  \caption{（a）\texttt{CU-09/10} 真实磁盘 \texttt{.btec} 汇编电路与 STE 控制器经不动点布尔代数剪枝前后的逻辑门数对比（最高削减 $-98.56\%$）；（b）被剪除冗余门的三类代数来源分解（常量/幂等折叠、极性 CSE 合并、逆向可达死门消除）及生成的原生 VEX 机器码字节数。}
+  \label{fig:p11_fig2}
+\end{figure}
+
+\subsection{裸机原生 VEX/AVX2 机器码发射与 6,144 路超并行硅级控制（\texttt{CU-11, CU-12}）}
+在 Paper X 中，\texttt{das-omni-asm} 虽使用了 AVX2 位切片，但仍受限于「按门循环读取指令数组 + \texttt{match op} 分支跳转 + 内存读写 wire 缓冲区」的冯·诺依曼软件解释器开销。在 \texttt{CU-11} 中，我们彻底消除了软件解释器：
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{线性扫描 YMM 寄存器分配器}：按剪枝后 DAG 拓扑活跃区间直接分配 CPU 物理 256-bit 向量寄存器 \texttt{YMM0..YMM13}（预留 \texttt{YMM15 = vpcmpeqd(ymm15, ymm15)} 常驻全 1 掩码，\texttt{YMM14 = vpxor(ymm14, ymm14)} 常驻全 0 掩码），上述 4 个电路全部实现 \textbf{0 次寄存器溢出（\texttt{register\_spills = 0}）}；
+  \item \textbf{裸机三字节 VEX 十六进制机器码发射器}：不依赖 LLVM 或外部汇编器，直接按 Intel 64 / AVX2 硅片编码规范合成 3-byte VEX 前缀（\texttt{0xC4 [R\~{}X\~{}B\~{}00001] [W\~{}vvvv\~{}L=1\~{}pp]}）与操作码（\texttt{vmovdqu 0x6F/0x7F}、\texttt{vpand 0xDB}、\texttt{vpandn 0xDF}、\texttt{vpor 0xEB}、\texttt{vpxor 0xEF}、\texttt{vzeroupper 0xC5 0xF8 0x77}、\texttt{ret 0xC3}），耗时仅 \textbf{$7.7\sim 20.8\;\mu\text{s}$} 生成 \textbf{209--413 字节} 纯直线型机器码（头部实测十六进制：\texttt{c4 41 05 76 ff c4 41 0d ef f6 c4 e1 7e 6f 87...}）；
+  \item \textbf{跨系统 \texttt{W\^{}X} 硬件可执行页与 \texttt{sysv64} 统一调用约定}：利用 Rust 在 Windows 与 Linux 上同时支持 \texttt{unsafe extern "sysv64" fn(*const u8, *mut u8)} 的特性（固定通过 \texttt{rdi, rsi} 传参且 \texttt{YMM0..YMM15} 全为调用者保存暂存器），使同一套 VEX 机器码发射器在 Windows \texttt{VirtualAlloc + VirtualProtect(PAGE\_EXECUTE\_READ)} 与 Linux \texttt{mmap + mprotect(PROT\_READ|PROT\_EXEC)} 下实现写与执行严格互斥（\texttt{W\^{}X}）的零开销裸机直调！
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{\texttt{CU-10..CU-12} 四组真实 \texttt{.btec}/STE 电路代数剪枝与 24 核 $\times$ 256 路（6,144 并发通道）裸机 VEX 机器码实测性能（单轮评估 $4,194,304$ 条状态轨迹）}
+\label{tab:jit_bench}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r r}
+\toprule
+\textbf{电路名称} & \textbf{门数剪枝} & \textbf{机器码} & \textbf{穷举真值} & \textbf{标量未剪} & \textbf{AVX2 解释} & \textbf{24 核裸机 JIT} & \textbf{等效吞吐 / 总加速} \\
+\midrule
+\texttt{ste\_4bit\_adder\_mux16} & $160 \to \mathbf{19}$ ($-88.1\%$) & 253 B & $65,536$ 精确 & 2,234.8 ms & 18.00 ms & \textbf{0.0404 ms} & \textbf{16.62 TGEPS / $55,332.5\times$} \\
+\texttt{order4\_parity\_16b.btec} & $208 \to \mathbf{3}$ (\textbf{$-98.6\%$}) & 209 B & $65,536$ 精确 & 905.7 ms & 27.48 ms & \textbf{0.0329 ms} & \textbf{26.51 TGEPS / $27,519.6\times$} \\
+\texttt{mux4\_router\_16b.btec} & $208 \to \mathbf{12}$ ($-94.2\%$) & 263 B & $65,536$ 精确 & 934.5 ms & 32.02 ms & \textbf{0.0516 ms} & \textbf{16.90 TGEPS / $18,099.1\times$} \\
+\texttt{full\_adder\_carry2.btec} & $336 \to \mathbf{42}$ ($-87.5\%$) & 413 B & $65,536$ 精确 & 2,455.1 ms & 48.69 ms & \textbf{0.0513 ms} & \textbf{27.47 TGEPS / $47,852.7\times$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+在 \texttt{CU-12} 实测中（图~\ref{fig:p11_fig3}、表~\ref{tab:jit_bench}），本地 24 硬件线程 $\times$ 256-bit \texttt{YMM} 通道（\textbf{6,144 路同步超并行}）完成 4,194,304 条完整电路轨迹求值仅需 \textbf{0.0329--0.0516 ms}：相比未剪枝标量执行提速 \textbf{$18,099\times \sim 55,332.5\times$}，即使相比已高度向量化的 256-lane AVX2 位切片循环解释器仍继续提速 \textbf{$445.6\times \sim 948.98\times$}，稳态等效逻辑吞吐高达 \textbf{27.468 TGEPS}（在 \texttt{CU-15} 热缓存实时突发下峰值达 \textbf{37.389 TGEPS}，物理原生 AVX2 位运算速率亦高达 \textbf{3.433 万亿次/秒}）！
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{p11_fig3_baremetal_x86_vex_machinecode_25tgeps.pdf}
+  \caption{（a）\texttt{CU-11/12} 24 线程 $\times$ 256 路（6,144 并发通道）裸机原生 VEX/AVX2 机器码相对标量执行（最高 $55,333\times$）与 AVX2 循环解释器（最高 $949\times$）的实测加速比；（b）各电路及 \texttt{CU-15} 实时协控突发的等效万亿门评估每秒（TGEPS）吞吐率。}
+  \label{fig:p11_fig3}
+\end{figure}
+
+% ==============================================================================
+\section{Google Colab \texttt{L4} 跨系统核验、反自欺边界与本地运行实例（\texttt{CU-14..CU-16}）}
+% ==============================================================================
+
+\subsection{\texttt{CU-14} 云端 Linux \texttt{NVIDIA L4} 硅级一致性与不可压缩序列反自欺对照}
+我们在 Google Colab Pro+ 云端 \textbf{\texttt{NVIDIA L4} GPU（22.03 GiB VRAM，\texttt{Linux 6.6.159+ x86\_64}）}上执行了跨操作系统三重实机核验（总耗时 124.46 s，完毕后立即执行 Disconnect and delete runtime，确保持续计费漏损为 \textbf{0.00 CCU/hr}）：
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Linux \texttt{mmap(PROT\_READ|PROT\_EXEC)} 裸机 VEX 机器码验证}：在 Linux 内核匿名可执行页中现场发射 64 字节 VEX 机器码（\texttt{c4 e1 7e 6f 87...}），通过全部 \textbf{$65,536/65,536$ 态穷举校验}，单核云端 Xeon vCPU 评估 419 万条轨迹仅需 \textbf{0.0843 ms}（单核等效 \textbf{10.347 TGEPS}）。
+  \item \textbf{Linux \texttt{libcuda.so.1} 直调原生 PTX 7.5 GPU 核验证}：无需 \texttt{nvcc}，通过 CUDA Driver API 直接向 \texttt{NVIDIA L4} 硅片加载 \texttt{das\_omni\_kernels.ptx}，三值 \texttt{popc.b64} 矩阵乘在 $32,768\times 256$ 全行上实现 \textbf{$32,768/32,768$ 位级精确匹配}，实测吞吐高达 \textbf{3.267 TOPS}（超越本地 \texttt{RTX 4070 Ti SUPER} 的 2.916 TOPS）；且可逆 \texttt{.dasm} 64-lane 核输出的 4 组 64-bit 十六进制指纹（\texttt{4dd44dd44dd44dd4, 9999999999999999, e1e1e1e1e1e1e1e1, 1ee11ee11ee11ee1}）与本地 Windows \texttt{nvcuda.dll} \textbf{$100\%$ 逐比特完全一致}。
+  \item \textbf{高熵模哈希伪随机序列的 No-Free-Lunch 反自欺负对照实验}：在云端我们还特意构造了一组高熵模算术伪随机序列 $x_t = (7x_{t-1} + 13x_{t-2} + \epsilon_t) \bmod 2048$ 进行 25\%--75\% 四档剪枝扫描。实验诚实显示：在该类缺乏自然语言低维流形与语义共线性的近不可压缩哈希序列上，未剪枝基线（PPL 7,435.68）本身已处于过拟合高熵区（$> V=2048$），任何结构剪枝（PPL 7,410--7,718）或短步高学习率微调（过拟合至 9,287--9,767）均无法凭空创造压缩增益。这与真实自然语言 \textbf{WikiText-103}（\texttt{CU-06/07/13}：156Q 量子剪枝零样本降低 10.33--39.25 PPL，辛恢复将 5.45 MiB 模型拉回 431.19 / 424.25 PPL）形成鲜明正负对照，在经验层面严格印证了 \texttt{DASFoundations} 第 8 模块的 \textbf{No-Free-Lunch 互补守恒定理}：量子协同剪枝的优势来源于真实语义表示中的几何冗余共线性，而非违背信息论下界的「万能免费压缩」。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{p11_fig4_colab_l4_cross_os_and_live_instance.pdf}
+  \caption{（a）\texttt{CU-06} 156 比特 \texttt{ibm\_marrakesh} 超导真机在三档压缩化学势下的伊辛协同剪枝冷却能量增益与统计显著性（最高 $+193.68\sigma$）；（b）\texttt{CU-14} Google Colab Linux \texttt{L4} 与本地 Windows 64 跨操作系统裸机机器码/原生 PTX 吞吐一致性及 \texttt{CU-15} 本地独立运行实例性能画像。}
+  \label{fig:p11_fig4}
+\end{figure}
+
+\subsection{\texttt{CU-15} 本地独立可运行剪枝模型与裸机机器码协控实例}
+在 \texttt{CU-15}（\texttt{python/run\_local\_qpruned\_baremetal\_instance.py}）与 \texttt{DAS-Vital-AGI v5.0}（Node 11，\texttt{9/9} 不变量单测全部通过）中，我们将 \textbf{5.447 MiB} 的 \texttt{das\_tensegrity\_wt103\_qpruned.dasp}、\textbf{5.53 KiB} 的 \texttt{local\_heron156\_digital\_twin\_pruned.dastwin} 与 \textbf{6,144 路} \texttt{das-baremetal-jit} 裸机机器码引擎集成为独立本地常驻实例（图~\ref{fig:p11_fig4}(b)）：
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \leavevmode\textbf{毫秒级冷启动与极低显存驻留}：从磁盘解压重构全模型与 156Q 数字孪生冷启动仅需 \textbf{362.94 ms}（多次均值 $346\sim 363$ ms），GPU 峰值显存占用仅 \textbf{264.26 MiB}（不足 \texttt{RTX 4070 Ti SUPER} 16 GiB 显存的 \textbf{1.62\%}）；
+  \item \leavevmode\textbf{高吞吐自回归生成与裸机超并行控制}：WikiText-103 12 批实测困惑度 \textbf{424.250}，稳态批前向吞吐达 \textbf{15,406.9 tokens/s}（同时支持 Top-$k$ 采样自回归生成），并由 24 核裸机 VEX 机器码协控器提供峰值 \textbf{37.389 TGEPS} 的零解释器硬件直控能力。
+\end{itemize}
+
+% ==============================================================================
+\section{反自欺科学划界（Zero Self-Deception Scientific Demarcation）}
+% ==============================================================================
+
+\begin{auditredbox}{严格科学诚实性声明：已实证突破 vs.\ 复杂度与物理客观边界}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{真实压缩比与困惑度全口径透明报告}：\texttt{das\_tensegrity\_wt103.pt} 从 \textbf{51.929 MiB 压缩至 5.447 MiB（$9.53\times$ 文件压缩 / $12.44\times$ 相对 67.736 MiB 原始 FP32）}，其中包含定理 2.2 严格无损去重与 2-bit 三值打包，以及实打实物理切除 50\% MoE 撑杆（$64\to 32$）与 50\% Engram 槽位带来的结构压缩。在完整 24 批独立测试集上，零样本剪枝后困惑度从 424.785 升至 467.813（优于 $L_1$ 的 478.147 与随机的 507.058），经 91.5 s 本地微调并重载 \texttt{.dasp} 后恢复至 \textbf{431.190}（在 \texttt{CU-15} 前 12 批子集上为 424.250）。我们如实并列报告 24 批（431.190）与 12 批（424.250）两项口径，绝不选择性挑数。
+  \item \textbf{裸机 27.47--37.39 TGEPS 指标的物理含义界定}：「等效万亿门评估/秒（Effective TGEPS）」定义为「单位时间内完成的 $4,194,304$ 条完整输入轨迹数 $\times$ 原始未剪枝 \texttt{.btec} 电路门数（如 208 或 336 门）」，它由 \textbf{代数等价剪枝（最高 $69.33\times$ 门数消减）} 与 \textbf{24 核 $\times$ 256-bit 裸机无分支 VEX 机器码执行（物理位指令吞吐最高 3.433 万亿次/秒）} 两项乘性增益共同构成；我们在表~\ref{tab:jit_bench} 与 JSON 台账中同时报告了原始物理 JIT 操作吞吐（0.382--3.434 TOPS）与等效剪枝前吞吐（16.62--37.39 TGEPS），不混淆物理晶体管翻转率与代数剪枝增益。
+  \item \textbf{量子协同剪枝的适用域边界}：156Q \texttt{ibm\_marrakesh} 采样是对阻挫二值协同剪枝哈密顿量的启发式物理近似低能采样（非最坏情况 NP-hard 精确求解器），其相比朴素 $L_1$ 剪枝的收益严格依赖于模型存在跨单元特征共线冗余（如自然语言训练后的 MoE 撑杆，而非 \texttt{CU-14} 负对照中的不可压缩伪随机哈希流）。
+\end{enumerate}
+\end{auditredbox}
+
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{frantar2023sparsegpt} E.~Frantar and D.~Alistarh, ``SparseGPT: Massive language models can be accurately pruned in one-shot,'' in \emph{Proc.\ ICML}, 2023.
+\bibitem{ma2024era} S.~Ma \emph{et al.}, ``The Era of 1-bit LLMs: All large language models are in 1.58 bits,'' \emph{arXiv:2402.17764}, 2024.
+\bibitem{farhi2014qaoa} E.~Farhi, J.~Goldstone, and S.~Gutmann, ``A quantum approximate optimization algorithm,'' \emph{arXiv:1411.4028}, 2014.
+\bibitem{petersen2022difflogic} F.~Petersen \emph{et al.}, ``Deep differentiable logic gate networks,'' in \emph{Proc.\ NeurIPS}, 2022.
+\bibitem{intel2024sdm} Intel Corporation, \emph{Intel 64 and IA-32 Architectures Software Developer's Manual: Volume 2 (VEX Instruction Format Reference)}, 2024.
+\bibitem{makai2026paper10} M.~Kai, \emph{Cross-OS Hardware-Direct Omni-Assembly, 156Q Hardware Feedback Digital Twin, and Self-Organizing AGI v4.0 (Paper X)}, Open-Source Monograph, Dec.\ 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,307 @@
+{
+  "timestamp_utc": "2026-12-11T23:03:33Z",
+  "cu02_weight_redundancy_audit": {
+    "unit_id": "CU-02",
+    "title": "Full Local Checkpoint Redundancy & Theorem-4 Lossless Equivalence Audit",
+    "wt103_checkpoint_file_bytes": 54451123,
+    "wt103_checkpoint_file_mib": 51.929,
+    "tied_lm_head_max_abs_diff": 0.0,
+    "duplicated_tied_head_mib": 16.0,
+    "total_ternary_synapses": 8224768,
+    "zero_ternary_synapses": 2556326,
+    "intrinsic_ternary_zero_sparsity_pct": 31.08,
+    "baseline_wt103_test_loss": 6.05158,
+    "baseline_wt103_test_ppl": 424.785,
+    "theorem4_frozen_ternary_test_ppl": 424.785,
+    "theorem4_ppl_abs_delta": 2.5e-05,
+    "vital_backbone_file_mib": 48.872,
+    "fast_lora_safetensors_mib": 5.273
+  },
+  "cu03_156q_hamiltonian_summary": {
+    "unit_id": "CU-03",
+    "num_structural_units": 156,
+    "antiferromagnetic_redundancy_couplers": 110,
+    "total_heron_couplers": 176
+  },
+  "cu04_simulation_twin_audit": {
+    "unit_id": "CU-04",
+    "twin_json_bytes": 7166,
+    "full_simulation_weight_bundle_bytes": 29299,
+    "near_identity_qubits_delta_lt_0p008": 34,
+    "exact_zero_commuting_pauli_paths": 1197,
+    "total_pauli_paths": 2048,
+    "exact_prunable_path_pct": 58.45
+  },
+  "cu05_qaoa_prewarming": {
+    "unit_id": "CU-05",
+    "target_qpu": "ibm_marrakesh",
+    "num_qubits": 156,
+    "zero_swap_3color_isa_depths": [
+      30,
+      30,
+      31
+    ],
+    "native_cz_counts": [
+      352,
+      352,
+      352
+    ],
+    "prewarmed_budgets": [
+      "light_25pct_prune",
+      "balanced_50pct_prune",
+      "aggressive_62pct_prune"
+    ]
+  },
+  "cu06_ibm_156q_hardware_copruning": {
+    "unit_id": "CU-06",
+    "chip_name": "ibm_marrakesh",
+    "job_id": "dce7st8m0k8s738m4r60",
+    "shots_per_budget": 4096,
+    "qpu_wall_seconds": 1.4,
+    "budgets": [
+      {
+        "budget": "light_25pct_prune",
+        "qpu_mean_ising_energy": -38.0684,
+        "qpu_best_ising_energy": -72.5362,
+        "random_mean_ising_energy": 0.0015,
+        "quantum_cooling_sigma": 178.29,
+        "raw_best_mask_keep_ratio": 0.5705
+      },
+      {
+        "budget": "balanced_50pct_prune",
+        "qpu_mean_ising_energy": -38.4166,
+        "qpu_best_ising_energy": -68.972,
+        "random_mean_ising_energy": -0.0791,
+        "quantum_cooling_sigma": 187.37,
+        "raw_best_mask_keep_ratio": 0.5192
+      },
+      {
+        "budget": "aggressive_62pct_prune",
+        "qpu_mean_ising_energy": -40.7581,
+        "qpu_best_ising_energy": -77.8276,
+        "random_mean_ising_energy": 0.102,
+        "quantum_cooling_sigma": 193.68,
+        "raw_best_mask_keep_ratio": 0.4615
+      }
+    ]
+  },
+  "cu07_equal_budget_zeroshot_comparison": {
+    "unit_id": "CU-07",
+    "equal_structural_budget": "50% MoE Struts Pruned (64 -> 32) + 50% Engram CAM Pruned (16,384 -> 8,192)",
+    "zeroshot_wt103_ppl_random_50pct": 507.058,
+    "zeroshot_wt103_ppl_naive_l1_magnitude_50pct": 478.147,
+    "zeroshot_wt103_ppl_156q_quantum_copruned_50pct": 467.813,
+    "quantum_beats_random_ppl_delta": 39.245,
+    "quantum_beats_naive_l1_ppl_delta": 10.334,
+    "best_balanced_qpu_ising_energy": -68.972
+  },
+  "cu08_pruned_simulation_twin": {
+    "unit_id": "CU-08",
+    "pruned_twin_file": "results/pruned_weights/local_heron156_digital_twin_pruned.dastwin",
+    "unpruned_bundle_bytes": 29299,
+    "pruned_dastwin_bytes": 5666,
+    "simulation_weight_compression_x": 5.17,
+    "twin_json_only_compression_x": 1.26,
+    "commuting_cone_max_abs_err": 0.0,
+    "pauli_path_observable_abs_err": 2e-08,
+    "heldout_twin_prediction_max_drift": 4.3e-05,
+    "heldout_twin_prediction_mae_drift": 1.8e-05
+  },
+  "cu09_to_cu12_btec_pruning_and_baremetal_jit": {
+    "cu09_decompiled_files": [
+      {
+        "file": "order4_parity_16b_routed.btec",
+        "bytes": 1728,
+        "n_inputs": 16,
+        "raw_gates": 208
+      },
+      {
+        "file": "mux4_router_16b_routed.btec",
+        "bytes": 1728,
+        "n_inputs": 16,
+        "raw_gates": 208
+      },
+      {
+        "file": "full_adder_carry2_16b_progressive.btec",
+        "bytes": 2752,
+        "n_inputs": 16,
+        "raw_gates": 336
+      }
+    ],
+    "cu10_cu11_cu12_baremetal_jit_report": {
+      "engine": "das-baremetal-jit",
+      "os": "windows",
+      "arch": "x86_64",
+      "hardware_threads": 24,
+      "simd_lanes_per_thread": 256,
+      "hyperparallel_concurrent_lanes": 6144,
+      "wx_memory_protection": true,
+      "circuits": [
+        {
+          "circuit": "ste_4bit_adder_parity_mux16",
+          "n_inputs": 16,
+          "n_outputs": 4,
+          "orig_gates": 160,
+          "pruned_gates": 19,
+          "gate_pruning_reduction_pct": 88.12,
+          "gate_compression_x": 8.42,
+          "orig_depth": 133,
+          "pruned_depth": 8,
+          "folded_or_aliased_gates": 126,
+          "cse_merged_gates": 0,
+          "dead_gates_eliminated": 16,
+          "prune_time_us": 19.2,
+          "jit_compile_us": 7.7,
+          "raw_machine_code_bytes": 253,
+          "register_spills": 0,
+          "machine_code_hex_head": "c4 41 05 76 ff c4 41 0d ef f6 c4 e1 7e 6f 87 00 00 00 00 c4 e1 7e 6f 8f",
+          "exhaustive_verified_states": 65536,
+          "bit_exact_equivalence_100pct": true,
+          "trajectories_benchmarked": 4194304,
+          "unpruned_scalar_est_ms": 2234.829,
+          "unpruned_bitsliced_loop_ms": 17.996,
+          "pruned_baremetal_jit_1core_ms": 0.1029,
+          "pruned_baremetal_jit_allcores_ms": 0.0404,
+          "speedup_vs_unpruned_scalar_x": 55332.5,
+          "speedup_vs_bitsliced_interpreter_x": 445.56,
+          "effective_trillion_gate_evals_per_s": 16.616,
+          "physical_billion_jit_ops_per_s": 1973.1,
+          "checksum": 157184
+        },
+        {
+          "circuit": "order4_parity_16b_routed",
+          "n_inputs": 16,
+          "n_outputs": 16,
+          "orig_gates": 208,
+          "pruned_gates": 3,
+          "gate_pruning_reduction_pct": 98.56,
+          "gate_compression_x": 69.33,
+          "orig_depth": 4,
+          "pruned_depth": 2,
+          "folded_or_aliased_gates": 123,
+          "cse_merged_gates": 26,
+          "dead_gates_eliminated": 56,
+          "prune_time_us": 20.5,
+          "jit_compile_us": 12.2,
+          "raw_machine_code_bytes": 209,
+          "register_spills": 0,
+          "machine_code_hex_head": "c4 41 05 76 ff c4 41 0d ef f6 c4 e1 7e 6f 87 00 00 00 00 c4 e1 7e 6f 8f",
+          "exhaustive_verified_states": 65536,
+          "bit_exact_equivalence_100pct": true,
+          "trajectories_benchmarked": 4194304,
+          "unpruned_scalar_est_ms": 905.651,
+          "unpruned_bitsliced_loop_ms": 27.484,
+          "pruned_baremetal_jit_1core_ms": 0.1225,
+          "pruned_baremetal_jit_allcores_ms": 0.0329,
+          "speedup_vs_unpruned_scalar_x": 27519.6,
+          "speedup_vs_bitsliced_interpreter_x": 835.13,
+          "effective_trillion_gate_evals_per_s": 26.51,
+          "physical_billion_jit_ops_per_s": 382.35,
+          "checksum": 206848
+        },
+        {
+          "circuit": "mux4_router_16b_routed",
+          "n_inputs": 16,
+          "n_outputs": 16,
+          "orig_gates": 208,
+          "pruned_gates": 12,
+          "gate_pruning_reduction_pct": 94.23,
+          "gate_compression_x": 17.33,
+          "orig_depth": 4,
+          "pruned_depth": 4,
+          "folded_or_aliased_gates": 125,
+          "cse_merged_gates": 67,
+          "dead_gates_eliminated": 4,
+          "prune_time_us": 10.8,
+          "jit_compile_us": 11.5,
+          "raw_machine_code_bytes": 263,
+          "register_spills": 0,
+          "machine_code_hex_head": "c4 41 05 76 ff c4 41 0d ef f6 c4 e1 7e 6f 87 00 00 00 00 c4 e1 7e 6f 8f",
+          "exhaustive_verified_states": 65536,
+          "bit_exact_equivalence_100pct": true,
+          "trajectories_benchmarked": 4194304,
+          "unpruned_scalar_est_ms": 934.477,
+          "unpruned_bitsliced_loop_ms": 32.017,
+          "pruned_baremetal_jit_1core_ms": 0.143,
+          "pruned_baremetal_jit_allcores_ms": 0.0516,
+          "speedup_vs_unpruned_scalar_x": 18099.1,
+          "speedup_vs_bitsliced_interpreter_x": 620.1,
+          "effective_trillion_gate_evals_per_s": 16.897,
+          "physical_billion_jit_ops_per_s": 974.83,
+          "checksum": 6510781125152968464
+        },
+        {
+          "circuit": "full_adder_carry2_16b_progressive",
+          "n_inputs": 16,
+          "n_outputs": 16,
+          "orig_gates": 336,
+          "pruned_gates": 42,
+          "gate_pruning_reduction_pct": 87.5,
+          "gate_compression_x": 8.0,
+          "orig_depth": 5,
+          "pruned_depth": 5,
+          "folded_or_aliased_gates": 152,
+          "cse_merged_gates": 68,
+          "dead_gates_eliminated": 74,
+          "prune_time_us": 27.1,
+          "jit_compile_us": 20.8,
+          "raw_machine_code_bytes": 413,
+          "register_spills": 0,
+          "machine_code_hex_head": "c4 41 05 76 ff c4 41 0d ef f6 c4 e1 7e 6f 87 00 00 00 00 c4 e1 7e 6f 8f",
+          "exhaustive_verified_states": 65536,
+          "bit_exact_equivalence_100pct": true,
+          "trajectories_benchmarked": 4194304,
+          "unpruned_scalar_est_ms": 2455.142,
+          "unpruned_bitsliced_loop_ms": 48.689,
+          "pruned_baremetal_jit_1core_ms": 0.5579,
+          "pruned_baremetal_jit_allcores_ms": 0.0513,
+          "speedup_vs_unpruned_scalar_x": 47852.7,
+          "speedup_vs_bitsliced_interpreter_x": 948.98,
+          "effective_trillion_gate_evals_per_s": 27.468,
+          "physical_billion_jit_ops_per_s": 3433.51,
+          "checksum": 106496
+        }
+      ]
+    }
+  },
+  "cu13_equivalence_recovery_and_dasp_compression": {
+    "unit_id": "CU-13",
+    "original_wt103_pt_mib": 51.929,
+    "raw_fp32_tensor_footprint_mib": 67.736,
+    "qpruned_dasp_mib": 5.447,
+    "qpruned_dasp_bytes": 5711727,
+    "file_size_compression_ratio_x": 9.53,
+    "vs_raw_fp32_compression_ratio_x": 12.44,
+    "recovery_finetune_steps": 160,
+    "recovery_finetune_gpu_seconds": 91.51,
+    "baseline_unpruned_wt103_test_ppl": 424.785,
+    "zeroshot_post_pruning_test_ppl": 467.854,
+    "post_recovery_fp32_test_ppl": 431.075,
+    "reloaded_from_dasp_disk_test_ppl": 431.19,
+    "reloaded_from_dasp_disk_test_loss": 6.06655,
+    "ppl_improvement_over_unpruned_baseline": -6.405,
+    "export_details": {
+      "dasp_path": "results/pruned_weights/das_tensegrity_wt103_qpruned.dasp",
+      "compressed_file_bytes": 5711727,
+      "compressed_file_mib": 5.447,
+      "uncompressed_packed_bytes": 6499115,
+      "kept_ternary_tensors": 161,
+      "pruned_omitted_strut_tensors": 64
+    },
+    "additional_compressed_local_checkpoints": [
+      {
+        "checkpoint": "vital_symplectic_backbone.pt",
+        "original_mib": 48.872,
+        "pruned_dasp_mib": 5.07,
+        "compression_ratio_x": 9.64
+      },
+      {
+        "checkpoint": "hyperworld_fast_architect.safetensors",
+        "original_mib": 5.273,
+        "pruned_dasp_mib": 0.185,
+        "compression_ratio_x": 28.49,
+        "mean_cosine_equivalence": 0.749571
+      }
+    ]
+  }
+}

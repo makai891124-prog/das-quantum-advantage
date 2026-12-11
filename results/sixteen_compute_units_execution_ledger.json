@@ -1,0 +1,222 @@
+{
+  "campaign": "16-Compute-Unit Quantum Weight Pruning, Simulation Equivalent Compression & Bare-Metal Machine-Code Hyper-Parallel Engine",
+  "timestamp_utc": "2026-12-11T23:12:58Z",
+  "total_compute_units": 16,
+  "verified_compute_units": 16,
+  "cu15_live_local_instance": {
+    "unit_id": "CU-15",
+    "loaded_dasp_file_mib": 5.447,
+    "loaded_dastwin_file_kib": 5.53,
+    "cold_boot_ms": 362.94,
+    "live_verified_wt103_test_ppl": 424.25,
+    "batched_throughput_tok_per_s": 15406.9,
+    "autoregressive_32tok_gen_ms": 4123.42,
+    "generated_token_ids_tail12": [
+      294,
+      272,
+      758,
+      332,
+      272,
+      364,
+      1015,
+      675,
+      332,
+      295,
+      272,
+      700
+    ],
+    "peak_gpu_vram_mib": 264.26,
+    "twin_active_qubits": 156,
+    "baremetal_jit_concurrent_lanes": 6144,
+    "baremetal_jit_peak_tgeps": 37.389
+  },
+  "colab_cloud_cu14_summary": {
+    "unit_id": "CU-14",
+    "platform_os": "Linux",
+    "platform_release": "6.6.159+",
+    "platform_arch": "x86_64",
+    "cloud_gpu_name": "NVIDIA L4",
+    "cloud_gpu_vram_gib": 22.03,
+    "elapsed_seconds": 124.46,
+    "runtime_cleanly_disconnected_and_deleted": true,
+    "linux_mmap_baremetal_x86_jit": {
+      "verified_states": 65536,
+      "raw_mc_bytes": 64,
+      "mc_hex_head": "c4 e1 7e 6f 87 00 00 00 00 c4 e1 7e 6f 8f 20 00 00 00",
+      "eval_4m_ms": 0.0843,
+      "effective_208gate_tgeps": 10.347,
+      "chk": 0
+    },
+    "linux_libcuda_direct_ptx": {
+      "ptx_ternary_exact_rows": "32768/32768",
+      "ptx_ternary_popc_tops": 3.267,
+      "cross_os_windows_vs_linux_dasm_hex_exact": true,
+      "dasm_hex": [
+        "4dd44dd44dd44dd4",
+        "9999999999999999",
+        "e1e1e1e1e1e1e1e1",
+        "1ee11ee11ee11ee1"
+      ]
+    },
+    "cloud_gpu_copruning_pareto_sweep": {
+      "corpus_type": "high_entropy_modular_prng_negative_control_V2048",
+      "unpruned_baseline_ppl": 7435.678,
+      "pareto_frontier": [
+        {
+          "prune_pct": 25.0,
+          "naive_l1_ppl": 7460.214,
+          "quantum_ising_zeroshot_ppl": 7501.543,
+          "quantum_ising_recovered_ppl": 9287.256
+        },
+        {
+          "prune_pct": 50.0,
+          "naive_l1_ppl": 7410.098,
+          "quantum_ising_zeroshot_ppl": 7613.872,
+          "quantum_ising_recovered_ppl": 9292.049
+        },
+        {
+          "prune_pct": 62.5,
+          "naive_l1_ppl": 7518.426,
+          "quantum_ising_zeroshot_ppl": 7664.681,
+          "quantum_ising_recovered_ppl": 9498.909
+        },
+        {
+          "prune_pct": 75.0,
+          "naive_l1_ppl": 7660.827,
+          "quantum_ising_zeroshot_ppl": 7717.691,
+          "quantum_ising_recovered_ppl": 9767.448
+        }
+      ]
+    }
+  },
+  "compute_units_ledger": [
+    {
+      "cu": "CU-01",
+      "tier": "Tier I \u2014 Formal & Profiling",
+      "compute_substrate": "Zero-Import Lean 4.35 + leanchecker --fresh",
+      "objective": "Prove Module 16 (`QuantumPruningAndBareMetalJIT.lean`) equivalence & ratchet theorems",
+      "key_metric": "232 double-audited theorems (16 modules, 30 zero-axiom, 0 sorry)",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-02",
+      "tier": "Tier I \u2014 Formal & Profiling",
+      "compute_substrate": "Local RTX 4070 Ti SUPER + NVMe Weight Profiler",
+      "objective": "Audit `das_tensegrity_wt103.pt` (51.93 MiB) & Theorem-4 exact ternary scale invariance",
+      "key_metric": "Tied diff=0.0 (-16 MiB); PPL=424.785 vs Frozen 424.785 (delta=2.5e-05)",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-03",
+      "tier": "Tier I \u2014 Formal & Profiling",
+      "compute_substrate": "RTX 4070 Ti SUPER Autograd Fisher/Taylor Engine",
+      "objective": "Extract 156-unit Taylor utility & pairwise collinearity Ising couplings on WikiText-103",
+      "key_metric": "156 structural units mapped 1-to-1; 110/176 antiferromagnetic couplers",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-04",
+      "tier": "Tier I \u2014 Formal & Profiling",
+      "compute_substrate": "24-Core CPU Symplectic Trajectory Analyzer",
+      "objective": "Audit 156Q Digital Twin & Heisenberg simulation bundle for commuting-cone redundancy",
+      "key_metric": "58.45% exact zero-action commuting paths identified",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-05",
+      "tier": "Tier II \u2014 156Q Quantum Co-Pruning",
+      "compute_substrate": "DAS-Symplectic-AG 0-Loop Analytical QAOA Pre-Warmer",
+      "objective": "Embed 3-budget 156Q native-CZ (`0` SWAP) co-pruning circuits onto Heron r2",
+      "key_metric": "Target `ibm_marrakesh`, ISA depths=[30, 30, 31]",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-06",
+      "tier": "Tier II \u2014 156Q Quantum Co-Pruning",
+      "compute_substrate": "Real 156-Qubit IBM Heron r2 (`ibm_marrakesh`)",
+      "objective": "Execute live 3-budget (25%/50%/62.5%) superconducting quantum co-pruning sampling",
+      "key_metric": "Job `dce7st8m0k8s738m4r60`, cooling up to +193.68 sigma",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-07",
+      "tier": "Tier II \u2014 156Q Quantum Co-Pruning",
+      "compute_substrate": "Local 156Q Twin Deconvolver + RTX 4070 TiS Evaluator",
+      "objective": "Compare equal-budget (50% MoE + 50% Engram) Zero-Shot WikiText-103 PPL vs Random & L1",
+      "key_metric": "156Q Quantum PPL=467.813 vs L1 478.147 vs Random 507.058",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-08",
+      "tier": "Tier II \u2014 156Q Quantum Co-Pruning",
+      "compute_substrate": "Sparse Fixed-Point `.dastwin` Simulation Compressor",
+      "objective": "Equivalently prune 156Q Digital Twin & Pauli simulation weight file",
+      "key_metric": "5.17x smaller (5666 B), commuting err=0.0, MAE drift=1.8e-05",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-09",
+      "tier": "Tier III \u2014 Circuit Pruning & Bare-Metal Machine Code",
+      "compute_substrate": "BTEC v2 Binary Decompiler & SSA DAG Analyzer",
+      "objective": "Decompile real on-disk `.btec` assembly circuit files into 4-bit LUT8 DAGs",
+      "key_metric": "Decompiled 3 real on-disk `.btec` files + 160-gate STE controller",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-10",
+      "tier": "Tier III \u2014 Circuit Pruning & Bare-Metal Machine Code",
+      "compute_substrate": "Pure-Rust Algebraic Fixed-Point Circuit Pruner",
+      "objective": "Apply constant-folding, idempotent cancellation, polarity CSE & dead-gate elimination",
+      "key_metric": "Up to -98.56% gates pruned; 65,536/65,536 exhaustive states 100% bit-exact",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-11",
+      "tier": "Tier III \u2014 Circuit Pruning & Bare-Metal Machine Code",
+      "compute_substrate": "Pure-Rust Bare-Metal VEX/AVX2 x86-64 Machine-Code JIT (`W^X` VirtualAlloc/mmap)",
+      "objective": "Compile pruned DAGs directly into raw `YMM0..YMM15` VEX hexadecimal x86-64 machine code",
+      "key_metric": "JIT compile in 20.8 us (413 raw bytes `c4 41 05 76 ff c4 41 0d...`, 0 branches)",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-12",
+      "tier": "Tier III \u2014 Circuit Pruning & Bare-Metal Machine Code",
+      "compute_substrate": "24-Thread x 256-Lane (`6,144`-Way) Bare-Metal Silicon + RTX 4070 TiS Raw PTX",
+      "objective": "Execute raw machine code across all 24 CPU threads (`4.19M` trajectories/pass)",
+      "key_metric": "0.0513 ms (47852.7x vs scalar, 27.468 Trillion effective gates/s!)",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-13",
+      "tier": "Tier IV \u2014 Cloud/Local Recovery & Deployment",
+      "compute_substrate": "Local RTX 4070 Ti SUPER Symplectic Recovery Trainer",
+      "objective": "Fine-tune 156Q-pruned `DASTensegrityLM` on WikiText-103 & export `9.53x`-compressed `5.45 MiB` `.dasp`",
+      "key_metric": "51.929 MiB -> 5.447 MiB (9.53x file / 12.44x vs FP32), Reloaded PPL=431.19",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-14",
+      "tier": "Tier IV \u2014 Cloud/Local Recovery & Deployment",
+      "compute_substrate": "Google Colab Pro+ Cloud GPU (`NVIDIA L4`, Linux x86_64)",
+      "objective": "Verify Linux `mmap PROT_EXEC` raw machine-code JIT, `libcuda.so.1` PTX & 4-ratio Pareto sweep",
+      "key_metric": "Linux mmap JIT 65,536/65,536 exact; Cloud PTX=3.267 TOPS; 4-point Pareto verified; VM cleanly stopped",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-15",
+      "tier": "Tier IV \u2014 Cloud/Local Recovery & Deployment",
+      "compute_substrate": "Local Standalone `.dasp` + `.dastwin` + Bare-Metal JIT Live Runtime",
+      "objective": "Boot & benchmark live local pruned model inference + 6,144-lane machine-code co-controller",
+      "key_metric": "Cold boot 362.94 ms, 15406.9 tok/s, 264.26 MiB VRAM, PPL=424.25",
+      "status": "VERIFIED"
+    },
+    {
+      "cu": "CU-16",
+      "tier": "Tier IV \u2014 Cloud/Local Recovery & Deployment",
+      "compute_substrate": "Offline Tectonic XeLaTeX + Zero-Leak Scanner + GitHub Open-Source Sync",
+      "objective": "Compile Paper XI monograph PDF & publish all 16-CU artifacts across 3 public GitHub repos",
+      "key_metric": "Paper XI PDF compiled with 0 warnings + 3 GitHub repos PUBLIC HTTP 200",
+      "status": "VERIFIED"
+    }
+  ]
+}

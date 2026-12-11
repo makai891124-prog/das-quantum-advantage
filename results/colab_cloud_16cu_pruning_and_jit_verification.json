@@ -1,0 +1,59 @@
+{
+  "unit_id": "CU-14",
+  "platform_os": "Linux",
+  "platform_release": "6.6.159+",
+  "platform_arch": "x86_64",
+  "cloud_gpu_name": "NVIDIA L4",
+  "cloud_gpu_vram_gib": 22.03,
+  "elapsed_seconds": 124.46,
+  "runtime_cleanly_disconnected_and_deleted": true,
+  "linux_mmap_baremetal_x86_jit": {
+    "verified_states": 65536,
+    "raw_mc_bytes": 64,
+    "mc_hex_head": "c4 e1 7e 6f 87 00 00 00 00 c4 e1 7e 6f 8f 20 00 00 00",
+    "eval_4m_ms": 0.0843,
+    "effective_208gate_tgeps": 10.347,
+    "chk": 0
+  },
+  "linux_libcuda_direct_ptx": {
+    "ptx_ternary_exact_rows": "32768/32768",
+    "ptx_ternary_popc_tops": 3.267,
+    "cross_os_windows_vs_linux_dasm_hex_exact": true,
+    "dasm_hex": [
+      "4dd44dd44dd44dd4",
+      "9999999999999999",
+      "e1e1e1e1e1e1e1e1",
+      "1ee11ee11ee11ee1"
+    ]
+  },
+  "cloud_gpu_copruning_pareto_sweep": {
+    "corpus_type": "high_entropy_modular_prng_negative_control_V2048",
+    "unpruned_baseline_ppl": 7435.678,
+    "pareto_frontier": [
+      {
+        "prune_pct": 25.0,
+        "naive_l1_ppl": 7460.214,
+        "quantum_ising_zeroshot_ppl": 7501.543,
+        "quantum_ising_recovered_ppl": 9287.256
+      },
+      {
+        "prune_pct": 50.0,
+        "naive_l1_ppl": 7410.098,
+        "quantum_ising_zeroshot_ppl": 7613.872,
+        "quantum_ising_recovered_ppl": 9292.049
+      },
+      {
+        "prune_pct": 62.5,
+        "naive_l1_ppl": 7518.426,
+        "quantum_ising_zeroshot_ppl": 7664.681,
+        "quantum_ising_recovered_ppl": 9498.909
+      },
+      {
+        "prune_pct": 75.0,
+        "naive_l1_ppl": 7660.827,
+        "quantum_ising_zeroshot_ppl": 7717.691,
+        "quantum_ising_recovered_ppl": 9767.448
+      }
+    ]
+  }
+}
