@@ -1,6 +1,8 @@
 # DAS-Quantum-Advantage (`das-quantum-advantage`)
 
-**Quantum Computing Acceleration & Quantum Advantage Benchmarking from the DAS Unified Mathematical-Physical Framework: Symplectic–Spectrum Coalescence, Vertex-Cover $\mathbb{Z}_4$ Gauss Sums, 31-Qubit HyperStream Quaternion Rotors, Five-Oracle Multi-SDK Verification, and Zero-Import Lean 4 Proofs**
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/makai891124-prog/das-quantum-advantage/blob/main/notebooks/DAS_Colab_Massive_Quantum_Verification.ipynb)
+
+**Quantum Computing Acceleration & Quantum Advantage Benchmarking from the DAS Unified Mathematical-Physical Framework: Symplectic–Spectrum Coalescence, Vertex-Cover $\mathbb{Z}_4$ Gauss Sums, 31-Qubit HyperStream Quaternion Rotors, Real IBM Quantum QPU Suite, Five-Oracle Multi-SDK Verification, and Zero-Import Lean 4 Proofs**
 
 **基于 DAS 统合数学物理理论的量子计算加速引擎与量子优势实证：辛-代数几何谱碰撞聚并、顶点覆盖无分支 $\mathbb{Z}_4$ 高斯和、31 量子比特（21.5 亿复振幅）异构流式四元数旋子引擎、五重独立框架验证与 LaTeX 专著（Paper VII）**
 
@@ -52,14 +54,20 @@ das-quantum-advantage/
 ├── rust_qsim/
 │   ├── Cargo.toml                                    # Zero-external-crate Pure-Rust package (`das-qsim-rs`)
 │   └── src/main.rs                                   # 24-core SIMD/POPCNT Algorithms I & II (192Q Eagle, 128Q CCZ-IQP, 1024Q BGK)
+├── notebooks/
+│   └── DAS_Colab_Massive_Quantum_Verification.ipynb  # One-click Colab Cloud L4/A100 31Q-32Q & IBM QPU notebook
 ├── python/
 │   ├── das_quantum_gpu_suite.py                      # PyTorch CUDA Spin(3) QuatRotor (20Q-30Q Sycamore RCS & 1200-layer fp32 test)
 │   ├── run_multisdk_and_31q_hyperstream.py           # 31Q (16 GiB / 3 GiB VRAM) HyperStream + Stim / Cirq / Qiskit + ZNE audit
+│   ├── ibm_quantum_real_qpu_experiment.py            # Real >=100Q IBM Superconducting QPU & 127Q Eagle preflight advantage suite
 │   ├── colab_cloud_quantum_runner.py                 # Automated Google Colab Cloud GPU (A100/L4) runner & clean unassigner
 │   └── generate_figures.py                           # Publication vector PDF figure generator
 ├── results/
 │   ├── local_quantum_benchmark.json                  # Full verified GPU + 24-core Rust + Multi-SDK benchmark report
-│   └── multisdk_and_31q_audit.json                   # Stim 1.16 / Cirq 1.5 / Qiskit 2.6 + 31Q HyperStream audit records
+│   ├── multisdk_and_31q_audit.json                   # Stim 1.16 / Cirq 1.5 / Qiskit 2.6 + 31Q HyperStream audit records
+│   └── ibm_qpu_preflight_verification.json           # 127Q Eagle (`fake_kyiv`) zero-SWAP preflight (+120σ Mermin, +27σ HOG)
+├── feedback/
+│   └── FEEDBACK_TO_GOOGLE_AND_IBM_QUANTUM.md         # Engineering findings & feedback for Google Quantum AI/Colab & IBM Quantum
 ├── paper/
 │   ├── das_quantum_advantage_report.tex              # Paper VII LaTeX monograph source
 │   ├── das_quantum_advantage_report.pdf              # Compiled 10-page publication PDF monograph
@@ -89,12 +97,22 @@ python python/generate_figures.py
 ```
 
 ### 3. Run on Google Colab Cloud GPU (L4 / A100)
-On any machine with direct internet / WebSocket access and authenticated `colab` CLI:
+- **Browser One-Click**: Open [`notebooks/DAS_Colab_Massive_Quantum_Verification.ipynb`](https://colab.research.google.com/github/makai891124-prog/das-quantum-advantage/blob/main/notebooks/DAS_Colab_Massive_Quantum_Verification.ipynb) directly in Google Colab (L4 22.5 GiB or A100 40/80 GiB) and click **Runtime → Run all**.
+- **Native Terminal CLI** (on any direct-internet workstation with authenticated `colab` CLI):
 ```bash
 python python/colab_cloud_quantum_runner.py
 ```
 
-### 4. Recompile the LaTeX Monograph (`Paper VII`)
+### 4. Run Real IBM Quantum Superconducting QPU Hardware Advantage Experiments (`>= 100` Qubits)
+```bash
+pip install qiskit-ibm-runtime qiskit-aer python-dotenv
+# Step A: Verify 127Q Eagle zero-SWAP ISA transpilation & noise budget locally (0 QPU quota used)
+python python/ibm_quantum_real_qpu_experiment.py --mode preflight
+# Step B: After saving IBM_QUANTUM_API_KEY in ~/.env, execute on real >=100Q IBM Eagle/Heron QPU
+python python/ibm_quantum_real_qpu_experiment.py --mode hardware
+```
+
+### 5. Recompile the LaTeX Monograph (`Paper VII`)
 ```bash
 cd paper
 tectonic -X compile das_quantum_advantage_report.tex
