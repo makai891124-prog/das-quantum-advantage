@@ -38,7 +38,9 @@
 |---|---:|---|---:|---|---:|---:|
 | 1,200-Layer Deep `fp32` Unitary Test | 12 | 19,800 | 32 KiB | `DAS-QuatRotor` $\mathrm{Spin}(3)$ projection | GPU vectorized | **`2.20x` lower norm drift / `2.51x` lower $L_2$ err** |
 | Sycamore 2D RCS (In-VRAM) | 20 – 30 | up to 271 | up to **8.00 GiB** | `DAS-QuatRotor` (`76.2–111.7 GB/s`) | `0.138 s` – `70.82 s` | `norm_err = 5.91e-6`, `PT ≈ 2.00` |
-| **Sycamore 2D RCS (31Q HyperStream)** | **31** | 92 | **16.00 GiB** (`2.15B` amps) | `DAS-HyperStream` (**`3.00 GiB` peak VRAM, `5.33x` compression**) | **`65.30 s`** (`48.4 GB/s`) | **`norm_err = 9.22e-7`** |
+| **Sycamore 2D RCS (31Q Local HyperStream)** | **31** | 92 | **16.00 GiB** (`2.15B` amps) | `DAS-HyperStream` (**`3.00 GiB` peak VRAM, `5.33x` compression**) | **`65.30 s`** (`48.4 GB/s`) | **`norm_err = 9.22e-7`** |
+| **Google Colab Pro+ `NVIDIA L4` (22.03 GiB VRAM) 31Q In-VRAM** | **31** | 339 | **16.00 GiB** (`2.15B` amps) | Direct In-VRAM `DAS-QuatRotor` (`Linux-6.6.159+`, `cu130`) | **`361.58 s`** (`32.2 GB/s`) | **`norm_err = 6.13e-6`**, `Cirq 1.7` **`2.22e-16`** |
+| **IBM 127Q Eagle Calibrated Preflight (`fake_kyiv`)** | **127** | 0-SWAP ISA | Hardware-calibrated noise | `qiskit-ibm-runtime 0.52` (`SamplerV2` / `EstimatorV2` preflight) | **`< 8 s`** | **Mermin `+120.03σ` (`3.612 > 2.0`), HOG `71.17%` (`+27.09σ`)** |
 | Heavy-Hex Kicked-Ising Anchor | 20 | 205 | 16.0 MiB | `DAS-Symplectic-AG` (`5.3x` AG path merge) | **`3.20 ms` exact / `0.68 ms` ($W\le 6$)** | **`1.86e-13`** (`39.7x` / `211x` speedup) |
 | **IBM 127Q Eagle Heavy-Hex** (*Nature* '23) | **127** | 1,626 – 5,420 | $2.7\times 10^{39}$ B | `DAS-Symplectic-AG` (`SpecPoint192` + `POPCNT`) | **`2.67 ms`** (20-step Clifford, `3.29x` vs `Stim`) | **`0.0`** vs Google `Stim 1.16` |
 | **48Q Hypercube `CCZ`-IQP** (*Nature* '24) | **48** | 128 CZ + 24 CCZ | **4.50 PB** | `DAS-Arf-IQP` ($r=10$, saves $2^{38}\times$ vs $4^{24}$) | **`1.203 ms`** (exact, zero truncation) | **`0.0`** (`5.42e-18` vs Qiskit on 12Q) |
@@ -65,6 +67,7 @@ das-quantum-advantage/
 ├── results/
 │   ├── local_quantum_benchmark.json                  # Full verified GPU + 24-core Rust + Multi-SDK benchmark report
 │   ├── multisdk_and_31q_audit.json                   # Stim 1.16 / Cirq 1.5 / Qiskit 2.6 + 31Q HyperStream audit records
+│   ├── colab_l4_cloud_verification.json              # Live Google Colab Pro+ NVIDIA L4 (22.03 GiB VRAM) 31Q In-VRAM & Multi-SDK results
 │   └── ibm_qpu_preflight_verification.json           # 127Q Eagle (`fake_kyiv`) zero-SWAP preflight (+120σ Mermin, +27σ HOG)
 ├── feedback/
 │   └── FEEDBACK_TO_GOOGLE_AND_IBM_QUANTUM.md         # Engineering findings & feedback for Google Quantum AI/Colab & IBM Quantum

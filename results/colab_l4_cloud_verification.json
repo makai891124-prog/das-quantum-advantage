@@ -1,0 +1,83 @@
+{
+  "cloud_provider": "Google Colab Pro+ Cloud Runtime (Verified via colab.research.google.com)",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_threads": 12,
+  "host_ram_gib": 52.96,
+  "gpu_name": "NVIDIA L4",
+  "gpu_vram_gib": 22.03,
+  "torch_version": "2.14.1+cu130",
+  "runtime_cleanly_released": true,
+  "colab_gpu_suite": {
+    "total_wall_seconds": 635.152,
+    "quantum_consistency": {
+      "fp64_vs_complex128_max_amp_err": 1.235434935934258e-16,
+      "deep_fp32_layers": [200, 400, 600, 800, 1000, 1200],
+      "das_quat_fp32_norm_drift": [8.198321560404231e-06, 1.6344630916820257e-05, 2.4838765767865034e-05, 3.2962394325153355e-05, 4.094973642010391e-05, 4.929626719507585e-05],
+      "standard_c64_matrix_exp_norm_drift": [1.8238268566728166e-05, 3.6223986610295356e-05, 5.4310269506196995e-05, 7.248241835011715e-05, 9.049903512248214e-05, 0.00010847634668098571],
+      "das_quat_fp32_l2_state_err": [4.127293667583777e-06, 8.206170580311431e-06, 1.2456468633515897e-05, 1.652358029073697e-05, 2.0520230219909715e-05, 2.469430461057116e-05],
+      "standard_c64_matrix_exp_l2_state_err": [1.0382533663965976e-05, 2.0675477483875986e-05, 3.0991138575376274e-05, 4.1319957947761556e-05, 5.1630136907485307e-05, 6.190139460260413e-05]
+    },
+    "sycamore_2d_rcs_in_vram_up_to_31q": [
+      {"grid": "4x5", "n_qubits": 20, "depth": 14, "dtype": "fp64", "statevector_gib": 0.016, "gate_count": 459, "elapsed_s": 0.1436, "effective_bw_gbs": 107.25, "porter_thomas_2nd_moment": 1.9991, "ideal_linear_xeb": 0.9991, "mean_2n_p": 1.0, "unitary_norm_err": 1.687538997430238e-14},
+      {"grid": "4x6", "n_qubits": 24, "depth": 14, "dtype": "fp64", "statevector_gib": 0.25, "gate_count": 554, "elapsed_s": 9.4007, "effective_bw_gbs": 31.64, "porter_thomas_2nd_moment": 2.006, "ideal_linear_xeb": 1.006, "mean_2n_p": 1.00114, "unitary_norm_err": 1.509903313490213e-14},
+      {"grid": "4x7", "n_qubits": 28, "depth": 10, "dtype": "fp32", "statevector_gib": 2.0, "gate_count": 464, "elapsed_s": 63.3367, "effective_bw_gbs": 31.46, "porter_thomas_2nd_moment": 2.0789, "ideal_linear_xeb": 1.0789, "mean_2n_p": 1.01348, "unitary_norm_err": 9.395439497850155e-06},
+      {"grid": "5x6", "n_qubits": 30, "depth": 6, "dtype": "fp32", "statevector_gib": 8.0, "gate_count": 314, "elapsed_s": 174.0899, "effective_bw_gbs": 30.99, "porter_thomas_2nd_moment": 2.7106, "ideal_linear_xeb": 1.7106, "mean_2n_p": 0.99617, "unitary_norm_err": 5.908033852697336e-06},
+      {"grid": "1x31", "n_qubits": 31, "depth": 6, "dtype": "fp32", "statevector_gib": 16.0, "gate_count": 339, "elapsed_s": 361.5829, "effective_bw_gbs": 32.21, "porter_thomas_2nd_moment": 3.1241, "ideal_linear_xeb": 2.1241, "mean_2n_p": 1.03823, "unitary_norm_err": 6.126352128377199e-06}
+    ],
+    "python_vs_rust_speedup": {
+      "python_20q_pauli_dict_ms": 51.494,
+      "rust_das_20q_ms": 5.179,
+      "rust_vs_python_exact_diff": 4.5341508325691393e-13,
+      "rust_vs_python_speedup_x": 9.94,
+      "ag_coalescence_path_compression_x": 5.27
+    },
+    "rust_engine_cloud_benchmarks": {
+      "hardware_threads": 12,
+      "total_elapsed_s": 13.82,
+      "hypercube_ccz_quantum_advantage": [
+        {"n_qubits": 48, "n_cz": 128, "n_ccz": 24, "vertex_cover_r": 10, "das_branches": 1024, "naive_4m_vs_das_factor_2pow": 38, "ms_per_exact_amplitude": 1.297, "sample_2n_probs": [0.017578, 0.400391, 9.619141, 0.072266]},
+        {"n_qubits": 64, "n_cz": 192, "n_ccz": 28, "vertex_cover_r": 12, "das_branches": 4096, "naive_4m_vs_das_factor_2pow": 44, "ms_per_exact_amplitude": 6.015, "sample_2n_probs": [0.98877, 0.334473, 0.67627, 1.430176]},
+        {"n_qubits": 128, "n_cz": 384, "n_ccz": 32, "vertex_cover_r": 15, "das_branches": 32768, "naive_4m_vs_das_factor_2pow": 49, "ms_per_exact_amplitude": 119.699, "sample_2n_probs": [4.679932, 4.019775, 0.00708, 0.635986]}
+      ],
+      "bgk_2d_shallow_advantage": [
+        {"grid": "8x8", "n_qubits": 64, "n_cz_gates": 94, "single_amplitude_gauss_ms": 0.008},
+        {"grid": "16x16", "n_qubits": 256, "n_cz_gates": 351, "single_amplitude_gauss_ms": 0.012},
+        {"grid": "24x24", "n_qubits": 576, "n_cz_gates": 819, "single_amplitude_gauss_ms": 0.172},
+        {"grid": "32x32", "n_qubits": 1024, "n_cz_gates": 1496, "single_amplitude_gauss_ms": 0.256}
+      ]
+    }
+  },
+  "colab_l4_multisdk_and_31q_hyperstream": {
+    "stim": {
+      "stim_version": "1.16.0",
+      "eagle127_d20_z62": 0,
+      "stim_vs_das_z62_err": 0.0,
+      "pushed_stabilizer_62_weight": 93,
+      "pushed_stabilizer_62_expectation": 1,
+      "stim_ms": 11.087
+    },
+    "cirq": {
+      "cirq_version": "1.7.0",
+      "cirq_12q_z5": 0.8194092477008862,
+      "das_12q_z5": 0.8194092477008864,
+      "cirq_vs_das_abs_err": 2.220446049250313e-16,
+      "max_full_distribution_prob_err": 4.440892098500626e-16
+    },
+    "qiskit": {
+      "qiskit_version": "2.6.3",
+      "qiskit_vs_das_ccz_iqp_abs_err": 5.421010862427522e-18,
+      "zne_error_reduction_factor_x": 28.98
+    },
+    "hyperstream_31q": {
+      "n_qubits": 31,
+      "amplitudes_complex": 2147483648,
+      "statevector_gib": 16.0,
+      "peak_gpu_vram_gib": 3.0,
+      "vram_compression_ratio_x": 5.33,
+      "gate_count": 92,
+      "elapsed_s": 166.168,
+      "effective_fused_bw_gbs": 19.02,
+      "unitary_norm_err": 9.215469336520954e-07
+    }
+  }
+}
