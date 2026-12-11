@@ -118,10 +118,11 @@ def get_fake_127q_eagle_backend():
 # ------------------------------------------------------------------------------
 
 def find_disjoint_triplets(coupling_edges: List[Tuple[int, int]], max_triplets: int = 4) -> List[Tuple[int, int, int]]:
-    adj: Dict[int, List[int]] = {}
+    adj: Dict[int, set] = {}
     for u, v in coupling_edges:
-        adj.setdefault(u, []).append(v)
-        adj.setdefault(v, []).append(u)
+        if u != v:
+            adj.setdefault(u, set()).add(v)
+            adj.setdefault(v, set()).add(u)
 
     used = set()
     triplets: List[Tuple[int, int, int]] = []
@@ -616,25 +617,33 @@ def run_suite(mode: str, shots: int = 4096, backend_name: Optional[str] = None) 
 
     num_q = backend.num_qubits
     edges = list(backend.coupling_map.get_edges())
-    center_q = num_q // 2
+    # Pick a well-connected central qubit (degree >= 3 if available near chip center)
+    deg: Dict[int, int] = {}
+    for u, v in edges:
+        deg[u] = deg.get(u, 0) + 1
+    candidates = sorted(range(num_q), key=lambda q: (-min(deg.get(q, 0), 6), abs(q - num_q // 2)))
+    center_q = candidates[0]
+
+    proc_type = getattr(backend, "processor_type", None)
+    if proc_type is not None and not isinstance(proc_type, (str, int, float, dict, list)):
+        proc_type = str(proc_type)
+
+    out_path = RESULTS_DIR / "ibm_real_qpu_verification.json"
     report["backend"] = {
         "name": backend.name,
         "type": "REAL_IBM_SUPERCONDUCTING_QPU",
         "num_qubits": num_q,
-        "processor_family": getattr(backend, "processor_type", None),
+        "processor_family": proc_type,
+        "native_operations": sorted(list(backend.operation_names)),
         "num_directed_couplers": len(edges),
+        "selected_center_qubit": center_q,
     }
-    print(f"[Hardware] Connected to REAL IBM Quantum QPU `{backend.name}` ({num_q} physical qubits)!")
+    print(
+        f"[Hardware] Connected to REAL IBM Quantum QPU `{backend.name}` "
+        f"({num_q} physical qubits, center_q={center_q}, processor={proc_type})!"
+    )
 
-    sampler = SamplerV2(mode=backend)
-    # Enable dynamical decoupling & twirling if supported on Open/Standard plan
-    try:
-        sampler.options.dynamical_decoupling.enable = True
-        sampler.options.twirling.enable_gates = True
-    except Exception:
-        pass
-
-    # Submit Exp A (4 parallel Mermin-BGK circuits) + Exp B (12Q CCZ-IQP HOG circuit) in ONE batch job!
+    # Submit Exp A (4 parallel Mermin-BGK circuits across disjoint physical triplets) + Exp B (12Q CCZ-IQP HOG circuit)
     triplets = find_disjoint_triplets(edges, max_triplets=min(6, num_q // 16))
     mermin_circs = build_mermin_ghz_circuits(triplets, num_q)
     iqp_qc, p_ideal, ideal_ms = build_iqp_heavy_output_circuit(n_qubits=12)
@@ -646,8 +655,24 @@ def run_suite(mode: str, shots: int = 4096, backend_name: Optional[str] = None) 
     ]
     isa_iqp = transpile(iqp_qc, backend=backend, optimization_level=3)
 
-    print(f"[Hardware] Submitting SamplerV2 job (4 Mermin-BGK + 1 12Q CCZ-IQP circuits, {shots} shots each)...")
-    job_sampler = sampler.run([*isa_mermin, isa_iqp], shots=shots)
+    sampler = SamplerV2(mode=backend)
+    try:
+        sampler.options.dynamical_decoupling.enable = True
+        sampler.options.twirling.enable_gates = True
+    except Exception:
+        pass
+
+    print(
+        f"[Hardware] Submitting SamplerV2 job ({len(triplets)} parallel physical triplets Mermin-BGK "
+        f"+ 12Q CCZ-IQP, {shots} shots each)..."
+    )
+    try:
+        job_sampler = sampler.run([*isa_mermin, isa_iqp], shots=shots)
+    except Exception as exc:
+        print(f"[Hardware] Retrying SamplerV2 with default options ({exc})...")
+        sampler = SamplerV2(mode=backend)
+        job_sampler = sampler.run([*isa_mermin, isa_iqp], shots=shots)
+
     print(f"[Hardware] SamplerV2 Job ID: {job_sampler.job_id()} — waiting for physical QPU execution...")
     res_sampler = job_sampler.result()
 
@@ -663,24 +688,37 @@ def run_suite(mode: str, shots: int = 4096, backend_name: Optional[str] = None) 
 
     exp_a = analyze_mermin_counts(counts_a, triplets)
     exp_a["job_id"] = job_sampler.job_id()
+    exp_a["isa_2q_gates_per_circuit"] = sum(
+        cnt for op, cnt in isa_mermin[0].count_ops().items() if op in ("cz", "ecr", "cx")
+    )
+    exp_a["isa_depth"] = isa_mermin[0].depth()
+
     exp_b = score_heavy_output_and_xeb(counts_b, p_ideal, 12)
     exp_b["job_id"] = job_sampler.job_id()
+    exp_b["isa_2q_gates"] = sum(
+        cnt for op, cnt in isa_iqp.count_ops().items() if op in ("cz", "ecr", "cx")
+    )
+    exp_b["isa_depth"] = isa_iqp.depth()
     exp_b["das_ideal_scoring_ms"] = round(ideal_ms, 3)
 
     report["experiment_A_real_qpu_mermin_contextuality"] = exp_a
     report["experiment_B_real_qpu_ccz_iqp_heavy_output"] = exp_b
+    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(
+        f"[REAL QPU Exp A] Best Triplet Mermin <M_3> = {exp_a['best_triplet']['mermin_M3_measured']} "
+        f"(+{exp_a['best_triplet']['sigma_above_classical_bound']} sigma above classical 2.0, "
+        f"win = {exp_a['best_triplet']['clause_win_rate_measured']*100:.2f}%)"
+    )
+    print(
+        f"[REAL QPU Exp B] 12Q CCZ-IQP HOG = {exp_b['measured_qpu_hog']*100:.2f}% "
+        f"(+{exp_b['hog_sigma_above_classical_0_5']} sigma above classical 50%, "
+        f"F_XEB = {exp_b['measured_linear_xeb_fidelity']:.4f})"
+    )
 
-    # Submit Exp C: Full-Chip Native Heavy-Hex Kicked-Ising Utility Sweep via EstimatorV2 (with ZNE/TREX)
+    # Submit Exp C: Full-Chip Native Heavy-Hex Kicked-Ising Utility Sweep via EstimatorV2 (with TREX)
     full_layers = three_edge_color_undirected(edges)
     angles = [0.25, 0.55, math.pi / 4.0, 1.15, math.pi / 2.0]
     obs = SparsePauliOp.from_sparse_list([("Z", [center_q], 1.0)], num_qubits=num_q)
-
-    estimator = EstimatorV2(mode=backend)
-    try:
-        estimator.options.resilience_level = 1  # TREX readout mitigation (fast, fits Open Plan easily)
-        estimator.options.dynamical_decoupling.enable = True
-    except Exception:
-        pass
 
     pubs_est = []
     das_targets = []
@@ -688,21 +726,35 @@ def run_suite(mode: str, shots: int = 4096, backend_name: Optional[str] = None) 
         qc_ki = build_native_kicked_ising_circuit(num_q, full_layers, th, trotter_steps=4)
         isa_ki = transpile(qc_ki, backend=backend, initial_layout=list(range(num_q)), optimization_level=3)
         isa_obs = obs.apply_layout(isa_ki.layout)
+        n_2q = sum(cnt for op, cnt in isa_ki.count_ops().items() if op in ("cz", "ecr", "cx"))
         pubs_est.append((isa_ki, isa_obs))
         das_val, das_ms, blades = das_symplectic_ag_kicked_ising_exact(
             num_q, full_layers, center_qubit=center_q, theta_h=th, trotter_steps=4, max_weight=9, coeff_cutoff=1e-5
         )
-        das_targets.append((th, das_val, das_ms, blades, isa_ki.depth()))
+        das_targets.append((th, das_val, das_ms, blades, isa_ki.depth(), n_2q))
+
+    estimator = EstimatorV2(mode=backend)
+    try:
+        estimator.options.resilience_level = 1  # TREX readout mitigation
+        estimator.options.dynamical_decoupling.enable = True
+    except Exception:
+        pass
 
     print(f"[Hardware] Submitting EstimatorV2 Full-{num_q}Q Kicked-Ising job (5 angles, zero SWAPs)...")
-    job_est = estimator.run(pubs_est)
+    try:
+        job_est = estimator.run(pubs_est)
+    except Exception as exc:
+        print(f"[Hardware] Retrying EstimatorV2 with default resilience ({exc})...")
+        estimator = EstimatorV2(mode=backend)
+        job_est = estimator.run(pubs_est)
+
     print(f"[Hardware] EstimatorV2 Job ID: {job_est.job_id()} — waiting for physical QPU execution...")
     res_est = job_est.result()
 
     ki_rows = []
-    for i, (th, das_val, das_ms, blades, depth) in enumerate(das_targets):
-        qpu_ev = float(res_est[i].data.evs)
-        qpu_se = float(res_est[i].data.stds)
+    for i, (th, das_val, das_ms, blades, depth, n_2q) in enumerate(das_targets):
+        qpu_ev = float(np.asarray(res_est[i].data.evs).reshape(-1)[0])
+        qpu_se = float(np.asarray(res_est[i].data.stds).reshape(-1)[0])
         ki_rows.append({
             "theta_h": round(th, 5),
             "qpu_measured_Z_center": round(qpu_ev, 5),
@@ -712,16 +764,17 @@ def run_suite(mode: str, shots: int = 4096, backend_name: Optional[str] = None) 
             "das_runtime_ms": round(das_ms, 2),
             "active_ag_blades": blades,
             "native_isa_depth": depth,
+            "native_cz_gates": n_2q,
         })
 
     report["experiment_C_real_qpu_full_chip_kicked_ising"] = {
         "job_id": job_est.job_id(),
         "center_qubit": center_q,
+        "num_parallel_2q_layers": len(full_layers),
         "mean_abs_error_qpu_vs_das": round(float(np.mean([r["abs_diff_qpu_vs_das"] for r in ki_rows])), 5),
         "sweep": ki_rows,
     }
 
-    out_path = RESULTS_DIR / "ibm_real_qpu_verification.json"
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"[REAL QPU COMPLETE] Saved hardware verification report -> {out_path}")
     return report

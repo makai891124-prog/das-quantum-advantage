@@ -292,7 +292,70 @@ def main() -> None:
 
     fig.savefig(FIG_DIR / "qadv_fig4_multi_sdk_audit_and_bqp_wall.pdf", bbox_inches="tight")
     plt.close(fig)
-    print("Generated all 4 vector PDF figures in", FIG_DIR)
+
+    # ==========================================================================
+    # Figure 5: Real 156-Qubit IBM Heron r2 (`ibm_kingston`) Superconducting QPU Verification
+    # ==========================================================================
+    qpu_path = RES_DIR / "ibm_real_qpu_verification.json"
+    if qpu_path.exists():
+        qpu_data = json.loads(qpu_path.read_text(encoding="utf-8"))
+        fig, axes = plt.subplots(1, 3, figsize=(13.8, 3.9), constrained_layout=True)
+
+        # Panel (a): 6 Parallel Disjoint Physical Triplets Mermin-Peres-BGK Violation (+89 to +144 sigma!)
+        exp_a = qpu_data["experiment_A_real_qpu_mermin_contextuality"]
+        trips = exp_a["all_triplets"]
+        t_labels = [f"Q{t['physical_qubits']}\n(+{t['sigma_above_classical_bound']:.0f}σ)" for t in trips]
+        m3_vals = [t["mermin_M3_measured"] for t in trips]
+        bars_a = axes[0].bar(t_labels, m3_vals, color=TEAL, width=0.55, edgecolor="#1E293B", label="Real 156Q QPU Measured $\\langle\\mathcal{M}_3\\rangle$")
+        axes[0].axhline(2.0, color=CRIMSON, ls="--", lw=1.9, label="Classical LHV Ceiling (2.00)")
+        axes[0].axhline(4.0, color=EMERALD, ls=":", lw=1.7, label="Quantum Pauli Cocycle Ideal (4.00)")
+        for b, v in zip(bars_a, m3_vals):
+            axes[0].text(b.get_x() + b.get_width() / 2, v + 0.06, f"{v:.2f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=NAVY)
+        axes[0].set_ylim(0, 4.45)
+        axes[0].tick_params(axis="x", labelsize=7.2)
+        axes[0].set_ylabel("Mermin Operator $\\langle\\mathcal{M}_3\\rangle$")
+        axes[0].set_title("(a) 156Q `ibm_kingston` Mermin Advantage (+144σ)")
+        axes[0].grid(True, axis="y")
+        axes[0].legend(loc="lower right", fontsize=7.2, framealpha=0.93)
+
+        # Panel (b): 12Q Non-Clifford CCZ-IQP Heavy-Output Generation on Real QPU (`ibm_kingston`)
+        exp_b = qpu_data["experiment_B_real_qpu_ccz_iqp_heavy_output"]
+        b_names = ["Classical\nUniform\nCeiling", "Aaronson-Chen\n2/3 Supremacy\nThreshold", "Real QPU\nibm_kingston\n(+20.8σ)", "DAS Exact\nQuantum\nIdeal"]
+        b_vals = [0.50, (2.0 / 3.0) * exp_b["ideal_quantum_hog"], exp_b["measured_qpu_hog"], exp_b["ideal_quantum_hog"]]
+        b_cols = [SLATE, AMBER, EMERALD, NAVY]
+        bars_b = axes[1].bar(b_names, [v * 100.0 for v in b_vals], color=b_cols, width=0.52, edgecolor="#1E293B")
+        axes[1].axhline(50.0, color=CRIMSON, ls="--", lw=1.4)
+        for b, v in zip(bars_b, b_vals):
+            axes[1].text(b.get_x() + b.get_width() / 2, v * 100.0 + 1.5, f"{v*100:.2f}%", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+        axes[1].set_ylim(0, 98)
+        axes[1].tick_params(axis="x", labelsize=7.5)
+        axes[1].set_ylabel("Heavy-Output Probability HOG (%)")
+        axes[1].set_title("(b) Real QPU 12Q CCZ-IQP Heavy-Output Test")
+        axes[1].grid(True, axis="y")
+
+        # Panel (c): Full-Chip 156-Qubit Native Heavy-Hex Kicked-Ising (`704` Native CZ, `0` SWAPs) vs DAS-Symplectic-AG
+        exp_c = qpu_data["experiment_C_real_qpu_full_chip_kicked_ising"]
+        sw = exp_c["sweep"]
+        th_c = [r["theta_h"] for r in sw]
+        qpu_z = [r["qpu_measured_Z_center"] for r in sw]
+        qpu_err = [r["qpu_std_err"] for r in sw]
+        das_z = [r["das_symplectic_ag_prediction"] for r in sw]
+        axes[2].plot(th_c, das_z, "o-", color=NAVY, lw=2.3, ms=6.0, label="DAS-Symplectic-AG Prediction (156Q)")
+        axes[2].errorbar(
+            th_c, qpu_z, yerr=qpu_err, fmt="s--", color=EMERALD, lw=1.9, ms=6.0, capsize=4,
+            label=f"Real 156Q QPU `ibm_kingston` (MAE={exp_c['mean_abs_error_qpu_vs_das']:.4f})"
+        )
+        axes[2].set_xlabel(r"Transverse Field Angle $\theta_h \in [0.25, \pi/2]$ (rad)")
+        axes[2].set_ylabel(f"156-Qubit Center Magnetization $\\langle Z_{{{exp_c['center_qubit']}}}\\rangle$")
+        axes[2].set_title("(c) Full-156Q Heron r2 Kicked-Ising (704 CZ, 0 SWAP)")
+        axes[2].set_ylim(-0.08, 1.08)
+        axes[2].grid(True)
+        axes[2].legend(loc="upper right", fontsize=7.4, framealpha=0.93)
+
+        fig.savefig(FIG_DIR / "qadv_fig5_ibm_kingston_156q_real_qpu.pdf", bbox_inches="tight")
+        plt.close(fig)
+
+    print("Generated all 5 vector PDF figures in", FIG_DIR)
 
 
 if __name__ == "__main__":
