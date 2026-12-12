@@ -1,0 +1,957 @@
+{
+  "campaign": "Three-Chip 468-Qubit (2^156 Hilbert Space) Spatial Correlation Discovery & Multi-Epoch Qwen4-35B-A3B Optimization Training",
+  "timestamp_utc": "2026-12-12T00:13:56Z",
+  "total_physical_superconducting_qubits": 468,
+  "total_hardware_jobs_executed": 5,
+  "total_superconducting_shots": 28672,
+  "chip1_ibm_kingston_156q_discovery": {
+    "chip": "ibm_kingston",
+    "qubits": 156,
+    "job_id": "dce8us7amn1s73ar6kog",
+    "isa_depths": [
+      58,
+      13
+    ],
+    "native_cz_counts": [
+      704,
+      105
+    ],
+    "wall_seconds": 189.6,
+    "analysis": {
+      "num_4body_coalitions": 35,
+      "covered_qubits_in_4body": 140,
+      "reservoir_mean_abs_z1": 0.05566,
+      "reservoir_mean_abs_cov2": 0.1654,
+      "reservoir_max_abs_kappa4": 0.06643,
+      "reservoir_high_order_dominant_coalitions": 0,
+      "reservoir_max_6body_moment": 0.03187,
+      "reservoir_max_8body_moment": 0.02854,
+      "reservoir_top8_coalitions": [
+        {
+          "coalition_id": 3,
+          "qubits": [
+            21,
+            20,
+            22,
+            36
+          ],
+          "layers": [
+            7,
+            6,
+            7,
+            12
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": -0.06643,
+          "max_pairwise_cov2": 0.46517,
+          "significance_sigma": 4.25
+        },
+        {
+          "coalition_id": 10,
+          "qubits": [
+            51,
+            50,
+            52,
+            58
+          ],
+          "layers": [
+            17,
+            16,
+            17,
+            19
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.05176,
+          "max_pairwise_cov2": 0.24255,
+          "significance_sigma": 3.31
+        },
+        {
+          "coalition_id": 33,
+          "qubits": [
+            13,
+            14,
+            15,
+            19
+          ],
+          "layers": [
+            4,
+            4,
+            5,
+            6
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.04285,
+          "max_pairwise_cov2": 0.18744,
+          "significance_sigma": 2.74
+        },
+        {
+          "coalition_id": 6,
+          "qubits": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "layers": [
+            10,
+            10,
+            11,
+            11
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.03709,
+          "max_pairwise_cov2": 0.18729,
+          "significance_sigma": 2.37
+        },
+        {
+          "coalition_id": 24,
+          "qubits": [
+            111,
+            110,
+            112,
+            113
+          ],
+          "layers": [
+            37,
+            36,
+            37,
+            37
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.03368,
+          "max_pairwise_cov2": 0.12297,
+          "significance_sigma": 2.16
+        },
+        {
+          "coalition_id": 8,
+          "qubits": [
+            45,
+            37,
+            44,
+            46
+          ],
+          "layers": [
+            15,
+            12,
+            14,
+            15
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.03273,
+          "max_pairwise_cov2": 0.27429,
+          "significance_sigma": 2.09
+        },
+        {
+          "coalition_id": 21,
+          "qubits": [
+            101,
+            100,
+            102,
+            116
+          ],
+          "layers": [
+            33,
+            33,
+            34,
+            38
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": -0.02604,
+          "max_pairwise_cov2": 0.30466,
+          "significance_sigma": 1.67
+        },
+        {
+          "coalition_id": 7,
+          "qubits": [
+            41,
+            40,
+            42,
+            43
+          ],
+          "layers": [
+            13,
+            13,
+            14,
+            14
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.0246,
+          "max_pairwise_cov2": 0.203,
+          "significance_sigma": 1.57
+        }
+      ],
+      "theorem2_parity_witness_mean_kappa4": 0.76892,
+      "theorem2_parity_witness_max_kappa4": 0.92344,
+      "theorem2_parity_witness_mean_1body_abs": 0.03086,
+      "theorem2_parity_witness_mean_pairwise_cov2": 0.02571,
+      "theorem2_parity_witness_mean_sigma": 49.21,
+      "theorem2_parity_witness_max_sigma": 59.1,
+      "theorem2_kappa4_to_pairwise_ratio": 29.91,
+      "theorem2_top8_coalitions": [
+        {
+          "coalition_id": 33,
+          "qubits": [
+            13,
+            14,
+            15,
+            19
+          ],
+          "ursell_kappa4": 0.92344,
+          "max_1body_abs": 0.01807,
+          "max_pairwise_cov2": 0.0122,
+          "significance_sigma": 59.1,
+          "ratio_kappa4_over_cov2": 75.69
+        },
+        {
+          "coalition_id": 0,
+          "qubits": [
+            3,
+            2,
+            4,
+            16
+          ],
+          "ursell_kappa4": 0.90719,
+          "max_1body_abs": 0.0166,
+          "max_pairwise_cov2": 0.01291,
+          "significance_sigma": 58.06,
+          "ratio_kappa4_over_cov2": 70.29
+        },
+        {
+          "coalition_id": 12,
+          "qubits": [
+            61,
+            60,
+            62,
+            76
+          ],
+          "ursell_kappa4": 0.90703,
+          "max_1body_abs": 0.01953,
+          "max_pairwise_cov2": 0.02238,
+          "significance_sigma": 58.05,
+          "ratio_kappa4_over_cov2": 40.52
+        },
+        {
+          "coalition_id": 32,
+          "qubits": [
+            151,
+            150,
+            152,
+            149
+          ],
+          "ursell_kappa4": 0.90225,
+          "max_1body_abs": 0.02002,
+          "max_pairwise_cov2": 0.03035,
+          "significance_sigma": 57.74,
+          "ratio_kappa4_over_cov2": 29.73
+        },
+        {
+          "coalition_id": 13,
+          "qubits": [
+            63,
+            56,
+            64,
+            65
+          ],
+          "ursell_kappa4": 0.89954,
+          "max_1body_abs": 0.02051,
+          "max_pairwise_cov2": 0.01399,
+          "significance_sigma": 57.57,
+          "ratio_kappa4_over_cov2": 64.3
+        },
+        {
+          "coalition_id": 2,
+          "qubits": [
+            11,
+            10,
+            12,
+            18
+          ],
+          "ursell_kappa4": 0.89949,
+          "max_1body_abs": 0.02344,
+          "max_pairwise_cov2": 0.03074,
+          "significance_sigma": 57.57,
+          "ratio_kappa4_over_cov2": 29.26
+        },
+        {
+          "coalition_id": 20,
+          "qubits": [
+            93,
+            79,
+            94,
+            95
+          ],
+          "ursell_kappa4": 0.89578,
+          "max_1body_abs": 0.03564,
+          "max_pairwise_cov2": 0.01829,
+          "significance_sigma": 57.33,
+          "ratio_kappa4_over_cov2": 48.97
+        },
+        {
+          "coalition_id": 14,
+          "qubits": [
+            67,
+            66,
+            68,
+            69
+          ],
+          "ursell_kappa4": 0.8939,
+          "max_1body_abs": 0.01904,
+          "max_pairwise_cov2": 0.01958,
+          "significance_sigma": 57.21,
+          "ratio_kappa4_over_cov2": 45.66
+        }
+      ]
+    }
+  },
+  "quantum_coalition_vram_profile_summary": {
+    "schema": "qwen4_quantum_coalition_vram_v1",
+    "source_qpu": "ibm_kingston",
+    "experts_per_layer": 28,
+    "total_main_prewarm_experts": 1120,
+    "mtp_prewarm_experts": [
+      95,
+      227,
+      133,
+      15,
+      87,
+      206,
+      181,
+      72,
+      1,
+      189,
+      83,
+      221,
+      118,
+      86,
+      128,
+      27,
+      63,
+      177,
+      34,
+      4,
+      196,
+      231,
+      158,
+      160,
+      80,
+      234,
+      195,
+      60
+    ],
+    "antiferromagnetic_collinear_repulsions": 888,
+    "estimated_tier0_vram_mib": 6888.0
+  },
+  "chip2_ibm_marrakesh_156q_3epoch_training": {
+    "unadapted_qwen4_baseline": {
+      "mean_nll_bits": 9.92484,
+      "mean_target_prob": 0.09059,
+      "top1_accuracy_pct": 16.67,
+      "resolved_surprisal_bits": 0.05,
+      "expected_concise_tokens": 4.456,
+      "info_carrying_density_bits_per_tok": 2.2274,
+      "orthogonal_control_max_logit_bleed": 0.0
+    },
+    "init_local_lm_val_ppl": 429.7,
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "qpu_chip": "ibm_marrakesh",
+        "job_id": "dce90dom0k8s738m65fg",
+        "isa_depth": 57,
+        "native_cz_count": 704,
+        "shots": 4096,
+        "qpu_wall_seconds": 21.16,
+        "max_4body_ursell_kappa4": 0.03501,
+        "high_order_coalitions_detected": 0,
+        "qwen4_quantum_ttt_v2": {
+          "mean_nll_bits": 4.23417,
+          "mean_target_prob": 0.32855,
+          "top1_accuracy_pct": 50.0,
+          "resolved_surprisal_bits": 5.6907,
+          "expected_concise_tokens": 3.551,
+          "info_carrying_density_bits_per_tok": 2.7946,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "qwen4_classical_ttt_v1": {
+          "mean_nll_bits": 3.53808,
+          "mean_target_prob": 0.39859,
+          "top1_accuracy_pct": 66.67,
+          "resolved_surprisal_bits": 6.3868,
+          "expected_concise_tokens": 3.285,
+          "info_carrying_density_bits_per_tok": 3.0209,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "local_lm_240step_training": {
+          "cumulative_gpu_steps": 80,
+          "quantum_regularized_val_ppl": 446.888,
+          "classical_adamw_val_ppl": 446.515,
+          "quantum_ppl_advantage": -0.372,
+          "quantum_val_bpt": 8.80377,
+          "classical_val_bpt": 8.80257
+        }
+      },
+      {
+        "epoch": 2,
+        "qpu_chip": "ibm_marrakesh",
+        "job_id": "dce91c5orb1c738tgtfg",
+        "isa_depth": 57,
+        "native_cz_count": 704,
+        "shots": 4096,
+        "qpu_wall_seconds": 15.26,
+        "max_4body_ursell_kappa4": 0.04218,
+        "high_order_coalitions_detected": 0,
+        "qwen4_quantum_ttt_v2": {
+          "mean_nll_bits": 3.59406,
+          "mean_target_prob": 0.46777,
+          "top1_accuracy_pct": 66.67,
+          "resolved_surprisal_bits": 6.3308,
+          "expected_concise_tokens": 3.022,
+          "info_carrying_density_bits_per_tok": 3.2837,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "qwen4_classical_ttt_v1": {
+          "mean_nll_bits": 1.97811,
+          "mean_target_prob": 0.57111,
+          "top1_accuracy_pct": 66.67,
+          "resolved_surprisal_bits": 7.9467,
+          "expected_concise_tokens": 2.63,
+          "info_carrying_density_bits_per_tok": 3.774,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "local_lm_240step_training": {
+          "cumulative_gpu_steps": 160,
+          "quantum_regularized_val_ppl": 454.149,
+          "classical_adamw_val_ppl": 454.336,
+          "quantum_ppl_advantage": 0.187,
+          "quantum_val_bpt": 8.82702,
+          "classical_val_bpt": 8.82761
+        }
+      },
+      {
+        "epoch": 3,
+        "qpu_chip": "ibm_marrakesh",
+        "job_id": "dce92a8m0k8s738m67q0",
+        "isa_depth": 57,
+        "native_cz_count": 704,
+        "shots": 4096,
+        "qpu_wall_seconds": 14.17,
+        "max_4body_ursell_kappa4": 0.05854,
+        "high_order_coalitions_detected": 0,
+        "qwen4_quantum_ttt_v2": {
+          "mean_nll_bits": 3.38033,
+          "mean_target_prob": 0.50764,
+          "top1_accuracy_pct": 66.67,
+          "resolved_surprisal_bits": 6.5445,
+          "expected_concise_tokens": 2.871,
+          "info_carrying_density_bits_per_tok": 3.457,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "qwen4_classical_ttt_v1": {
+          "mean_nll_bits": 1.43337,
+          "mean_target_prob": 0.62779,
+          "top1_accuracy_pct": 83.33,
+          "resolved_surprisal_bits": 8.4915,
+          "expected_concise_tokens": 2.414,
+          "info_carrying_density_bits_per_tok": 4.1107,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "local_lm_240step_training": {
+          "cumulative_gpu_steps": 240,
+          "quantum_regularized_val_ppl": 492.049,
+          "classical_adamw_val_ppl": 488.867,
+          "quantum_ppl_advantage": -3.182,
+          "quantum_val_bpt": 8.94266,
+          "classical_val_bpt": 8.9333
+        }
+      }
+    ],
+    "final_gamma": 0.51,
+    "final_beta": 0.42,
+    "exported_adapter_file": "verification_artifacts/qwen4_quantum_ttt_v2_adapter.json",
+    "exported_adapter_bytes": 3292289
+  },
+  "chip3_ibm_fez_156q_cross_verification": {
+    "chip": "ibm_fez",
+    "qubits": 156,
+    "job_id": "dce938t97ukc738s77i0",
+    "isa_depths": [
+      57,
+      13
+    ],
+    "native_cz_counts": [
+      704,
+      105
+    ],
+    "wall_seconds": 35.93,
+    "marrakesh_vs_fez_156q_pearson_r": 0.0062,
+    "marrakesh_vs_fez_sign_agreement_pct": 57.69,
+    "analysis": {
+      "num_4body_coalitions": 35,
+      "covered_qubits_in_4body": 140,
+      "reservoir_mean_abs_z1": 0.03054,
+      "reservoir_mean_abs_cov2": 0.21186,
+      "reservoir_max_abs_kappa4": 0.06037,
+      "reservoir_high_order_dominant_coalitions": 0,
+      "reservoir_max_6body_moment": 0.05041,
+      "reservoir_max_8body_moment": 0.04001,
+      "reservoir_top8_coalitions": [
+        {
+          "coalition_id": 10,
+          "qubits": [
+            51,
+            50,
+            52,
+            58
+          ],
+          "layers": [
+            17,
+            16,
+            17,
+            19
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.06037,
+          "max_pairwise_cov2": 0.29155,
+          "significance_sigma": 3.86
+        },
+        {
+          "coalition_id": 0,
+          "qubits": [
+            3,
+            2,
+            4,
+            16
+          ],
+          "layers": [
+            1,
+            0,
+            1,
+            5
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.05842,
+          "max_pairwise_cov2": 0.30188,
+          "significance_sigma": 3.74
+        },
+        {
+          "coalition_id": 3,
+          "qubits": [
+            21,
+            20,
+            22,
+            36
+          ],
+          "layers": [
+            7,
+            6,
+            7,
+            12
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": -0.05747,
+          "max_pairwise_cov2": 0.25181,
+          "significance_sigma": 3.68
+        },
+        {
+          "coalition_id": 8,
+          "qubits": [
+            45,
+            37,
+            44,
+            46
+          ],
+          "layers": [
+            15,
+            12,
+            14,
+            15
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.0544,
+          "max_pairwise_cov2": 0.34654,
+          "significance_sigma": 3.48
+        },
+        {
+          "coalition_id": 2,
+          "qubits": [
+            11,
+            10,
+            12,
+            18
+          ],
+          "layers": [
+            3,
+            3,
+            4,
+            6
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.03947,
+          "max_pairwise_cov2": 0.2854,
+          "significance_sigma": 2.53
+        },
+        {
+          "coalition_id": 12,
+          "qubits": [
+            61,
+            60,
+            62,
+            76
+          ],
+          "layers": [
+            20,
+            20,
+            20,
+            25
+          ],
+          "groups": [
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router",
+            "40L_MoE_Router"
+          ],
+          "ursell_kappa4": 0.03376,
+          "max_pairwise_cov2": 0.32755,
+          "significance_sigma": 2.16
+        },
+        {
+          "coalition_id": 26,
+          "qubits": [
+            125,
+            117,
+            124,
+            126
+          ],
+          "layers": [
+            40,
+            39,
+            40,
+            40
+          ],
+          "groups": [
+            "MTP_Router",
+            "40L_MoE_Router",
+            "MTP_Router",
+            "MTP_Router"
+          ],
+          "ursell_kappa4": 0.03307,
+          "max_pairwise_cov2": 0.28009,
+          "significance_sigma": 2.12
+        },
+        {
+          "coalition_id": 34,
+          "qubits": [
+            139,
+            155,
+            154,
+            153
+          ],
+          "layers": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "groups": [
+            "MTP_FC_Hidden",
+            "MTP_FC_Embedding",
+            "MTP_FC_Embedding",
+            "MTP_FC_Embedding"
+          ],
+          "ursell_kappa4": 0.03044,
+          "max_pairwise_cov2": 0.31484,
+          "significance_sigma": 1.95
+        }
+      ],
+      "theorem2_parity_witness_mean_kappa4": 0.70895,
+      "theorem2_parity_witness_max_kappa4": 0.91695,
+      "theorem2_parity_witness_mean_1body_abs": 0.04429,
+      "theorem2_parity_witness_mean_pairwise_cov2": 0.0284,
+      "theorem2_parity_witness_mean_sigma": 45.37,
+      "theorem2_parity_witness_max_sigma": 58.68,
+      "theorem2_kappa4_to_pairwise_ratio": 24.96,
+      "theorem2_top8_coalitions": [
+        {
+          "coalition_id": 30,
+          "qubits": [
+            143,
+            136,
+            142,
+            144
+          ],
+          "ursell_kappa4": 0.91695,
+          "max_1body_abs": 0.02002,
+          "max_pairwise_cov2": 0.01127,
+          "significance_sigma": 58.68,
+          "ratio_kappa4_over_cov2": 81.37
+        },
+        {
+          "coalition_id": 17,
+          "qubits": [
+            85,
+            77,
+            84,
+            86
+          ],
+          "ursell_kappa4": 0.88678,
+          "max_1body_abs": 0.02246,
+          "max_pairwise_cov2": 0.02553,
+          "significance_sigma": 56.75,
+          "ratio_kappa4_over_cov2": 34.73
+        },
+        {
+          "coalition_id": 8,
+          "qubits": [
+            45,
+            37,
+            44,
+            46
+          ],
+          "ursell_kappa4": 0.88486,
+          "max_1body_abs": 0.02002,
+          "max_pairwise_cov2": 0.02731,
+          "significance_sigma": 56.63,
+          "ratio_kappa4_over_cov2": 32.4
+        },
+        {
+          "coalition_id": 25,
+          "qubits": [
+            121,
+            120,
+            122,
+            123
+          ],
+          "ursell_kappa4": 0.87569,
+          "max_1body_abs": 0.01807,
+          "max_pairwise_cov2": 0.03623,
+          "significance_sigma": 56.04,
+          "ratio_kappa4_over_cov2": 24.17
+        },
+        {
+          "coalition_id": 23,
+          "qubits": [
+            107,
+            106,
+            108,
+            109
+          ],
+          "ursell_kappa4": 0.87556,
+          "max_1body_abs": 0.02686,
+          "max_pairwise_cov2": 0.02416,
+          "significance_sigma": 56.04,
+          "ratio_kappa4_over_cov2": 36.24
+        },
+        {
+          "coalition_id": 1,
+          "qubits": [
+            7,
+            6,
+            8,
+            17
+          ],
+          "ursell_kappa4": 0.85853,
+          "max_1body_abs": 0.02881,
+          "max_pairwise_cov2": 0.02133,
+          "significance_sigma": 54.95,
+          "ratio_kappa4_over_cov2": 40.25
+        },
+        {
+          "coalition_id": 29,
+          "qubits": [
+            133,
+            119,
+            134,
+            135
+          ],
+          "ursell_kappa4": 0.85634,
+          "max_1body_abs": 0.0166,
+          "max_pairwise_cov2": 0.0366,
+          "significance_sigma": 54.81,
+          "ratio_kappa4_over_cov2": 23.4
+        },
+        {
+          "coalition_id": 22,
+          "qubits": [
+            103,
+            96,
+            104,
+            105
+          ],
+          "ursell_kappa4": 0.85481,
+          "max_1body_abs": 0.02148,
+          "max_pairwise_cov2": 0.02281,
+          "significance_sigma": 54.71,
+          "ratio_kappa4_over_cov2": 37.47
+        }
+      ]
+    }
+  },
+  "cross_chip_2body_entanglement_consistency": {
+    "chips": [
+      "ibm_kingston",
+      "ibm_fez"
+    ],
+    "shared_couplers": 176,
+    "pearson_r_2body_cov": 0.6868,
+    "sign_agreement_2body_pct": 80.11
+  },
+  "frobenius_matched_fair_comparison": {
+    "frobenius_norm_squared_both": 2048.0,
+    "init_local_lm_val_ppl": 429.7,
+    "init_local_lm_test_ppl": 429.023,
+    "epochs": [
+      {
+        "epoch": 1,
+        "reused_marrakesh_job_id": "dce90dom0k8s738m65fg",
+        "qwen4_quantum_ttt_v2_frobenius_matched": {
+          "mean_nll_bits": 1.22243,
+          "mean_target_prob": 0.67128,
+          "top1_accuracy_pct": 83.33,
+          "resolved_surprisal_bits": 8.6808,
+          "expected_concise_tokens": 2.249,
+          "info_carrying_density_bits_per_tok": 4.4031,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "qwen4_classical_ttt_v1_frobenius_matched": {
+          "mean_nll_bits": 8.34384,
+          "mean_target_prob": 0.12437,
+          "top1_accuracy_pct": 16.67,
+          "resolved_surprisal_bits": 1.5594,
+          "expected_concise_tokens": 4.327,
+          "info_carrying_density_bits_per_tok": 2.2885,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "local_lm_cosine_240step": {
+          "steps": 80,
+          "quantum_val_ppl": 413.934,
+          "classical_val_ppl": 414.006,
+          "quantum_test_ppl": 412.963,
+          "classical_test_ppl": 412.667
+        }
+      },
+      {
+        "epoch": 2,
+        "reused_marrakesh_job_id": "dce91c5orb1c738tgtfg",
+        "qwen4_quantum_ttt_v2_frobenius_matched": {
+          "mean_nll_bits": 1.16483,
+          "mean_target_prob": 0.68966,
+          "top1_accuracy_pct": 83.33,
+          "resolved_surprisal_bits": 8.7384,
+          "expected_concise_tokens": 2.179,
+          "info_carrying_density_bits_per_tok": 4.5442,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "qwen4_classical_ttt_v1_frobenius_matched": {
+          "mean_nll_bits": 6.93798,
+          "mean_target_prob": 0.15541,
+          "top1_accuracy_pct": 16.67,
+          "resolved_surprisal_bits": 2.9652,
+          "expected_concise_tokens": 4.209,
+          "info_carrying_density_bits_per_tok": 2.3526,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "local_lm_cosine_240step": {
+          "steps": 160,
+          "quantum_val_ppl": 405.324,
+          "classical_val_ppl": 405.175,
+          "quantum_test_ppl": 404.589,
+          "classical_test_ppl": 404.643
+        }
+      },
+      {
+        "epoch": 3,
+        "reused_marrakesh_job_id": "dce92a8m0k8s738m67q0",
+        "qwen4_quantum_ttt_v2_frobenius_matched": {
+          "mean_nll_bits": 1.14901,
+          "mean_target_prob": 0.6961,
+          "top1_accuracy_pct": 83.33,
+          "resolved_surprisal_bits": 8.7542,
+          "expected_concise_tokens": 2.155,
+          "info_carrying_density_bits_per_tok": 4.5959,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "qwen4_classical_ttt_v1_frobenius_matched": {
+          "mean_nll_bits": 5.71973,
+          "mean_target_prob": 0.21053,
+          "top1_accuracy_pct": 33.33,
+          "resolved_surprisal_bits": 4.1835,
+          "expected_concise_tokens": 4.0,
+          "info_carrying_density_bits_per_tok": 2.4758,
+          "orthogonal_control_max_logit_bleed": 0.0
+        },
+        "local_lm_cosine_240step": {
+          "steps": 240,
+          "quantum_val_ppl": 402.3,
+          "classical_val_ppl": 402.278,
+          "quantum_test_ppl": 401.398,
+          "classical_test_ppl": 401.895
+        }
+      }
+    ]
+  }
+}
